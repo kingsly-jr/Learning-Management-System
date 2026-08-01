@@ -104,6 +104,16 @@ public class StudentActionServiceImpl implements StudentActionService {
             "Hi " + student.getUsername() + ",\n\nYou have successfully enrolled in " + course.getTitle() + ".\nEnjoy the course!"
         );
 
+        // Notify admin about free enrollment
+        com.lms.backend.entity.Notification enrollNotif = new com.lms.backend.entity.Notification(
+            "🎓 Student " + student.getUsername() + " enrolled in free course: " + course.getTitle(),
+            "kingsly",
+            student.getUsername(),
+            course.getId(),
+            "STUDENT_ENROLLMENT"
+        );
+        notificationRepository.save(enrollNotif);
+
         return new EnrollmentDTO(enrollment);
     }
 

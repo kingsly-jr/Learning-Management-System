@@ -1,10 +1,12 @@
 package com.lms.backend.service;
 
 import com.lms.backend.entity.Course;
+import com.lms.backend.entity.Notification;
 import com.lms.backend.entity.Student;
 import com.lms.backend.entity.Transaction;
 import com.lms.backend.entity.Enrollment;
 import com.lms.backend.repository.CourseRepository;
+import com.lms.backend.repository.NotificationRepository;
 import com.lms.backend.repository.StudentRepository;
 import com.lms.backend.repository.TransactionRepository;
 import com.lms.backend.repository.EnrollmentRepository;
@@ -35,17 +37,20 @@ public class PaymentService {
     private final StudentRepository studentRepository;
     private final EnrollmentRepository enrollmentRepository;
     private final EmailService emailService;
+    private final NotificationRepository notificationRepository;
 
     public PaymentService(TransactionRepository transactionRepository,
                           CourseRepository courseRepository,
                           StudentRepository studentRepository,
                           EnrollmentRepository enrollmentRepository,
-                          EmailService emailService) {
+                          EmailService emailService,
+                          NotificationRepository notificationRepository) {
         this.transactionRepository = transactionRepository;
         this.courseRepository = courseRepository;
         this.studentRepository = studentRepository;
         this.enrollmentRepository = enrollmentRepository;
         this.emailService = emailService;
+        this.notificationRepository = notificationRepository;
     }
 
     @Transactional
@@ -136,6 +141,16 @@ public class PaymentService {
                     }
 
                     transactionRepository.save(transaction);
+
+                    // Notify admin about student payment
+                    Notification paymentNotif = new Notification(
+                        "💳 Student " + transaction.getStudent().getUsername() + " paid ₹" + transaction.getAmount() + " for course: " + transaction.getCourse().getTitle(),
+                        "kingsly",
+                        transaction.getStudent().getUsername(),
+                        transaction.getCourse().getId(),
+                        "STUDENT_PAYMENT"
+                    );
+                    notificationRepository.save(paymentNotif);
                 }
                 // Create enrollment
                 Optional<Enrollment> existing = enrollmentRepository.findByStudentIdAndCourseId(

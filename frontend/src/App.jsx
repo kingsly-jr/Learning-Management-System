@@ -15,6 +15,7 @@ import PublicRegister from './pages/PublicRegister.jsx';
 import CategoriesPage from './pages/CategoriesPage.jsx';
 import StudentMyLearning from './pages/StudentMyLearning.jsx';
 import AdminPayments from './pages/AdminPayments.jsx';
+import AdminAnnouncements from './pages/AdminAnnouncements.jsx';
 import AdminLogin from './pages/AdminLogin.jsx';
 import InstructorLogin from './pages/InstructorLogin.jsx';
 import PaymentSuccess from './pages/PaymentSuccess.jsx';
@@ -35,9 +36,26 @@ export default function App() {
     
     if (path === '/admin') return 'admin-users';
     if (path === '/instructor') return 'my-courses';
+    if (path === '/catalog') return 'catalog';
+    if (path === '/my-learning') return 'my-learning';
+    if (path === '/certificates') return 'certificates';
+    if (path === '/profile') return 'student-profile';
+    if (path === '/course-detail') return 'course-detail';
+    if (path === '/student-lesson-view') return 'student-lesson-view';
+    if (path === '/payment-success') return 'payment-success';
+    if (path === '/dashboard') return 'dashboard';
+
     return 'dashboard';
   });
-  const [currentParams, setCurrentParams] = useState({});
+
+  const [currentParams, setCurrentParams] = useState(() => {
+    const searchParams = new URLSearchParams(window.location.search);
+    const params = {};
+    if (searchParams.get('courseId')) params.courseId = searchParams.get('courseId');
+    if (searchParams.get('lessonId')) params.lessonId = searchParams.get('lessonId');
+    return params;
+  });
+
   const [navigationHistory, setNavigationHistory] = useState([currentPage]);
 
   // Notifications
@@ -89,9 +107,44 @@ export default function App() {
 
     // Sync URL with state
     let newPath = '/';
-    if (pageId.startsWith('admin-')) newPath = '/admin';
-    else if (pageId === 'instructor-students' || pageId === 'create-course' || pageId === 'my-courses') {
-      if (user?.role === 'INSTRUCTOR') newPath = '/instructor';
+    if (user?.role === 'ADMIN' || pageId.startsWith('admin-')) {
+      newPath = '/admin';
+    } else if (user?.role === 'INSTRUCTOR' || pageId === 'instructor-students' || pageId === 'create-course' || pageId === 'my-courses') {
+      newPath = '/instructor';
+    } else {
+      // Student endpoints
+      const searchParams = new URLSearchParams();
+      if (params.courseId) searchParams.set('courseId', params.courseId);
+      if (params.lessonId) searchParams.set('lessonId', params.lessonId);
+      const queryStr = searchParams.toString() ? `?${searchParams.toString()}` : '';
+
+      switch (pageId) {
+        case 'catalog':
+          newPath = `/catalog${queryStr}`;
+          break;
+        case 'my-learning':
+          newPath = `/my-learning${queryStr}`;
+          break;
+        case 'certificates':
+          newPath = `/certificates${queryStr}`;
+          break;
+        case 'student-profile':
+          newPath = `/profile${queryStr}`;
+          break;
+        case 'course-detail':
+          newPath = `/course-detail${queryStr}`;
+          break;
+        case 'student-lesson-view':
+          newPath = `/student-lesson-view${queryStr}`;
+          break;
+        case 'payment-success':
+          newPath = `/payment-success${queryStr}`;
+          break;
+        case 'dashboard':
+        default:
+          newPath = `/dashboard${queryStr}`;
+          break;
+      }
     }
     window.history.pushState({}, '', newPath);
 
@@ -197,6 +250,8 @@ export default function App() {
         return <CategoriesPage navigate={navigate} addToast={addToast} />;
       case 'admin-payments':
         return <AdminPayments navigate={navigate} addToast={addToast} />;
+      case 'admin-announcements':
+        return <AdminAnnouncements navigate={navigate} addToast={addToast} />;
       case 'payment-success':
         return <PaymentSuccess navigate={navigate} />;
       default:

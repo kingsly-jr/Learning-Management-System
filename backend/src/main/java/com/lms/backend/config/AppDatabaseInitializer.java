@@ -88,12 +88,12 @@ public class AppDatabaseInitializer implements CommandLineRunner {
         } catch (Exception e) { System.out.println("⚡ Note (Badges Drop): " + e.getMessage()); }
 
         try {
-            jdbc.execute("ALTER TABLE assignments MODIFY course_id BIGINT NULL");
+            jdbc.execute("ALTER TABLE assignments ALTER COLUMN course_id DROP NOT NULL");
             System.out.println("⚡ Allowed NULLs on obsolete course_id in assignments table");
         } catch (Exception e) { System.out.println("⚡ Note: " + e.getMessage()); }
         
         try {
-            jdbc.execute("ALTER TABLE courses MODIFY instructor_id BIGINT NULL");
+            jdbc.execute("ALTER TABLE courses ALTER COLUMN instructor_id DROP NOT NULL");
             System.out.println("⚡ Allowed NULLs on instructor_id in courses table");
         } catch (Exception e) { System.out.println("⚡ Note: " + e.getMessage()); }
         Role adminRole      = seedRole("ADMIN");

@@ -9,6 +9,7 @@ public class FeedbackDTO {
     private String userRole;
     private String content;
     private boolean isRead;
+    private String adminReply;
     private LocalDateTime createdAt;
 
     public FeedbackDTO() {}
@@ -19,6 +20,7 @@ public class FeedbackDTO {
         this.userRole = feedback.getUserRole();
         this.content = feedback.getContent();
         this.isRead = feedback.isRead();
+        this.adminReply = feedback.getAdminReply();
         this.createdAt = feedback.getCreatedAt();
     }
 
@@ -36,6 +38,9 @@ public class FeedbackDTO {
 
     public boolean isRead() { return isRead; }
     public void setRead(boolean read) { isRead = read; }
+
+    public String getAdminReply() { return adminReply; }
+    public void setAdminReply(String adminReply) { this.adminReply = adminReply; }
 
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }

@@ -23,6 +23,9 @@ public class Feedback {
     @Column(nullable = false)
     private boolean isRead = false;
 
+    @Column(columnDefinition = "TEXT")
+    private String adminReply;
+
     @Column(nullable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 
@@ -49,6 +52,9 @@ public class Feedback {
 
     public boolean isRead() { return isRead; }
     public void setRead(boolean read) { isRead = read; }
+
+    public String getAdminReply() { return adminReply; }
+    public void setAdminReply(String adminReply) { this.adminReply = adminReply; }
 
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }

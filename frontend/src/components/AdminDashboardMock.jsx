@@ -5,7 +5,9 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
   const [notifList, setNotifList] = useState(notifications || []);
   const [feedbackList, setFeedbackList] = useState(feedbacks || []);
   const [replyText, setReplyText] = useState({});
+  const [replyingTo, setReplyingTo] = useState(null);
   const [selectedNotif, setSelectedNotif] = useState(null);
+  const [inboxTab, setInboxTab] = useState('INSTRUCTOR');
   const [deleteTarget, setDeleteTarget] = useState(null); // { type: 'COURSE' | 'CATEGORY', id: number }
 
   // ── Data prep ──
@@ -96,7 +98,8 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
         body: JSON.stringify({ replyContent: content })
       });
       addToast('Reply sent successfully', 'success');
-      setFeedbackList(prev => prev.map(f => f.id === id ? { ...f, isRead: true } : f));
+      // Store the reply text locally so it appears in the inbox card
+      setFeedbackList(prev => prev.map(f => f.id === id ? { ...f, isRead: true, adminReply: content } : f));
       setReplyingTo(null);
       setReplyText(prev => ({ ...prev, [id]: '' }));
     } catch (err) { addToast(err.message, 'error'); }
@@ -105,8 +108,14 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
 
   const markAllRead = async () => {
     try {
+      // Mark all notifications read
       await apiFetch('/notifications/mark-read', { method: 'POST' });
       setNotifList(prev => prev.map(n => ({ ...n, isRead: true })));
+      // Mark all feedbacks read
+      const unreadFeedbacks = feedbackList.filter(f => !f.isRead);
+      await Promise.all(unreadFeedbacks.map(f => apiFetch(`/feedbacks/${f.id}/read`, { method: 'POST' }).catch(() => {})));
+      setFeedbackList(prev => prev.map(f => ({ ...f, isRead: true })));
+      addToast('All messages marked as read', 'success');
     } catch (err) { addToast(err.message, 'error'); }
   };
 
@@ -523,111 +532,176 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
             </div>
           </div>
 
-          {/* Notifications */}
+          {/* ── INBOX & ACTIVITY (Tabbed) ── */}
           <div style={cardStyle}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
               <h3 style={{ ...cardHeaderStyle, marginBottom: 0 }}>
-                <span style={iconBoxStyle('rgba(239,68,68,0.15)')}>🔔</span>
-                Notifications
-                {notifList.filter(n => !n.isRead).length > 0 && (
-                  <span style={{
-                    background: 'rgba(239,68,68,0.9)', color: '#fff', fontSize: '10px', fontWeight: 700,
-                    padding: '2px 7px', borderRadius: '10px', marginLeft: '4px',
-                  }}>{notifList.filter(n => !n.isRead).length}</span>
-                )}
+                <span style={iconBoxStyle('rgba(168,85,247,0.15)')}>📥</span>
+                Inbox & Activity
+                {(() => {
+                  const instructorUnread = [
+                    ...feedbackList.filter(f => !f.isRead),
+                    ...notifList.filter(n => !n.isRead && n.type !== 'STUDENT_PAYMENT' && n.type !== 'STUDENT_ENROLLMENT')
+                  ].length;
+                  const studentUnread = notifList.filter(n => !n.isRead && (n.type === 'STUDENT_PAYMENT' || n.type === 'STUDENT_ENROLLMENT')).length;
+                  const totalUnread = instructorUnread + studentUnread;
+                  return totalUnread > 0 ? (
+                    <span style={{ background: 'rgba(239,68,68,0.9)', color: '#fff', fontSize: '10px', fontWeight: 700, padding: '2px 7px', borderRadius: '10px', marginLeft: '4px' }}>{totalUnread}</span>
+                  ) : null;
+                })()}
               </h3>
-              <div style={{ display: 'flex', gap: '8px' }}>
+              <div style={{ display: 'flex', gap: '6px' }}>
                 <button onClick={markAllRead} style={smallBtnStyle('rgba(59,130,246,0.15)', '#60a5fa')}>Mark All Read</button>
                 <button onClick={clearAllNotifs} style={smallBtnStyle('rgba(239,68,68,0.15)', '#f87171')}>Clear All</button>
               </div>
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', maxHeight: '320px', overflowY: 'auto' }}>
-              {notifList.length === 0 ? (
-                <div style={{ color: 'var(--text-muted)', fontSize: '13px', textAlign: 'center', padding: '20px' }}>No notifications.</div>
-              ) : notifList.map(n => (
-                <div key={n.id} style={{
-                  display: 'flex', alignItems: 'flex-start', gap: '10px',
-                  padding: '10px 12px', borderRadius: '8px',
-                  background: n.isRead ? 'rgba(255,255,255,0.01)' : 'rgba(59,130,246,0.05)',
-                  border: `1px solid ${n.isRead ? 'rgba(255,255,255,0.04)' : 'rgba(59,130,246,0.15)'}`,
-                  cursor: 'pointer', opacity: n.isRead ? 0.7 : 1,
-                  transition: 'var(--transition)',
-                }}
-                onClick={() => {
-                  if (!n.isRead) markNotifRead(n.id);
-                  if (n.courseId) navigate('course-detail', { courseId: n.courseId });
-                }}>
-                  <div style={{ fontSize: '18px', flexShrink: 0, marginTop: '1px' }}>{notifIcon(n.type)}</div>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontSize: '12px', fontWeight: n.isRead ? 400 : 600, lineHeight: '1.4' }}>{n.message}</div>
-                    <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '3px' }}>
-                      {n.senderUsername && <span>from {n.senderUsername} • </span>}
-                      {timeAgo(n.createdAt)}
-                    </div>
-                  </div>
-                  {!n.isRead && (
-                    <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#3b82f6', flexShrink: 0, marginTop: '5px' }} />
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
 
-          {/* Recent Feedback */}
-          <div style={{ ...cardStyle, flex: 1, display: 'flex', flexDirection: 'column' }}>
-            <h3 style={cardHeaderStyle}>
-              <span style={iconBoxStyle('rgba(168,85,247,0.15)')}>💬</span>
-              Recent Feedback
-            </h3>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', flex: 1, overflowY: 'auto' }}>
-              {feedbackList.length === 0 ? (
-                <div style={{ color: 'var(--text-muted)', fontSize: '13px', textAlign: 'center', padding: '20px' }}>No feedback yet.</div>
-              ) : feedbackList.map(f => (
-                <div key={f.id} style={{
-                  display: 'flex', flexDirection: 'column', gap: '8px',
-                  padding: '12px', borderRadius: '8px',
-                  background: f.isRead ? 'rgba(255,255,255,0.01)' : 'rgba(168,85,247,0.05)',
-                  border: `1px solid ${f.isRead ? 'rgba(255,255,255,0.04)' : 'rgba(168,85,247,0.2)'}`,
+            {/* Tab switcher */}
+            <div style={{ display: 'flex', gap: '8px', marginBottom: '14px' }}>
+              {[
+                { id: 'INSTRUCTOR', label: '👨‍🏫 Instructor', count: [
+                    ...feedbackList.filter(f => !f.isRead),
+                    ...notifList.filter(n => !n.isRead && n.type !== 'STUDENT_PAYMENT' && n.type !== 'STUDENT_ENROLLMENT')
+                  ].length },
+                { id: 'STUDENT', label: '🎓 Student Activity', count: notifList.filter(n => !n.isRead && (n.type === 'STUDENT_PAYMENT' || n.type === 'STUDENT_ENROLLMENT')).length },
+              ].map(tab => (
+                <button key={tab.id} onClick={() => setInboxTab(tab.id)} style={{
+                  padding: '6px 14px', borderRadius: '20px', border: 'none', cursor: 'pointer',
+                  fontSize: '12px', fontWeight: 600, transition: 'var(--transition)',
+                  background: inboxTab === tab.id ? 'rgba(168,85,247,0.25)' : 'rgba(255,255,255,0.05)',
+                  color: inboxTab === tab.id ? '#c084fc' : 'var(--text-muted)',
+                  outline: inboxTab === tab.id ? '1px solid rgba(168,85,247,0.4)' : 'none',
                 }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <div style={{ fontSize: '13px', fontWeight: 600 }}>{f.username}</div>
-                      {roleBadge(f.userRole)}
-                    </div>
-                    <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{timeAgo(f.createdAt)}</div>
-                  </div>
-                  <div style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: '1.5', whiteSpace: 'pre-wrap' }}>
-                    {f.content}
-                  </div>
-                  
-                  <div style={{ display: 'flex', gap: '8px', marginTop: '4px' }}>
-                    {!f.isRead && (
-                      <button onClick={() => markFeedbackRead(f.id)} style={smallBtnStyle('rgba(255,255,255,0.05)', '#fff')}>Mark as Read</button>
-                    )}
-                    <button onClick={() => setReplyingTo(replyingTo === f.id ? null : f.id)} style={smallBtnStyle('rgba(59,130,246,0.15)', '#60a5fa')}>
-                      {replyingTo === f.id ? 'Cancel Reply' : 'Reply'}
-                    </button>
-                  </div>
-                  
-                  {replyingTo === f.id && (
-                    <div style={{ marginTop: '8px', display: 'flex', gap: '8px' }}>
-                      <input 
-                        type="text" 
-                        placeholder="Type your reply..." 
-                        value={replyText[f.id] || ''} 
-                        onChange={(e) => setReplyText(prev => ({ ...prev, [f.id]: e.target.value }))}
-                        style={{
-                          flex: 1, padding: '8px 12px', borderRadius: '6px', 
-                          border: '1px solid var(--glass-border)', background: 'rgba(0,0,0,0.2)',
-                          color: '#fff', fontSize: '12px'
-                        }}
-                      />
-                      <button onClick={() => submitReply(f.id)} style={smallBtnStyle('#3b82f6', '#fff')}>Send</button>
-                    </div>
+                  {tab.label}
+                  {tab.count > 0 && (
+                    <span style={{ marginLeft: '6px', background: 'rgba(239,68,68,0.8)', color: '#fff', borderRadius: '10px', padding: '1px 6px', fontSize: '10px', fontWeight: 700 }}>{tab.count}</span>
                   )}
-                </div>
+                </button>
               ))}
             </div>
+
+            {/* ── INSTRUCTOR TAB ── */}
+            {inboxTab === 'INSTRUCTOR' && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxHeight: '480px', overflowY: 'auto' }}>
+
+                {/* System notifications that are instructor-related */}
+                {notifList.filter(n => n.type !== 'STUDENT_PAYMENT' && n.type !== 'STUDENT_ENROLLMENT').map(n => (
+                  <div key={`n-${n.id}`} style={{
+                    display: 'flex', alignItems: 'flex-start', gap: '10px',
+                    padding: '10px 12px', borderRadius: '8px',
+                    background: n.isRead ? 'rgba(255,255,255,0.01)' : 'rgba(59,130,246,0.07)',
+                    border: `1px solid ${n.isRead ? 'rgba(255,255,255,0.04)' : 'rgba(59,130,246,0.2)'}`,
+                    cursor: 'pointer', opacity: n.isRead ? 0.7 : 1, transition: 'var(--transition)',
+                  }}
+                  onClick={() => { if (!n.isRead) markNotifRead(n.id); if (n.courseId) navigate('course-detail', { courseId: n.courseId }); }}>
+                    <div style={{ fontSize: '18px', flexShrink: 0 }}>{notifIcon(n.type)}</div>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontSize: '12px', fontWeight: n.isRead ? 400 : 600, lineHeight: '1.4' }}>{n.message}</div>
+                      <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '3px' }}>
+                        {n.senderUsername && <span>from {n.senderUsername} • </span>}{timeAgo(n.createdAt)}
+                      </div>
+                    </div>
+                    {!n.isRead && <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#3b82f6', flexShrink: 0, marginTop: '5px' }} />}
+                  </div>
+                ))}
+
+                {/* Feedback / Messages from Instructors */}
+                {feedbackList.map(f => (
+                  <div key={`f-${f.id}`} style={{
+                    display: 'flex', flexDirection: 'column', gap: '8px',
+                    padding: '12px', borderRadius: '8px',
+                    background: f.isRead ? 'rgba(255,255,255,0.01)' : 'rgba(168,85,247,0.07)',
+                    border: `1px solid ${f.isRead ? 'rgba(255,255,255,0.04)' : 'rgba(168,85,247,0.25)'}`,
+                  }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <div style={{ fontSize: '13px', fontWeight: 600 }}>{f.username}</div>
+                        {roleBadge(f.userRole)}
+                        {!f.isRead && <span style={{ fontSize: '10px', color: '#a78bfa', fontWeight: 700, background: 'rgba(167,139,250,0.15)', padding: '1px 6px', borderRadius: '8px' }}>NEW</span>}
+                      </div>
+                      <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{timeAgo(f.createdAt)}</div>
+                    </div>
+                    <div style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: '1.5', whiteSpace: 'pre-wrap' }}>{f.content}</div>
+
+                    {/* Admin reply bubble */}
+                    {f.adminReply && (
+                      <div style={{
+                        marginTop: '8px', padding: '10px 12px', borderRadius: '8px',
+                        background: 'rgba(59,130,246,0.08)', border: '1px solid rgba(59,130,246,0.2)',
+                        borderLeft: '3px solid #3b82f6',
+                      }}>
+                        <div style={{ fontSize: '10px', fontWeight: 700, color: '#60a5fa', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>✅ You replied</div>
+                        <div style={{ fontSize: '12px', color: 'var(--text-secondary)', lineHeight: '1.5', whiteSpace: 'pre-wrap' }}>{f.adminReply}</div>
+                      </div>
+                    )}
+
+                    <div style={{ display: 'flex', gap: '8px', marginTop: '4px' }}>
+                      {!f.isRead && (
+                        <button onClick={() => markFeedbackRead(f.id)} style={smallBtnStyle('rgba(255,255,255,0.05)', '#fff')}>Mark as Read</button>
+                      )}
+                      <button onClick={() => setReplyingTo(replyingTo === f.id ? null : f.id)} style={smallBtnStyle('rgba(59,130,246,0.15)', '#60a5fa')}>
+                        {replyingTo === f.id ? 'Cancel' : f.adminReply ? '✏️ Edit Reply' : 'Reply'}
+                      </button>
+                    </div>
+                    {replyingTo === f.id && (
+                      <div style={{ marginTop: '8px', display: 'flex', gap: '8px' }}>
+                        <input
+                          type="text" placeholder="Type your reply..."
+                          value={replyText[f.id] || ''}
+                          onChange={(e) => setReplyText(prev => ({ ...prev, [f.id]: e.target.value }))}
+                          style={{ flex: 1, padding: '8px 12px', borderRadius: '6px', border: '1px solid var(--glass-border)', background: 'rgba(0,0,0,0.2)', color: '#fff', fontSize: '12px' }}
+                        />
+                        <button onClick={() => submitReply(f.id)} style={smallBtnStyle('#3b82f6', '#fff')}>Send</button>
+                      </div>
+                    )}
+                  </div>
+                ))}
+
+                {notifList.filter(n => n.type !== 'STUDENT_PAYMENT' && n.type !== 'STUDENT_ENROLLMENT').length === 0 && feedbackList.length === 0 && (
+                  <div style={{ color: 'var(--text-muted)', fontSize: '13px', textAlign: 'center', padding: '24px' }}>No instructor messages or notifications yet.</div>
+                )}
+              </div>
+            )}
+
+            {/* ── STUDENT ACTIVITY TAB ── */}
+            {inboxTab === 'STUDENT' && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxHeight: '480px', overflowY: 'auto' }}>
+                {notifList.filter(n => n.type === 'STUDENT_PAYMENT' || n.type === 'STUDENT_ENROLLMENT').length === 0 ? (
+                  <div style={{ color: 'var(--text-muted)', fontSize: '13px', textAlign: 'center', padding: '24px' }}>No student enrollments or payments yet.</div>
+                ) : notifList
+                    .filter(n => n.type === 'STUDENT_PAYMENT' || n.type === 'STUDENT_ENROLLMENT')
+                    .map(n => (
+                  <div key={`sn-${n.id}`} style={{
+                    display: 'flex', alignItems: 'flex-start', gap: '12px',
+                    padding: '12px 14px', borderRadius: '8px',
+                    background: n.isRead ? 'rgba(255,255,255,0.01)' : (
+                      n.type === 'STUDENT_PAYMENT' ? 'rgba(34,197,94,0.07)' : 'rgba(6,182,212,0.07)'
+                    ),
+                    border: `1px solid ${n.isRead ? 'rgba(255,255,255,0.04)' : (
+                      n.type === 'STUDENT_PAYMENT' ? 'rgba(34,197,94,0.25)' : 'rgba(6,182,212,0.25)'
+                    )}`,
+                    cursor: 'pointer', opacity: n.isRead ? 0.7 : 1, transition: 'var(--transition)',
+                  }}
+                  onClick={() => { if (!n.isRead) markNotifRead(n.id); if (n.courseId) navigate('course-detail', { courseId: n.courseId }); }}>
+                    <div style={{ fontSize: '20px', flexShrink: 0 }}>{n.type === 'STUDENT_PAYMENT' ? '💳' : '🎓'}</div>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+                        <span style={{
+                          fontSize: '10px', fontWeight: 700, padding: '2px 7px', borderRadius: '10px',
+                          background: n.type === 'STUDENT_PAYMENT' ? 'rgba(34,197,94,0.2)' : 'rgba(6,182,212,0.2)',
+                          color: n.type === 'STUDENT_PAYMENT' ? '#4ade80' : '#22d3ee',
+                        }}>{n.type === 'STUDENT_PAYMENT' ? 'PAYMENT' : 'ENROLLMENT'}</span>
+                        {!n.isRead && <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: n.type === 'STUDENT_PAYMENT' ? '#4ade80' : '#22d3ee', display: 'inline-block' }} />}
+                      </div>
+                      <div style={{ fontSize: '12px', fontWeight: n.isRead ? 400 : 600, lineHeight: '1.5' }}>{n.message}</div>
+                      <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '3px' }}>
+                        {n.senderUsername && <span>by {n.senderUsername} • </span>}{timeAgo(n.createdAt)}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>

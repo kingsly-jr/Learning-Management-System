@@ -34,11 +34,12 @@ export default function Sidebar({ user, currentPage, currentParams, navigate, lo
     if (role === 'ADMIN') return [...common, {
       label: 'Administration',
       items: [
-        { id: 'admin-users',        icon: '👥', text: 'Students' },
-        { id: 'admin-instructors',  icon: '👨‍🏫', text: 'Instructors' },
-        { id: 'admin-courses',      icon: '📚', text: 'All Courses' },
-        { id: 'admin-cats',         icon: '🏷️', text: 'Categories' },
-        { id: 'admin-payments',     icon: '💳', text: 'Payments' },
+        { id: 'admin-users',         icon: '👥', text: 'Students' },
+        { id: 'admin-instructors',   icon: '👨‍🏫', text: 'Instructors' },
+        { id: 'admin-courses',       icon: '📚', text: 'All Courses' },
+        { id: 'admin-cats',          icon: '🏷️', text: 'Categories' },
+        { id: 'admin-payments',      icon: '💳', text: 'Payments' },
+        { id: 'admin-announcements', icon: '📢', text: 'Announcements' },
       ]
     }];
 

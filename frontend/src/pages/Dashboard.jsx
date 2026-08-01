@@ -25,9 +25,9 @@ export default function Dashboard({ user, navigate, addToast, currentPage = 'das
         setMyCourses(instructorCourses || []);
       } else if (user.role === 'ADMIN') {
         const [usersList, coursesList, categoriesList, activitiesList, notificationsList, feedbacksList, adminStats] = await Promise.all([
-          apiFetch('/users'),
-          apiFetch('/courses'),
-          apiFetch('/categories'),
+          apiFetch('/users').catch(() => []),
+          apiFetch('/courses').catch(() => []),
+          apiFetch('/categories').catch(() => []),
           apiFetch('/admin/activities').catch(() => []),
           apiFetch('/notifications').catch(() => []),
           apiFetch('/feedbacks/recent').catch(() => []),
@@ -80,11 +80,58 @@ export default function Dashboard({ user, navigate, addToast, currentPage = 'das
     loadDashboardData();
   }, [user]);
 
-  const enrollInCourse = async (courseId) => {
+  const enrollInCourse = async (course) => {
     try {
-      await apiFetch(`/student/courses/${courseId}/enroll`, { method: 'POST' });
-      addToast('Successfully enrolled in course! 🎓', 'success');
-      loadDashboardData();
+      // Free course
+      if (!course.price || course.price <= 0) {
+        await apiFetch(`/student/courses/${course.id}/enroll`, { method: 'POST' });
+        addToast('Successfully enrolled in course! 🎓', 'success');
+        loadDashboardData();
+        return;
+      }
+
+      // Paid course flow (Razorpay)
+      const data = await apiFetch(`/payments/create-order/${course.id}`, { method: 'POST' });
+      if (!data.orderId) throw new Error("Failed to create payment order");
+
+      const options = {
+        key: import.meta.env.VITE_RAZORPAY_KEY_ID,
+        amount: course.price * 100,
+        currency: "INR",
+        name: "LearnSphere LMS",
+        description: `Enroll in ${course.title}`,
+        order_id: data.orderId,
+        handler: async function (response) {
+          try {
+            await apiFetch(`/payments/verify-payment`, {
+              method: 'POST',
+              body: JSON.stringify(response)
+            });
+            addToast('Payment successful! Welcome to the course. 🎓', 'success');
+            loadDashboardData();
+          } catch (err) {
+            addToast('Payment verification failed: ' + err.message, 'error');
+          }
+        },
+        prefill: {
+          name: user?.username,
+          email: user?.email,
+        },
+        theme: {
+          color: "#6366f1",
+        },
+      };
+
+      if (!window.Razorpay) {
+        addToast('Payment gateway script failed to load. Please refresh the page.', 'error');
+        return;
+      }
+
+      const rzp = new window.Razorpay(options);
+      rzp.on('payment.failed', function (response) {
+        addToast('Payment failed: ' + response.error.description, 'error');
+      });
+      rzp.open();
     } catch (err) {
       addToast(err.message, 'error');
     }
@@ -169,7 +216,7 @@ export default function Dashboard({ user, navigate, addToast, currentPage = 'das
                       <button className="btn btn-secondary btn-sm" style={{ flex: 1 }} onClick={() => navigate('course-detail', { courseId: c.id })}>
                         👁️ View Details
                       </button>
-                      <button className="btn btn-primary btn-sm" style={{ flex: 1 }} onClick={() => enrollInCourse(c.id)}>
+                      <button className="btn btn-primary btn-sm" style={{ flex: 1 }} onClick={() => enrollInCourse(c)}>
                         💳 Enroll Now
                       </button>
                     </div>

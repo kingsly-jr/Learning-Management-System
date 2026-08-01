@@ -42,13 +42,20 @@ public class FeedbackService {
     public void replyToFeedback(Long id, String adminUsername, String replyContent) {
         Feedback feedback = feedbackRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Feedback not found"));
         
-        // Mark as read when replied
+        // Mark as read and store the admin reply
         feedback.setRead(true);
+        feedback.setAdminReply(replyContent);
         feedbackRepository.save(feedback);
+
+        // Include a snippet of the original report so the instructor knows which message was replied to
+        String originalSnippet = feedback.getContent();
+        if (originalSnippet != null && originalSnippet.length() > 50) {
+            originalSnippet = originalSnippet.substring(0, 50) + "...";
+        }
 
         // Send notification to the user who submitted the feedback
         Notification notification = new Notification(
-            "Admin reply to your feedback: " + replyContent,
+            "💬 Admin replied to your report (\"" + originalSnippet + "\"): " + replyContent,
             feedback.getUsername(),
             adminUsername,
             null,

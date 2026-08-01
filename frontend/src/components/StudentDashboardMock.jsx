@@ -35,6 +35,14 @@ export default function StudentDashboardMock({ user, stats, dashboardData, myCou
       })[0]
     : null;
 
+  const [announcements, setAnnouncements] = useState([]);
+
+  React.useEffect(() => {
+    apiFetch('/announcements')
+      .then(data => setAnnouncements(data || []))
+      .catch(() => {});
+  }, []);
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '32px', paddingBottom: '40px' }}>
       
@@ -65,6 +73,26 @@ export default function StudentDashboardMock({ user, stats, dashboardData, myCou
           </div>
         </div>
       </div>
+
+      {/* Official Announcements Feed */}
+      {announcements.length > 0 && (
+        <div style={{ background: 'var(--bg-secondary)', borderRadius: 'var(--radius-lg)', padding: '24px', border: '1px solid rgba(34, 197, 94, 0.3)' }}>
+          <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px', color: '#22c55e' }}>
+            📢 Campus Announcements
+          </h3>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            {announcements.map(a => (
+              <div key={a.id} style={{ padding: '16px', background: 'var(--bg-primary)', borderRadius: 'var(--radius-md)', borderLeft: '4px solid #22c55e' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
+                  <span style={{ fontWeight: 'bold', fontSize: '15px' }}>{a.title}</span>
+                  <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>{new Date(a.createdAt).toLocaleDateString()}</span>
+                </div>
+                <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: 0, whiteSpace: 'pre-wrap' }}>{a.content}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* 8 Stats Cards */}
       <div className="stats-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))' }}>

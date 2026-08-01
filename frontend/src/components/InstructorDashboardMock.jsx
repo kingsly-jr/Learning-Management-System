@@ -5,21 +5,25 @@ export default function InstructorDashboardMock({ user, dashboardData, myCourses
   const { stats, upcomingClasses, leaderboard, pendingGrading } = dashboardData || {};
 
   const [showFeedbackModal, setShowFeedbackModal] = useState(false);
+  const [feedbackCategory, setFeedbackCategory] = useState('General Question');
+  const [feedbackUrgency, setFeedbackUrgency] = useState('NORMAL');
   const [feedbackContent, setFeedbackContent] = useState('');
 
   const submitFeedback = async () => {
     if (!feedbackContent.trim()) {
-      if (addToast) addToast('Feedback cannot be empty', 'error');
-      else alert('Feedback cannot be empty');
+      if (addToast) addToast('Message content cannot be empty', 'error');
+      else alert('Message content cannot be empty');
       return;
     }
     try {
+      const urgencyTag = feedbackUrgency === 'URGENT' ? ' 🚨 [URGENT]' : '';
+      const fullMessage = `[${feedbackCategory}]${urgencyTag} ${feedbackContent}`;
       await apiFetch('/feedbacks', {
         method: 'POST',
-        body: JSON.stringify({ content: feedbackContent })
+        body: JSON.stringify({ content: fullMessage })
       });
-      if (addToast) addToast('Feedback submitted successfully!', 'success');
-      else alert('Feedback submitted successfully!');
+      if (addToast) addToast('Message sent to Admin successfully! 📩', 'success');
+      else alert('Message sent to Admin successfully!');
       setShowFeedbackModal(false);
       setFeedbackContent('');
     } catch (err) {
@@ -88,6 +92,14 @@ export default function InstructorDashboardMock({ user, dashboardData, myCourses
     }
   };
 
+  const [announcements, setAnnouncements] = useState([]);
+
+  React.useEffect(() => {
+    apiFetch('/announcements')
+      .then(data => setAnnouncements(data || []))
+      .catch(() => {});
+  }, []);
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '32px', paddingBottom: '40px' }}>
       
@@ -97,16 +109,36 @@ export default function InstructorDashboardMock({ user, dashboardData, myCourses
         <button 
           onClick={() => setShowFeedbackModal(true)}
           style={{
-            background: 'rgba(59,130,246,0.1)', color: '#60a5fa', border: '1px solid rgba(59,130,246,0.3)',
-            padding: '8px 16px', borderRadius: '20px', cursor: 'pointer', fontSize: '14px', fontWeight: '600',
+            background: 'rgba(59,130,246,0.15)', color: '#60a5fa', border: '1px solid rgba(59,130,246,0.3)',
+            padding: '10px 20px', borderRadius: '20px', cursor: 'pointer', fontSize: '14px', fontWeight: '600',
             transition: 'var(--transition)'
           }}
-          onMouseEnter={e => e.currentTarget.style.background = 'rgba(59,130,246,0.2)'}
-          onMouseLeave={e => e.currentTarget.style.background = 'rgba(59,130,246,0.1)'}
+          onMouseEnter={e => e.currentTarget.style.background = 'rgba(59,130,246,0.25)'}
+          onMouseLeave={e => e.currentTarget.style.background = 'rgba(59,130,246,0.15)'}
         >
-          💬 Give Feedback
+          📩 Message Admin / Report
         </button>
       </div>
+
+      {/* ─── ADMIN ANNOUNCEMENTS FEED ─── */}
+      {announcements.length > 0 && (
+        <div style={{ background: 'var(--bg-secondary)', borderRadius: 'var(--radius-lg)', padding: '24px', border: '1px solid rgba(99,102,241,0.3)' }}>
+          <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px', color: '#6366f1' }}>
+            📢 Official Admin Announcements
+          </h3>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            {announcements.map(a => (
+              <div key={a.id} style={{ padding: '16px', background: 'var(--bg-primary)', borderRadius: 'var(--radius-md)', borderLeft: '4px solid #6366f1' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
+                  <span style={{ fontWeight: 'bold', fontSize: '15px' }}>{a.title}</span>
+                  <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>{new Date(a.createdAt).toLocaleDateString()}</span>
+                </div>
+                <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: 0, whiteSpace: 'pre-wrap' }}>{a.content}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* ─── QUICK STATS ─── */}
       <div className="stats-grid">
@@ -281,40 +313,89 @@ export default function InstructorDashboardMock({ user, dashboardData, myCourses
           </div>
         </div>
       )}
-      {/* Feedback Modal */}
+      {/* Message Admin / Report Modal */}
       {showFeedbackModal && (
         <div style={{
           position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, 
-          background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999
-        }}>
-          <div style={{
-            background: 'var(--bg-secondary)', padding: '24px', borderRadius: '12px',
-            width: '100%', maxWidth: '500px', border: '1px solid rgba(255,255,255,0.1)'
-          }}>
-            <h3 style={{ marginTop: 0, marginBottom: '16px', fontSize: '20px' }}>Give Feedback</h3>
-            <p style={{ color: 'var(--text-muted)', fontSize: '14px', marginBottom: '16px' }}>
-              We value your feedback! Let us know how we can improve the platform.
+          background: 'rgba(0,0,0,0.8)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999, padding: '20px'
+        }}
+        onClick={() => setShowFeedbackModal(false)}
+        >
+          <div 
+            onClick={e => e.stopPropagation()}
+            style={{
+              background: 'var(--bg-secondary)', padding: '32px', borderRadius: 'var(--radius-lg)',
+              width: '100%', maxWidth: '520px', border: '1px solid var(--glass-border)',
+              boxShadow: 'var(--shadow-card), 0 0 60px rgba(0,0,0,0.9)',
+              display: 'flex', flexDirection: 'column', gap: '20px'
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <h3 style={{ margin: 0, fontSize: '20px', fontWeight: 'bold' }}>📩 Send Message / Report to Admin</h3>
+              <button onClick={() => setShowFeedbackModal(false)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', fontSize: '20px', cursor: 'pointer' }}>✕</button>
+            </div>
+            
+            <p style={{ color: 'var(--text-muted)', fontSize: '14px', margin: 0 }}>
+              Need help, have a inquiry about payouts, or want to report an issue? Send a direct message to the Administration.
             </p>
-            <textarea
-              value={feedbackContent}
-              onChange={(e) => setFeedbackContent(e.target.value)}
-              placeholder="Type your feedback here..."
-              style={{
-                width: '100%', height: '120px', padding: '12px', borderRadius: '8px',
-                background: 'rgba(0,0,0,0.2)', border: '1px solid rgba(255,255,255,0.1)',
-                color: '#fff', fontSize: '14px', resize: 'vertical', marginBottom: '16px'
-              }}
-            />
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px' }}>
-              <button 
-                onClick={() => setShowFeedbackModal(false)}
-                className="btn btn-secondary"
-              >Cancel</button>
-              <button 
-                onClick={submitFeedback}
-                className="btn btn-primary"
-              >Submit Feedback</button>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              <div>
+                <label style={{ fontSize: '13px', fontWeight: '600', display: 'block', marginBottom: '6px', color: 'var(--text-secondary)' }}>Message Category</label>
+                <select
+                  className="form-input"
+                  style={{
+                    width: '100%', padding: '12px', borderRadius: 'var(--radius-md)',
+                    background: 'var(--bg-primary)', border: '1px solid var(--glass-border)',
+                    color: '#fff', fontSize: '14px', outline: 'none'
+                  }}
+                  value={feedbackCategory}
+                  onChange={e => setFeedbackCategory(e.target.value)}
+                >
+                  <option value="General Question" style={{ background: '#18181B', color: '#FFF' }}>📌 General Question</option>
+                  <option value="Technical Issue" style={{ background: '#18181B', color: '#FFF' }}>⚠️ Technical Issue / Bug Report</option>
+                  <option value="Payout Inquiry" style={{ background: '#18181B', color: '#FFF' }}>💳 Payout / Earnings Inquiry</option>
+                  <option value="Others" style={{ background: '#18181B', color: '#FFF' }}>📁 Others / Custom Report</option>
+                </select>
+              </div>
+
+              <div>
+                <label style={{ fontSize: '13px', fontWeight: '600', display: 'block', marginBottom: '6px', color: 'var(--text-secondary)' }}>Urgency Level</label>
+                <select
+                  className="form-input"
+                  style={{
+                    width: '100%', padding: '12px', borderRadius: 'var(--radius-md)',
+                    background: 'var(--bg-primary)', border: '1px solid var(--glass-border)',
+                    color: '#fff', fontSize: '14px', outline: 'none'
+                  }}
+                  value={feedbackUrgency}
+                  onChange={e => setFeedbackUrgency(e.target.value)}
+                >
+                  <option value="NORMAL" style={{ background: '#18181B', color: '#FFF' }}>🟢 Normal Priority</option>
+                  <option value="URGENT" style={{ background: '#18181B', color: '#FFF' }}>🚨 Urgent (Requires Immediate Attention)</option>
+                </select>
+              </div>
+
+              <div>
+                <label style={{ fontSize: '13px', fontWeight: '600', display: 'block', marginBottom: '6px', color: 'var(--text-secondary)' }}>Message Details</label>
+                <textarea
+                  value={feedbackContent}
+                  onChange={(e) => setFeedbackContent(e.target.value)}
+                  placeholder="Type your message or report details here..."
+                  className="form-input"
+                  style={{
+                    width: '100%', height: '130px', padding: '12px', borderRadius: 'var(--radius-md)',
+                    background: 'var(--bg-primary)', border: '1px solid var(--glass-border)',
+                    color: '#fff', fontSize: '14px', resize: 'vertical', outline: 'none', fontFamily: 'inherit'
+                  }}
+                />
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', marginTop: '8px' }}>
+              <button onClick={() => setShowFeedbackModal(false)} className="btn btn-secondary" style={{ padding: '10px 20px' }}>Cancel</button>
+              <button onClick={submitFeedback} className="btn btn-primary" style={{ padding: '10px 24px' }}>📩 Send Message</button>
             </div>
           </div>
         </div>
