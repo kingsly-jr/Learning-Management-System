@@ -59,6 +59,13 @@
 			<optional>true</optional>
 		</dependency>
 
+		<!-- Dotenv for loading .env variables -->
+		<dependency>
+			<groupId>io.github.cdimascio</groupId>
+			<artifactId>dotenv-java</artifactId>
+			<version>3.0.0</version>
+		</dependency>
+
 		<!-- Razorpay -->
 		<dependency>
 			<groupId>com.razorpay</groupId>
