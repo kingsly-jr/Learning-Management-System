@@ -108,6 +108,7 @@ body {
   font-weight: 700;
   background: var(--grad-primary);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 .auth-logo p { color: var(--text-muted); font-size: 14px; margin-top: 4px; }
@@ -249,6 +250,7 @@ select.form-input option { background: #18181B; color: var(--text-primary); }
   font-weight: 700;
   background: var(--grad-primary);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -269,7 +271,7 @@ select.form-input option { background: #18181B; color: var(--text-primary); }
   flex-shrink: 0;
 }
 .user-info { min-width: 0; }
-.user-info .name { font-size: 14px; font-weight: 600; truncate: ellipsis; }
+.user-info .name { font-size: 14px; font-weight: 600; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
 .user-info .role-badge {
   display: inline-block;
   font-size: 10px;
@@ -538,7 +540,7 @@ tr:hover td { background: rgba(255,255,255,0.02); }
   inset: -50%;
   background: radial-gradient(circle at center, rgba(255,255,255,0.02) 0%, transparent 60%);
 }
-.cert-title { font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; background: var(--grad-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.cert-title { font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; background: var(--grad-primary); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .cert-code { font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: var(--text-muted); letter-spacing: 0.15em; margin-top: 8px; }
 
 /* ─── QUIZ ─── */

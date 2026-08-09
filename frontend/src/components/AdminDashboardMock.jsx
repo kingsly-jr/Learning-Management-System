@@ -75,9 +75,21 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
 
   const clearAllNotifs = async () => {
     try {
-      await apiFetch('/notifications/clear-all', { method: 'DELETE' });
+      await Promise.all([
+        apiFetch('/notifications/clear-all', { method: 'DELETE' }).catch(() => {}),
+        apiFetch('/feedbacks/clear-all', { method: 'DELETE' }).catch(() => {})
+      ]);
       setNotifList([]);
-      addToast('All notifications cleared', 'success');
+      setFeedbackList([]);
+      addToast('All inbox items cleared', 'success');
+    } catch (err) { addToast(err.message, 'error'); }
+  };
+
+  const deleteFeedback = async (id) => {
+    try {
+      await apiFetch(`/feedbacks/${id}`, { method: 'DELETE' });
+      setFeedbackList(prev => prev.filter(f => f.id !== id));
+      addToast('Report deleted', 'success');
     } catch (err) { addToast(err.message, 'error'); }
   };
 
@@ -642,6 +654,7 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
                       <button onClick={() => setReplyingTo(replyingTo === f.id ? null : f.id)} style={smallBtnStyle('rgba(59,130,246,0.15)', '#60a5fa')}>
                         {replyingTo === f.id ? 'Cancel' : f.adminReply ? '✏️ Edit Reply' : 'Reply'}
                       </button>
+                      <button onClick={() => deleteFeedback(f.id)} style={smallBtnStyle('rgba(239,68,68,0.15)', '#f87171')}>Delete</button>
                     </div>
                     {replyingTo === f.id && (
                       <div style={{ marginTop: '8px', display: 'flex', gap: '8px' }}>

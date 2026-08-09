@@ -63,4 +63,12 @@ public class FeedbackService {
         );
         notificationRepository.save(notification);
     }
+
+    public void clearAllFeedback() {
+        feedbackRepository.deleteAll();
+    }
+
+    public void deleteFeedback(Long id) {
+        feedbackRepository.deleteById(id);
+    }
 }

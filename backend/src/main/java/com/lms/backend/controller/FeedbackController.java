@@ -62,4 +62,18 @@ public class FeedbackController {
         feedbackService.replyToFeedback(id, authentication.getName(), replyContent);
         return ResponseEntity.ok().build();
     }
+
+    @DeleteMapping("/clear-all")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Void> clearAllFeedback() {
+        feedbackService.clearAllFeedback();
+        return ResponseEntity.ok().build();
+    }
+
+    @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Void> deleteFeedback(@PathVariable Long id) {
+        feedbackService.deleteFeedback(id);
+        return ResponseEntity.ok().build();
+    }
 }
