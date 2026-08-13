@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { apiFetch } from '../utils/api.js';
 import CertificateGenerator from '../components/CertificateGenerator.jsx';
 
@@ -6,13 +6,15 @@ export default function StudentMyLearning({ user, navigate, addToast }) {
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [certEnrollment, setCertEnrollment] = useState(null); // null = hidden
+  const hasData = useRef(false);
 
   useEffect(() => {
     const load = async () => {
-      setLoading(true);
+      if (!hasData.current) setLoading(true);
       try {
         const list = await apiFetch('/student/courses');
         setCourses(list || []);
+        hasData.current = true;
       } catch (err) {
         addToast(err.message, 'error');
       } finally {
@@ -22,8 +24,19 @@ export default function StudentMyLearning({ user, navigate, addToast }) {
     load();
   }, []);
 
-  if (loading) {
-    return <div className="loading-overlay" style={{ position: 'relative', height: '100px' }}><div className="spinner"></div></div>;
+  if (loading && !hasData.current) {
+    return (
+      <div style={{ padding: '28px' }}>
+        {[1, 2, 3].map(i => (
+          <div key={i} style={{
+            height: '100px', borderRadius: '14px', marginBottom: '16px',
+            background: 'rgba(255,255,255,0.04)',
+            animation: 'pulse 1.5s ease-in-out infinite',
+          }} />
+        ))}
+        <style>{`@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }`}</style>
+      </div>
+    );
   }
 
   return (

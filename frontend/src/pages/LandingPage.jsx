@@ -466,7 +466,6 @@ export default function LandingPage({ login, addToast, publicTab, setPublicTab, 
                       )}
                       <h4 style={{ marginBottom: '4px' }}>{inst.username}</h4>
                       <p className="text-sm text-warning" style={{ fontWeight: 'bold', marginBottom: '8px' }}>Platform Instructor</p>
-                      <p className="text-xs text-muted" style={{ wordBreak: 'break-all' }}>Contact: {inst.email}</p>
                     </div>
                   ))}
                   {instructorsList.length === 0 && (

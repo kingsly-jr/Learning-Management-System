@@ -107,11 +107,9 @@ public class StudentDashboardService {
         }
         data.setUpcomingClasses(classes);
 
-        // 6. Leaderboard (Global Top 5 for now)
-        List<java.util.Map<String, Object>> leaderboard = studentRepository.findAll().stream()
-                .filter(s -> s.getXp() != null && s.getXp() > 0)
-                .sorted((s1, s2) -> Long.compare(s2.getXp(), s1.getXp()))
-                .limit(5)
+        // 6. Leaderboard — let the DB do the heavy work (sorted + limited SQL query)
+        List<java.util.Map<String, Object>> leaderboard = studentRepository.findTop5ByXpNotNullOrderByXpDesc()
+                .stream()
                 .map(s -> java.util.Map.<String, Object>of(
                         "username", s.getUsername(),
                         "xp", s.getXp(),

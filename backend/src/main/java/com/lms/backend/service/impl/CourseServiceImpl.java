@@ -74,12 +74,52 @@ public class CourseServiceImpl implements CourseService {
         }
     }
 
+    private void validateCategoryData(CategoryDTO dto) {
+        if (dto == null) throw new IllegalArgumentException("Category data cannot be null");
+
+        if (dto.getName() == null || dto.getName().trim().isEmpty()) {
+            throw new IllegalArgumentException("Category name is required.");
+        }
+        String name = dto.getName().trim();
+        if (name.length() < 2 || name.length() > 60) {
+            throw new IllegalArgumentException("Category name must be between 2 and 60 characters.");
+        }
+        if (name.matches("^\\d+$")) {
+            throw new IllegalArgumentException("Category name must contain text, not just numbers.");
+        }
+        if (name.contains("<") || name.contains(">")) {
+            throw new IllegalArgumentException("HTML tags are not allowed in category name.");
+        }
+
+        if (dto.getDescription() != null && !dto.getDescription().trim().isEmpty()) {
+            String desc = dto.getDescription().trim();
+            if (desc.length() > 500) {
+                throw new IllegalArgumentException("Category description cannot exceed 500 characters.");
+            }
+            if (desc.matches("^\\d+$")) {
+                throw new IllegalArgumentException("Category description must contain text, not just numbers.");
+            }
+            if (desc.contains("<") || desc.contains(">")) {
+                throw new IllegalArgumentException("HTML tags are not allowed in description.");
+            }
+        }
+
+        if (dto.getThumbnailUrl() != null && !dto.getThumbnailUrl().trim().isEmpty()) {
+            String url = dto.getThumbnailUrl().trim();
+            if (!url.startsWith("http://") && !url.startsWith("https://")) {
+                throw new IllegalArgumentException("Thumbnail URL must start with http:// or https://");
+            }
+        }
+    }
+
     @Override
     public CategoryDTO createCategory(CategoryDTO categoryDTO) {
-        if (categoryRepository.existsByName(categoryDTO.getName())) {
-            throw new IllegalArgumentException("Category with name '" + categoryDTO.getName() + "' already exists");
+        validateCategoryData(categoryDTO);
+        if (categoryRepository.existsByName(categoryDTO.getName().trim())) {
+            throw new IllegalArgumentException("Category with name '" + categoryDTO.getName().trim() + "' already exists");
         }
-        Category category = new Category(categoryDTO.getName(), categoryDTO.getDescription());
+        Category category = new Category(categoryDTO.getName().trim(), categoryDTO.getDescription() != null ? categoryDTO.getDescription().trim() : null);
+        category.setThumbnailUrl(categoryDTO.getThumbnailUrl() != null ? categoryDTO.getThumbnailUrl().trim() : null);
         categoryRepository.save(category);
         adminActivityLogService.log("CATEGORY_CREATED",
             "New category '" + category.getName() + "' created",
@@ -89,17 +129,18 @@ public class CourseServiceImpl implements CourseService {
 
     @Override
     public CategoryDTO updateCategory(Long id, CategoryDTO categoryDTO) {
+        validateCategoryData(categoryDTO);
         Category category = categoryRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Category not found"));
 
-        if (!category.getName().equalsIgnoreCase(categoryDTO.getName())
-                && categoryRepository.existsByName(categoryDTO.getName())) {
-            throw new IllegalArgumentException("Category with name '" + categoryDTO.getName() + "' already exists");
+        if (!category.getName().equalsIgnoreCase(categoryDTO.getName().trim())
+                && categoryRepository.existsByName(categoryDTO.getName().trim())) {
+            throw new IllegalArgumentException("Category with name '" + categoryDTO.getName().trim() + "' already exists");
         }
 
-        category.setName(categoryDTO.getName());
-        category.setDescription(categoryDTO.getDescription());
-        category.setThumbnailUrl(categoryDTO.getThumbnailUrl());
+        category.setName(categoryDTO.getName().trim());
+        category.setDescription(categoryDTO.getDescription() != null ? categoryDTO.getDescription().trim() : null);
+        category.setThumbnailUrl(categoryDTO.getThumbnailUrl() != null ? categoryDTO.getThumbnailUrl().trim() : null);
         categoryRepository.save(category);
         return new CategoryDTO(category);
     }
@@ -127,8 +168,67 @@ public class CourseServiceImpl implements CourseService {
                 .collect(Collectors.toList());
     }
 
+    private void validateCourseData(CourseDTO dto) {
+        if (dto == null) throw new IllegalArgumentException("Course data cannot be null");
+        
+        if (dto.getTitle() == null || dto.getTitle().trim().isEmpty()) {
+            throw new IllegalArgumentException("Course title is required.");
+        }
+        String title = dto.getTitle().trim();
+        if (title.length() < 3 || title.length() > 100) {
+            throw new IllegalArgumentException("Course title must be between 3 and 100 characters.");
+        }
+        if (title.matches("^\\d+$")) {
+            throw new IllegalArgumentException("Course title must contain text, not just numbers.");
+        }
+        if (title.contains("<") || title.contains(">")) {
+            throw new IllegalArgumentException("HTML tags are not allowed in course title.");
+        }
+
+        if (dto.getSubtitle() != null && !dto.getSubtitle().trim().isEmpty()) {
+            String subtitle = dto.getSubtitle().trim();
+            if (subtitle.length() > 150) {
+                throw new IllegalArgumentException("Subtitle cannot exceed 150 characters.");
+            }
+            if (subtitle.matches("^\\d+$")) {
+                throw new IllegalArgumentException("Subtitle must contain text, not just numbers.");
+            }
+        }
+
+        if (dto.getDescription() != null && !dto.getDescription().trim().isEmpty()) {
+            String desc = dto.getDescription().trim();
+            if (desc.length() > 2000) {
+                throw new IllegalArgumentException("Description cannot exceed 2000 characters.");
+            }
+            if (desc.contains("<") || desc.contains(">")) {
+                throw new IllegalArgumentException("HTML tags are not allowed in description.");
+            }
+        }
+
+        if (dto.getCategoryId() == null) {
+            throw new IllegalArgumentException("Category selection is required.");
+        }
+
+        if (dto.getPrice() != null) {
+            if (dto.getPrice() < 0) {
+                throw new IllegalArgumentException("Price cannot be negative.");
+            }
+            if (dto.getPrice() > 100000) {
+                throw new IllegalArgumentException("Price cannot exceed ₹1,00,000.");
+            }
+        }
+
+        if (dto.getThumbnailUrl() != null && !dto.getThumbnailUrl().trim().isEmpty()) {
+            String url = dto.getThumbnailUrl().trim();
+            if (!url.startsWith("http://") && !url.startsWith("https://")) {
+                throw new IllegalArgumentException("Thumbnail URL must start with http:// or https://");
+            }
+        }
+    }
+
     @Override
     public CourseDTO createCourse(CourseDTO courseDTO, String username) {
+        validateCourseData(courseDTO);
         Instructor instructor;
         if (isAdmin(username)) {
             if (courseDTO.getInstructorId() == null) {
@@ -174,6 +274,7 @@ public class CourseServiceImpl implements CourseService {
 
     @Override
     public CourseDTO updateCourse(Long courseId, CourseDTO courseDTO, String username) {
+        validateCourseData(courseDTO);
         Course course = courseRepository.findById(courseId)
                 .orElseThrow(() -> new IllegalArgumentException("Course not found"));
 
@@ -251,6 +352,7 @@ public class CourseServiceImpl implements CourseService {
     @Transactional(readOnly = true)
     public List<CourseDTO> getCoursesForUser(String username, String search) {
         if (isAdmin(username)) {
+            // Admin sees all courses (published + draft) — findAll() is correct here
             return courseRepository.findAll().stream()
                     .map(CourseDTO::new)
                     .collect(Collectors.toList());

@@ -70,11 +70,13 @@ public class UserServiceImpl implements UserService {
     @Override
     @Transactional(readOnly = true)
     public List<UserDTO> getAllUsers() {
+        // Load all student counts in one batch GROUP BY query instead of N separate COUNT queries
+        java.util.Map<Long, Long> studentCountByInstructor = enrollmentRepository.countPerInstructorAsMap();
         List<UserDTO> allUsers = new ArrayList<>();
         allUsers.addAll(studentRepository.findAll().stream().map(UserDTO::new).collect(Collectors.toList()));
         allUsers.addAll(instructorRepository.findAll().stream().map(inst -> {
             UserDTO dto = new UserDTO(inst);
-            dto.setStudentCount(enrollmentRepository.countByCourseInstructorId(inst.getId()));
+            dto.setStudentCount(studentCountByInstructor.getOrDefault(inst.getId(), 0L));
             return dto;
         }).collect(Collectors.toList()));
         allUsers.addAll(adminUserRepository.findAll().stream().map(UserDTO::new).collect(Collectors.toList()));
@@ -84,9 +86,16 @@ public class UserServiceImpl implements UserService {
     @Override
     @Transactional(readOnly = true)
     public List<UserDTO> getPublicInstructors() {
+        // Load all student counts in one batch GROUP BY query instead of N separate COUNT queries
+        java.util.Map<Long, Long> studentCountByInstructor = enrollmentRepository.countPerInstructorAsMap();
         return instructorRepository.findAll().stream().map(inst -> {
             UserDTO dto = new UserDTO(inst);
-            dto.setStudentCount(enrollmentRepository.countByCourseInstructorId(inst.getId()));
+            dto.setStudentCount(studentCountByInstructor.getOrDefault(inst.getId(), 0L));
+            // Security: scrub private contact details before sending to the public endpoint
+            dto.setEmail(null);
+            dto.setPhoneNumber(null);
+            dto.setGovernmentId(null);
+            dto.setResumeUrl(null);
             return dto;
         }).collect(Collectors.toList());
     }

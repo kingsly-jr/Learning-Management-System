@@ -6,6 +6,7 @@ export default function AdminLogin({ login, addToast }) {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -65,17 +66,21 @@ export default function AdminLogin({ login, addToast }) {
               autoComplete="username" 
             />
           </div>
-          <div className="form-group">
+          <div className="form-group" style={{ position: 'relative' }}>
             <label className="form-label">Password</label>
             <input 
               className="form-input" 
-              type="password" 
+              type={showPassword ? 'text' : 'password'} 
               placeholder="Enter admin password" 
               value={password} 
               onChange={(e) => setPassword(e.target.value)} 
               required 
-              autoComplete="current-password" 
+              autoComplete="current-password"
+              style={{ paddingRight: '40px' }}
             />
+            <button type="button" onClick={() => setShowPassword(!showPassword)} style={{ position: 'absolute', right: '12px', top: '38px', background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '16px' }}>
+              {showPassword ? '🙈' : '👁️'}
+            </button>
           </div>
           <button className="btn btn-primary btn-full" type="submit" disabled={loading} style={{ marginTop: '10px' }}>
             {loading ? 'Signing in…' : 'Sign In as Admin'}

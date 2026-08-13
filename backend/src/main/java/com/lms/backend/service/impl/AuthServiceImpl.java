@@ -63,6 +63,13 @@ public class AuthServiceImpl implements AuthService {
         }
 
         String roleStr = request.getRole() != null ? request.getRole() : "STUDENT";
+
+        // Security: Instructors and Admins must be created by an Administrator.
+        // Block self-registration for privileged roles via the public endpoint.
+        if (roleStr.equalsIgnoreCase("INSTRUCTOR") || roleStr.equalsIgnoreCase("ADMIN")) {
+            throw new IllegalArgumentException("Public self-registration is disabled for Instructors and Admins. Please contact your Administrator.");
+        }
+
         Role role = roleRepository.findByName(roleStr.toUpperCase())
                 .orElseThrow(() -> new IllegalArgumentException("Role not found: " + roleStr));
 

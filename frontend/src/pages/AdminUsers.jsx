@@ -11,6 +11,7 @@ export default function AdminUsers({ filterRole, navigate, addToast }) {
   const [createEmail, setCreateEmail] = useState('');
   const [createPassword, setCreatePassword] = useState('');
   const [isCreating, setIsCreating] = useState(false);
+  const [showCreatePassword, setShowCreatePassword] = useState(false);
 
   // Edit User State
   const [editingUser, setEditingUser] = useState(null);
@@ -377,9 +378,12 @@ export default function AdminUsers({ filterRole, navigate, addToast }) {
                 <label className="form-label">Email</label>
                 <input type="email" className="form-input" value={createEmail} onChange={e => setCreateEmail(e.target.value)} required />
               </div>
-              <div className="form-group mb-4">
+              <div className="form-group mb-4" style={{ position: 'relative' }}>
                 <label className="form-label">Password</label>
-                <input type="password" className="form-input" value={createPassword} onChange={e => setCreatePassword(e.target.value)} required />
+                <input type={showCreatePassword ? 'text' : 'password'} className="form-input" value={createPassword} onChange={e => setCreatePassword(e.target.value)} required style={{ paddingRight: '40px' }} />
+                <button type="button" onClick={() => setShowCreatePassword(!showCreatePassword)} style={{ position: 'absolute', right: '12px', top: '38px', background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '16px' }}>
+                  {showCreatePassword ? '🙈' : '👁️'}
+                </button>
               </div>
               <div className="flex gap-2 justify-end">
                 <button type="button" className="btn btn-secondary" onClick={() => setShowCreateModal(false)} disabled={isCreating}>Cancel</button>

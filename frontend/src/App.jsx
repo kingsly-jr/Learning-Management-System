@@ -172,7 +172,8 @@ export default function App() {
   useEffect(() => {
     if (token) {
       fetchNotifications();
-      const interval = setInterval(fetchNotifications, 10000);
+      // Poll every 30 seconds (was 10s) - reduces unnecessary network traffic while navigating
+      const interval = setInterval(fetchNotifications, 30000);
       return () => clearInterval(interval);
     }
   }, [token]);

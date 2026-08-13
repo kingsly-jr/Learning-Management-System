@@ -25,6 +25,62 @@ export default function AdminCourses({ currentParams, navigate, addToast, fetchN
     reviewStatus: ''
   };
   const [formData, setFormData] = useState(initialFormState);
+  const [formErrors, setFormErrors] = useState({});
+  const [formTouched, setFormTouched] = useState({});
+
+  const validateCourseForm = (data) => {
+    const errs = {};
+    const title = (data.title || '').trim();
+    if (!title) {
+      errs.title = 'Course title is required.';
+    } else if (title.length < 3 || title.length > 100) {
+      errs.title = 'Title must be between 3 and 100 characters.';
+    } else if (/^\d+$/.test(title)) {
+      errs.title = 'Course title must contain valid text (not just numbers).';
+    } else if (/[<>]/.test(title)) {
+      errs.title = 'HTML tags are not allowed in title.';
+    }
+
+    const subtitle = (data.subtitle || '').trim();
+    if (subtitle) {
+      if (subtitle.length > 150) {
+        errs.subtitle = 'Subtitle cannot exceed 150 characters.';
+      } else if (/^\d+$/.test(subtitle)) {
+        errs.subtitle = 'Subtitle must contain valid text (not just numbers).';
+      }
+    }
+
+    const description = (data.description || '').trim();
+    if (description) {
+      if (description.length > 2000) {
+        errs.description = 'Description cannot exceed 2000 characters.';
+      } else if (/[<>]/.test(description)) {
+        errs.description = 'HTML tags are not allowed in description.';
+      }
+    }
+
+    if (!data.categoryId) {
+      errs.categoryId = 'Please select a category.';
+    }
+
+    if (!data.instructorId) {
+      errs.instructorId = 'Please select an instructor.';
+    }
+
+    const price = parseFloat(data.price);
+    if (isNaN(price) || price < 0) {
+      errs.price = 'Price must be a non-negative number (≥ 0).';
+    } else if (price > 100000) {
+      errs.price = 'Price cannot exceed ₹1,00,000.';
+    }
+
+    const thumbnailUrl = (data.thumbnailUrl || '').trim();
+    if (thumbnailUrl && !/^https?:\/\//i.test(thumbnailUrl)) {
+      errs.thumbnailUrl = 'Thumbnail URL must start with http:// or https://';
+    }
+
+    return errs;
+  };
 
   const loadCourses = async () => {
     setLoading(true);
@@ -61,13 +117,29 @@ export default function AdminCourses({ currentParams, navigate, addToast, fetchN
 
   const handleFormChange = (e) => {
     const { id, value } = e.target;
-    setFormData(prev => ({ ...prev, [id]: value }));
+    const nextForm = { ...formData, [id]: value };
+    setFormData(nextForm);
+    setFormTouched(prev => ({ ...prev, [id]: true }));
+    setFormErrors(validateCourseForm(nextForm));
   };
 
   const handleFormSubmit = async (e, isDraft = false, isPublish = false) => {
     if (e && e.preventDefault) e.preventDefault();
-    if (!formData.categoryId) return addToast('Please select a category', 'error');
-    if (!formData.instructorId) return addToast('Please select an instructor', 'error');
+
+    // Touch all fields on submit attempt
+    const allTouched = {
+      title: true, subtitle: true, description: true,
+      categoryId: true, instructorId: true, price: true, thumbnailUrl: true
+    };
+    setFormTouched(allTouched);
+
+    const validationErrors = validateCourseForm(formData);
+    setFormErrors(validationErrors);
+
+    if (Object.keys(validationErrors).length > 0) {
+      const firstErr = Object.values(validationErrors)[0];
+      return addToast(firstErr, 'error');
+    }
 
     setIsSubmitting(true);
     try {
@@ -144,12 +216,14 @@ export default function AdminCourses({ currentParams, navigate, addToast, fetchN
 
   const openNewModal = () => {
     setFormData(initialFormState);
+    setFormErrors({});
+    setFormTouched({});
     setEditingCourseId(null);
     setShowModal(true);
   };
 
   const openUpdateModal = (c) => {
-    setFormData({
+    const newForm = {
       title: c.title || '',
       subtitle: c.subtitle || '',
       description: c.description || '',
@@ -158,7 +232,10 @@ export default function AdminCourses({ currentParams, navigate, addToast, fetchN
       categoryId: c.categoryId || '',
       instructorId: c.instructorId || '',
       reviewStatus: c.reviewStatus || 'DRAFT'
-    });
+    };
+    setFormData(newForm);
+    setFormErrors({});
+    setFormTouched({});
     setEditingCourseId(c.id);
     setShowModal(true);
   };
@@ -260,15 +337,46 @@ export default function AdminCourses({ currentParams, navigate, addToast, fetchN
             <form onSubmit={(e) => handleFormSubmit(e, false, false)} className="modal-body">
               <div className="form-group mb-3">
                 <label className="form-label">Course Title *</label>
-                <input id="title" className="form-input" placeholder="e.g. Advanced React" value={formData.title} onChange={handleFormChange} required />
+                <input
+                  id="title"
+                  className={`form-input ${formTouched.title && formErrors.title ? 'is-invalid' : ''}`}
+                  style={formTouched.title && formErrors.title ? { borderColor: '#ef4444' } : {}}
+                  placeholder="e.g. Advanced React Development"
+                  value={formData.title}
+                  onChange={handleFormChange}
+                  onBlur={() => setFormTouched(prev => ({ ...prev, title: true }))}
+                  required
+                />
+                {formTouched.title && formErrors.title && <div style={{ color: '#ef4444', fontSize: '12px', marginTop: '4px' }}>{formErrors.title}</div>}
               </div>
+
               <div className="form-group mb-3">
                 <label className="form-label">Subtitle</label>
-                <input id="subtitle" className="form-input" placeholder="Short tagline" value={formData.subtitle} onChange={handleFormChange} />
+                <input
+                  id="subtitle"
+                  className={`form-input ${formTouched.subtitle && formErrors.subtitle ? 'is-invalid' : ''}`}
+                  style={formTouched.subtitle && formErrors.subtitle ? { borderColor: '#ef4444' } : {}}
+                  placeholder="Short tagline for the course"
+                  value={formData.subtitle}
+                  onChange={handleFormChange}
+                  onBlur={() => setFormTouched(prev => ({ ...prev, subtitle: true }))}
+                />
+                {formTouched.subtitle && formErrors.subtitle && <div style={{ color: '#ef4444', fontSize: '12px', marginTop: '4px' }}>{formErrors.subtitle}</div>}
               </div>
+
               <div className="form-group mb-3">
                 <label className="form-label">Description</label>
-                <textarea id="description" className="form-input" rows="3" placeholder="What will students learn?" value={formData.description} onChange={handleFormChange}></textarea>
+                <textarea
+                  id="description"
+                  className={`form-input ${formTouched.description && formErrors.description ? 'is-invalid' : ''}`}
+                  style={formTouched.description && formErrors.description ? { borderColor: '#ef4444' } : {}}
+                  rows="3"
+                  placeholder="What will students learn in this course?"
+                  value={formData.description}
+                  onChange={handleFormChange}
+                  onBlur={() => setFormTouched(prev => ({ ...prev, description: true }))}
+                ></textarea>
+                {formTouched.description && formErrors.description && <div style={{ color: '#ef4444', fontSize: '12px', marginTop: '4px' }}>{formErrors.description}</div>}
               </div>
               
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }} className="mb-3">
@@ -277,29 +385,63 @@ export default function AdminCourses({ currentParams, navigate, addToast, fetchN
                   <SearchableSelect
                     options={categories}
                     value={formData.categoryId}
-                    onChange={(val) => setFormData({ ...formData, categoryId: val })}
+                    onChange={(val) => {
+                      const nextForm = { ...formData, categoryId: val };
+                      setFormData(nextForm);
+                      setFormTouched(prev => ({ ...prev, categoryId: true }));
+                      setFormErrors(validateCourseForm(nextForm));
+                    }}
                     placeholder="Search category..."
                   />
+                  {formTouched.categoryId && formErrors.categoryId && <div style={{ color: '#ef4444', fontSize: '12px', marginTop: '4px' }}>{formErrors.categoryId}</div>}
                 </div>
                 <div className="form-group">
                   <label className="form-label">Assign Instructor *</label>
                   <SearchableSelect
                     options={instructors}
                     value={formData.instructorId}
-                    onChange={(val) => setFormData({ ...formData, instructorId: val })}
+                    onChange={(val) => {
+                      const nextForm = { ...formData, instructorId: val };
+                      setFormData(nextForm);
+                      setFormTouched(prev => ({ ...prev, instructorId: true }));
+                      setFormErrors(validateCourseForm(nextForm));
+                    }}
                     placeholder="Search instructor..."
                   />
+                  {formTouched.instructorId && formErrors.instructorId && <div style={{ color: '#ef4444', fontSize: '12px', marginTop: '4px' }}>{formErrors.instructorId}</div>}
                 </div>
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }} className="mb-4">
                 <div className="form-group">
                   <label className="form-label">Price (₹)</label>
-                  <input id="price" type="number" min="0" step="0.01" className="form-input" value={formData.price} onChange={handleFormChange} />
+                  <input
+                    id="price"
+                    type="number"
+                    min="0"
+                    max="100000"
+                    step="0.01"
+                    className={`form-input ${formTouched.price && formErrors.price ? 'is-invalid' : ''}`}
+                    style={formTouched.price && formErrors.price ? { borderColor: '#ef4444' } : {}}
+                    value={formData.price}
+                    onChange={handleFormChange}
+                    onBlur={() => setFormTouched(prev => ({ ...prev, price: true }))}
+                  />
+                  {formTouched.price && formErrors.price && <div style={{ color: '#ef4444', fontSize: '12px', marginTop: '4px' }}>{formErrors.price}</div>}
                 </div>
                 <div className="form-group">
                   <label className="form-label">Thumbnail URL</label>
-                  <input id="thumbnailUrl" type="url" className="form-input" placeholder="https://..." value={formData.thumbnailUrl} onChange={handleFormChange} />
+                  <input
+                    id="thumbnailUrl"
+                    type="text"
+                    className={`form-input ${formTouched.thumbnailUrl && formErrors.thumbnailUrl ? 'is-invalid' : ''}`}
+                    style={formTouched.thumbnailUrl && formErrors.thumbnailUrl ? { borderColor: '#ef4444' } : {}}
+                    placeholder="https://..."
+                    value={formData.thumbnailUrl}
+                    onChange={handleFormChange}
+                    onBlur={() => setFormTouched(prev => ({ ...prev, thumbnailUrl: true }))}
+                  />
+                  {formTouched.thumbnailUrl && formErrors.thumbnailUrl && <div style={{ color: '#ef4444', fontSize: '12px', marginTop: '4px' }}>{formErrors.thumbnailUrl}</div>}
                 </div>
               </div>
 

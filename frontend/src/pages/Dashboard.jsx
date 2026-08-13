@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { apiFetch } from '../utils/api.js';
 import StudentDashboardMock from '../components/StudentDashboardMock.jsx';
 import InstructorDashboardMock from '../components/InstructorDashboardMock.jsx';
@@ -10,9 +10,12 @@ export default function Dashboard({ user, navigate, addToast, currentPage = 'das
   const [catalog, setCatalog] = useState([]);
   const [dashboardData, setDashboardData] = useState(null);
   const [loading, setLoading] = useState(true);
+  // Track whether we have ever loaded data — allows showing stale data while refreshing
+  const hasData = useRef(false);
 
   const loadDashboardData = async () => {
-    setLoading(true);
+    // Only show full spinner on first load; subsequent refreshes happen silently
+    if (!hasData.current) setLoading(true);
     try {
       if (user.role === 'INSTRUCTOR') {
         const [dashData, instructorCourses, instructorStats] = await Promise.all([
@@ -51,24 +54,21 @@ export default function Dashboard({ user, navigate, addToast, currentPage = 'das
           feedbacks: feedbacksList || [],
         });
       } else {
-        // STUDENT / GRADUATE
-        // Fetch each independently so one failure doesn't blank the whole dashboard
-        let dashData = null;
-        let enrolledList = [];
-        let allCourses = [];
-
-        try { dashData = await apiFetch('/student/dashboard/data'); } catch (e) { console.warn('Dashboard data fetch failed:', e.message); }
-        try { enrolledList = await apiFetch('/student/courses') || []; } catch (e) { console.warn('Enrolled courses fetch failed:', e.message); }
-        try { allCourses = await apiFetch('/courses') || []; } catch (e) { console.warn('All courses fetch failed:', e.message); }
+        // STUDENT — all 3 fetches run concurrently
+        const [dashData, enrolledList, allCourses] = await Promise.all([
+          apiFetch('/student/dashboard/data').catch(e => { console.warn('Dashboard data fetch failed:', e.message); return null; }),
+          apiFetch('/student/courses').catch(e => { console.warn('Enrolled courses fetch failed:', e.message); return []; }),
+          apiFetch('/courses').catch(e => { console.warn('All courses fetch failed:', e.message); return []; }),
+        ]);
 
         setDashboardData(dashData || {});
         setStats(dashData?.stats || {});
-        setMyCourses(enrolledList);
-        // Exclude enrolled or unpublished courses from search catalog recommendations
-        const enrolledIds = enrolledList.map(c => c.id);
-        const filteredCatalog = allCourses.filter(c => c.published && !enrolledIds.includes(c.id));
+        setMyCourses(enrolledList || []);
+        const enrolledIds = (enrolledList || []).map(c => c.id);
+        const filteredCatalog = (allCourses || []).filter(c => c.published && !enrolledIds.includes(c.id));
         setCatalog(filteredCatalog);
       }
+      hasData.current = true;
     } catch (err) {
       addToast(err.message, 'error');
     } finally {
@@ -79,6 +79,22 @@ export default function Dashboard({ user, navigate, addToast, currentPage = 'das
   useEffect(() => {
     loadDashboardData();
   }, [user]);
+
+  // ── Skeleton loader (only shown on very first load, not on tab switches) ──
+  if (loading && !hasData.current) {
+    return (
+      <div style={{ padding: '28px' }}>
+        {[1, 2, 3].map(i => (
+          <div key={i} style={{
+            height: '80px', borderRadius: '14px', marginBottom: '16px',
+            background: 'rgba(255,255,255,0.04)',
+            animation: 'pulse 1.5s ease-in-out infinite',
+          }} />
+        ))}
+        <style>{`@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }`}</style>
+      </div>
+    );
+  }
 
   const enrollInCourse = async (course) => {
     try {
