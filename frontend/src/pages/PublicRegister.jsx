@@ -41,7 +41,8 @@ export default function PublicRegister({ navigate, addToast, setAuthTab, setShow
       <StudentRegistrationForm 
         onSubmit={handleSubmit} 
         loading={loading} 
-        onCancel={() => navigate('home')} 
+        onCancel={() => navigate('home')}
+        onGoToLogin={() => navigate('home', { openLogin: true })}
       />
     </div>
   );

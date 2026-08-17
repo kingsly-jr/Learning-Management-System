@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 
-export default function StudentRegistrationForm({ onSubmit, loading, onCancel }) {
+export default function StudentRegistrationForm({ onSubmit, loading, onCancel, onGoToLogin }) {
   const [formData, setFormData] = useState({
     username: '',
     email: '',
@@ -428,6 +428,19 @@ export default function StudentRegistrationForm({ onSubmit, loading, onCancel })
             {loading ? 'Creating...' : 'Create Account'}
           </button>
         </div>
+
+        {onGoToLogin && (
+          <div style={{ marginTop: '24px', textAlign: 'center', fontSize: '14px', color: 'var(--text-muted)', borderTop: '1px solid var(--border-color)', paddingTop: '16px' }}>
+            Already have an account?{' '}
+            <button
+              type="button"
+              onClick={onGoToLogin}
+              style={{ background: 'none', border: 'none', color: 'var(--accent-blue)', cursor: 'pointer', padding: 0, fontSize: 'inherit', fontWeight: 'bold', textDecoration: 'underline' }}
+            >
+              Sign In here
+            </button>
+          </div>
+        )}
       </form>
 
       {/* ── Terms & Conditions Modal ── */}

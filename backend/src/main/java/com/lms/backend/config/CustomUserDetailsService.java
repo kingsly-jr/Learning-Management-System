@@ -26,9 +26,12 @@ public class CustomUserDetailsService implements UserDetailsService {
     }
 
     @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        // Try finding in admin_users table first
-        Optional<AdminUser> adminOpt = adminUserRepository.findByUsername(username);
+    public UserDetails loadUserByUsername(String identifier) throws UsernameNotFoundException {
+        // Try finding in admin_users table first (by username or email)
+        Optional<AdminUser> adminOpt = adminUserRepository.findByUsername(identifier);
+        if (adminOpt.isEmpty()) {
+            adminOpt = adminUserRepository.findByEmail(identifier);
+        }
         if (adminOpt.isPresent()) {
             AdminUser admin = adminOpt.get();
             return new org.springframework.security.core.userdetails.User(
@@ -38,8 +41,11 @@ public class CustomUserDetailsService implements UserDetailsService {
             );
         }
 
-        // Try finding in instructor table
-        Optional<Instructor> instOpt = instructorRepository.findByUsername(username);
+        // Try finding in instructor table (by username or email)
+        Optional<Instructor> instOpt = instructorRepository.findByUsername(identifier);
+        if (instOpt.isEmpty()) {
+            instOpt = instructorRepository.findByEmail(identifier);
+        }
         if (instOpt.isPresent()) {
             Instructor inst = instOpt.get();
             return new org.springframework.security.core.userdetails.User(
@@ -49,9 +55,13 @@ public class CustomUserDetailsService implements UserDetailsService {
             );
         }
 
-        // Otherwise find in student table
-        Student student = studentRepository.findByUsername(username)
-                .orElseThrow(() -> new UsernameNotFoundException("User not found with username: " + username));
+        // Otherwise find in student table (by username or email)
+        Optional<Student> studentOpt = studentRepository.findByUsername(identifier);
+        if (studentOpt.isEmpty()) {
+            studentOpt = studentRepository.findByEmail(identifier);
+        }
+        Student student = studentOpt
+                .orElseThrow(() -> new UsernameNotFoundException("User not found with username or email: " + identifier));
 
         return new org.springframework.security.core.userdetails.User(
                 student.getUsername(),

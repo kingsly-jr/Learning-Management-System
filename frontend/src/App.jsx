@@ -209,6 +209,7 @@ export default function App() {
           publicTab={publicTab} 
           setPublicTab={setPublicTab} 
           navigate={navigate}
+          currentParams={currentParams}
         />
       );
     }

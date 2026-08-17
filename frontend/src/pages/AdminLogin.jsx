@@ -55,11 +55,11 @@ export default function AdminLogin({ login, addToast }) {
 
         <form onSubmit={handleSubmit} style={{ width: '100%' }}>
           <div className="form-group">
-            <label className="form-label">Admin Username</label>
+            <label className="form-label">Admin Username or Email</label>
             <input 
               className="form-input" 
               type="text" 
-              placeholder="Enter admin username" 
+              placeholder="Enter admin username or email" 
               value={username} 
               onChange={(e) => setUsername(e.target.value)} 
               required 

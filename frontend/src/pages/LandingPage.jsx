@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { apiFetch } from '../utils/api.js';
 
-export default function LandingPage({ login, addToast, publicTab, setPublicTab, navigate }) {
+export default function LandingPage({ login, addToast, publicTab, setPublicTab, navigate, currentParams }) {
   const [courses, setCourses] = useState([]);
   const [categories, setCategories] = useState([]);
   const [instructorsList, setInstructorsList] = useState([]);
@@ -19,6 +19,17 @@ export default function LandingPage({ login, addToast, publicTab, setPublicTab, 
   const [regRole, setRegRole] = useState('STUDENT'); // 'STUDENT' or 'GRADUATE'
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
+
+  // Forgot Password Modal State
+  const [showForgotModal, setShowForgotModal] = useState(false);
+  const [forgotEmail, setForgotEmail] = useState('');
+  const [forgotStep, setForgotStep] = useState(1); // 1 = email, 2 = code & password
+  const [resetCode, setResetCode] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmNewPassword, setConfirmNewPassword] = useState('');
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [forgotLoading, setForgotLoading] = useState(false);
 
   // FAQ Accordion State
   const [activeFaq, setActiveFaq] = useState(null);
@@ -69,6 +80,10 @@ export default function LandingPage({ login, addToast, publicTab, setPublicTab, 
       window.history.replaceState({}, document.title, window.location.pathname);
     }
 
+    if (currentParams?.openLogin) {
+      setShowAuthModal(true);
+    }
+
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '') || 'home';
       if (['home', 'courses', 'instructors', 'about'].includes(hash)) {
@@ -84,6 +99,12 @@ export default function LandingPage({ login, addToast, publicTab, setPublicTab, 
     
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
+
+  useEffect(() => {
+    if (currentParams?.openLogin) {
+      setShowAuthModal(true);
+    }
+  }, [currentParams]);
 
   const switchPublicTab = (tab) => {
     window.scrollTo(0, 0);
@@ -160,6 +181,63 @@ export default function LandingPage({ login, addToast, publicTab, setPublicTab, 
       addToast(err.message || 'Registration failed', 'error');
     } finally {
       if (btn) { btn.disabled = false; btn.textContent = 'Sign Up'; }
+    }
+  };
+
+  const handleForgotSubmit = async (e) => {
+    e.preventDefault();
+    if (!forgotEmail.trim()) {
+      addToast('Please enter your email or username', 'error');
+      return;
+    }
+    setForgotLoading(true);
+    try {
+      await apiFetch('/auth/forgot-password', {
+        method: 'POST',
+        body: JSON.stringify({ email: forgotEmail.trim() })
+      });
+      addToast('Verification code sent to your email! 📧', 'success');
+      setForgotStep(2);
+    } catch (err) {
+      addToast(err.message || 'Could not send reset code', 'error');
+    } finally {
+      setForgotLoading(false);
+    }
+  };
+
+  const handleResetSubmit = async (e) => {
+    e.preventDefault();
+    if (newPassword !== confirmNewPassword) {
+      addToast('Passwords do not match', 'error');
+      return;
+    }
+    if (newPassword.length < 6) {
+      addToast('Password must be at least 6 characters', 'error');
+      return;
+    }
+    setForgotLoading(true);
+    try {
+      await apiFetch('/auth/reset-password', {
+        method: 'POST',
+        body: JSON.stringify({
+          email: forgotEmail.trim(),
+          resetCode: resetCode.trim(),
+          newPassword: newPassword
+        })
+      });
+      addToast('Password reset successfully! Please sign in. 🔐', 'success');
+      setShowForgotModal(false);
+      setForgotStep(1);
+      setForgotEmail('');
+      setResetCode('');
+      setNewPassword('');
+      setConfirmNewPassword('');
+      setAuthTab('login');
+      setShowAuthModal(true);
+    } catch (err) {
+      addToast(err.message || 'Password reset failed', 'error');
+    } finally {
+      setForgotLoading(false);
     }
   };
 
@@ -695,29 +773,135 @@ export default function LandingPage({ login, addToast, publicTab, setPublicTab, 
         <div className="modal-overlay" style={{ display: 'flex' }} onClick={() => setShowAuthModal(false)}>
           <div className="modal" style={{ width: '400px', background: 'var(--bg-secondary)', border: '1px solid var(--glass-border)' }} onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h3 className="modal-title">{authTab === 'login' ? 'Welcome Back' : 'Join LearnSphere'}</h3>
+              <h3 className="modal-title">Welcome Back</h3>
               <button className="modal-close" onClick={() => setShowAuthModal(false)}>✕</button>
             </div>
-            
-            <div className="auth-tabs" style={{ display: 'flex', borderBottom: '1px solid var(--glass-border)', marginBottom: '20px' }}>
-              <button className={`auth-tab ${authTab === 'login' ? 'active' : ''}`} style={{ flex: 1, padding: '12px', background: 'none', border: 'none', color: authTab === 'login' ? 'var(--accent-blue)' : 'var(--text-muted)', borderBottom: authTab === 'login' ? '2px solid var(--accent-blue)' : 'none', cursor: 'pointer', fontWeight: 'bold' }} onClick={() => setAuthTab('login')}>Sign In</button>
-              <button className={`auth-tab ${authTab === 'register' ? 'active' : ''}`} style={{ flex: 1, padding: '12px', background: 'none', border: 'none', color: authTab === 'register' ? 'var(--accent-blue)' : 'var(--text-muted)', borderBottom: authTab === 'register' ? '2px solid var(--accent-blue)' : 'none', cursor: 'pointer', fontWeight: 'bold' }} onClick={() => { setShowAuthModal(false); navigate('register'); }}>Register</button>
-            </div>
 
-            {authTab === 'login' && (
-              <form onSubmit={handleLoginSubmit}>
-                <div className="form-group" style={{ marginBottom: '16px' }}>
-                  <label className="form-label">Username</label>
-                  <input type="text" className="form-input" placeholder="Enter your username" value={username} onChange={(e) => setUsername(e.target.value)} required />
+            <form onSubmit={handleLoginSubmit} style={{ marginTop: '8px' }}>
+              <div className="form-group" style={{ marginBottom: '16px' }}>
+                <label className="form-label">Username or Email Address</label>
+                <input type="text" className="form-input" placeholder="Enter your username or email" value={username} onChange={(e) => setUsername(e.target.value)} required />
+              </div>
+              <div className="form-group" style={{ marginBottom: '14px', position: 'relative' }}>
+                <label className="form-label">Password</label>
+                <input type={showPassword ? 'text' : 'password'} className="form-input" placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} required style={{ paddingRight: '40px' }} />
+                <button type="button" onClick={() => setShowPassword(!showPassword)} style={{ position: 'absolute', right: '12px', top: '38px', background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '16px' }}>
+                  {showPassword ? '🙈' : '👁️'}
+                </button>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', fontSize: '13px' }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', margin: 0, color: 'var(--text-muted)' }}>
+                  <input type="checkbox" checked={rememberMe} onChange={(e) => setRememberMe(e.target.checked)} />
+                  Remember Me
+                </label>
+                <button type="button" onClick={() => { setShowAuthModal(false); setShowForgotModal(true); setForgotStep(1); }} style={{ background: 'none', border: 'none', color: 'var(--accent-blue)', cursor: 'pointer', fontSize: '13px', padding: 0, fontWeight: '500' }}>
+                  Forgot Password?
+                </button>
+              </div>
+              <button type="submit" className="btn btn-primary btn-full" id="login-btn">Sign In</button>
+
+              <div style={{ marginTop: '20px', textAlign: 'center', fontSize: '13px', color: 'var(--text-muted)' }}>
+                Don't have an account?{' '}
+                <button
+                  type="button"
+                  onClick={() => { setShowAuthModal(false); navigate('register'); }}
+                  style={{ background: 'none', border: 'none', color: 'var(--accent-blue)', cursor: 'pointer', padding: 0, fontSize: 'inherit', fontWeight: 'bold', textDecoration: 'underline' }}
+                >
+                  Create an account
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Forgot Password Modal */}
+      {showForgotModal && (
+        <div className="modal-overlay" style={{ display: 'flex' }} onClick={() => setShowForgotModal(false)}>
+          <div className="modal" style={{ width: '420px', background: 'var(--bg-secondary)', border: '1px solid var(--glass-border)' }} onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h3 className="modal-title">🔐 Reset Password</h3>
+              <button className="modal-close" onClick={() => setShowForgotModal(false)}>✕</button>
+            </div>
+            
+            {forgotStep === 1 ? (
+              <form onSubmit={handleForgotSubmit} style={{ padding: '4px 0' }}>
+                <p style={{ color: 'var(--text-muted)', fontSize: '13px', marginBottom: '16px', lineHeight: '1.5' }}>
+                  Enter your registered email address or username and we will send you a 6-digit verification code to reset your password.
+                </p>
+                <div className="form-group" style={{ marginBottom: '20px' }}>
+                  <label className="form-label">Email Address or Username *</label>
+                  <input
+                    type="text"
+                    className="form-input"
+                    placeholder="e.g. your@gmail.com or username"
+                    value={forgotEmail}
+                    onChange={(e) => setForgotEmail(e.target.value)}
+                    required
+                  />
                 </div>
-                <div className="form-group" style={{ marginBottom: '20px', position: 'relative' }}>
-                  <label className="form-label">Password</label>
-                  <input type={showPassword ? 'text' : 'password'} className="form-input" placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} required style={{ paddingRight: '40px' }} />
-                  <button type="button" onClick={() => setShowPassword(!showPassword)} style={{ position: 'absolute', right: '12px', top: '38px', background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '16px' }}>
-                    {showPassword ? '🙈' : '👁️'}
+                <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end' }}>
+                  <button type="button" className="btn btn-secondary" onClick={() => { setShowForgotModal(false); setShowAuthModal(true); }}>
+                    Back to Login
+                  </button>
+                  <button type="submit" className="btn btn-primary" disabled={forgotLoading}>
+                    {forgotLoading ? 'Sending...' : 'Send Verification Code'}
                   </button>
                 </div>
-                <button type="submit" className="btn btn-primary btn-full" id="login-btn">Sign In</button>
+              </form>
+            ) : (
+              <form onSubmit={handleResetSubmit} style={{ padding: '4px 0' }}>
+                <p style={{ color: 'var(--text-muted)', fontSize: '13px', marginBottom: '16px', lineHeight: '1.5' }}>
+                  A 6-digit verification code was sent to <strong>{forgotEmail}</strong>. Enter it below along with your new password.
+                </p>
+                <div className="form-group" style={{ marginBottom: '14px' }}>
+                  <label className="form-label">6-Digit Verification Code *</label>
+                  <input
+                    type="text"
+                    className="form-input"
+                    placeholder="Enter 6-digit code"
+                    value={resetCode}
+                    onChange={(e) => setResetCode(e.target.value)}
+                    maxLength="6"
+                    required
+                  />
+                </div>
+                <div className="form-group" style={{ marginBottom: '14px', position: 'relative' }}>
+                  <label className="form-label">New Password *</label>
+                  <input
+                    type={showNewPassword ? 'text' : 'password'}
+                    className="form-input"
+                    placeholder="At least 6 characters"
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    minLength="6"
+                    required
+                    style={{ paddingRight: '40px' }}
+                  />
+                  <button type="button" onClick={() => setShowNewPassword(!showNewPassword)} style={{ position: 'absolute', right: '12px', top: '38px', background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '16px' }}>
+                    {showNewPassword ? '🙈' : '👁️'}
+                  </button>
+                </div>
+                <div className="form-group" style={{ marginBottom: '20px' }}>
+                  <label className="form-label">Confirm New Password *</label>
+                  <input
+                    type={showNewPassword ? 'text' : 'password'}
+                    className="form-input"
+                    placeholder="Re-enter new password"
+                    value={confirmNewPassword}
+                    onChange={(e) => setConfirmNewPassword(e.target.value)}
+                    minLength="6"
+                    required
+                  />
+                </div>
+                <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end' }}>
+                  <button type="button" className="btn btn-secondary" onClick={() => setForgotStep(1)}>
+                    ← Back
+                  </button>
+                  <button type="submit" className="btn btn-primary" disabled={forgotLoading}>
+                    {forgotLoading ? 'Resetting...' : 'Reset Password'}
+                  </button>
+                </div>
               </form>
             )}
           </div>

@@ -48,11 +48,11 @@ export default function InstructorLogin({ login, addToast }) {
 
         <form onSubmit={handleLogin} style={{ width: '100%' }}>
           <div className="form-group">
-            <label className="form-label">Username</label>
+            <label className="form-label">Username or Email Address</label>
             <input
               className="form-input"
               type="text"
-              placeholder="Enter your instructor username"
+              placeholder="Enter your username or email"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               required

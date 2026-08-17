@@ -133,29 +133,164 @@ public class AuthServiceImpl implements AuthService {
         );
     }
 
+    private static class ResetCodeEntry {
+        final String code;
+        final long expiresAt;
+
+        ResetCodeEntry(String code, long expiresAt) {
+            this.code = code;
+            this.expiresAt = expiresAt;
+        }
+    }
+
+    private final java.util.concurrent.ConcurrentHashMap<String, ResetCodeEntry> resetCodes = new java.util.concurrent.ConcurrentHashMap<>();
+
     @Override
     public AuthResponse login(LoginRequest request) {
+        String identifier = request.getUsername() != null ? request.getUsername().trim() : "";
         Authentication authentication = authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword())
+                new UsernamePasswordAuthenticationToken(identifier, request.getPassword())
         );
         SecurityContextHolder.getContext().setAuthentication(authentication);
         String jwt = tokenProvider.generateToken(authentication);
 
-        Optional<AdminUser> adminOpt = adminUserRepository.findByUsername(request.getUsername());
+        String authenticatedUsername = authentication.getName();
+
+        Optional<AdminUser> adminOpt = adminUserRepository.findByUsername(authenticatedUsername);
         if (adminOpt.isPresent()) {
             AdminUser admin = adminOpt.get();
             return new AuthResponse(jwt, admin.getUsername(), admin.getEmail(), admin.getRole().getName());
         }
 
-        Optional<Instructor> instOpt = instructorRepository.findByUsername(request.getUsername());
+        Optional<Instructor> instOpt = instructorRepository.findByUsername(authenticatedUsername);
         if (instOpt.isPresent()) {
             Instructor inst = instOpt.get();
             return new AuthResponse(jwt, inst.getUsername(), inst.getEmail(), inst.getRole().getName());
         }
 
-        Student student = studentRepository.findByUsername(request.getUsername())
+        Student student = studentRepository.findByUsername(authenticatedUsername)
                 .orElseThrow(() -> new IllegalArgumentException("User not found"));
 
         return new AuthResponse(jwt, student.getUsername(), student.getEmail(), student.getRole().getName());
+    }
+
+    @Override
+    public void forgotPassword(ForgotPasswordRequest request) {
+        String identifier = request.getEmail().trim();
+        String userEmail = null;
+        String username = null;
+
+        // Check in Student, Instructor, Admin
+        Optional<Student> studentOpt = studentRepository.findByEmail(identifier);
+        if (studentOpt.isEmpty()) studentOpt = studentRepository.findByUsername(identifier);
+        if (studentOpt.isPresent()) {
+            userEmail = studentOpt.get().getEmail();
+            username = studentOpt.get().getUsername();
+        } else {
+            Optional<Instructor> instOpt = instructorRepository.findByEmail(identifier);
+            if (instOpt.isEmpty()) instOpt = instructorRepository.findByUsername(identifier);
+            if (instOpt.isPresent()) {
+                userEmail = instOpt.get().getEmail();
+                username = instOpt.get().getUsername();
+            } else {
+                Optional<AdminUser> adminOpt = adminUserRepository.findByEmail(identifier);
+                if (adminOpt.isEmpty()) adminOpt = adminUserRepository.findByUsername(identifier);
+                if (adminOpt.isPresent()) {
+                    userEmail = adminOpt.get().getEmail();
+                    username = adminOpt.get().getUsername();
+                }
+            }
+        }
+
+        if (userEmail == null) {
+            throw new IllegalArgumentException("No account found with provided email/username.");
+        }
+
+        // Generate 6-digit OTP
+        int randomPin = (int)(Math.random() * 900000) + 100000;
+        String otp = String.valueOf(randomPin);
+        long expiresAt = System.currentTimeMillis() + (15 * 60 * 1000); // 15 minutes
+
+        resetCodes.put(userEmail.toLowerCase(), new ResetCodeEntry(otp, expiresAt));
+
+        // Send email
+        emailService.sendEmail(
+            userEmail,
+            "LearnSphere Password Reset Code",
+            "Hi " + username + ",\n\nYou requested a password reset for your LearnSphere account.\n\nYour 6-digit verification code is:\n" + otp + "\n\nThis code will expire in 15 minutes.\nIf you did not request this reset, please ignore this email."
+        );
+    }
+
+    @Override
+    public void resetPassword(ResetPasswordRequest request) {
+        String identifier = request.getEmail().trim().toLowerCase();
+        String resetCode = request.getResetCode().trim();
+        String newPassword = request.getNewPassword();
+
+        if (newPassword == null || newPassword.trim().length() < 6) {
+            throw new IllegalArgumentException("Password must be at least 6 characters.");
+        }
+
+        // Find associated email
+        String resolvedEmail = identifier;
+        if (!resetCodes.containsKey(resolvedEmail)) {
+            // Check if username was provided instead of email
+            Optional<Student> studentOpt = studentRepository.findByUsername(identifier);
+            if (studentOpt.isPresent()) {
+                resolvedEmail = studentOpt.get().getEmail().toLowerCase();
+            } else {
+                Optional<Instructor> instOpt = instructorRepository.findByUsername(identifier);
+                if (instOpt.isPresent()) {
+                    resolvedEmail = instOpt.get().getEmail().toLowerCase();
+                } else {
+                    Optional<AdminUser> adminOpt = adminUserRepository.findByUsername(identifier);
+                    if (adminOpt.isPresent()) {
+                        resolvedEmail = adminOpt.get().getEmail().toLowerCase();
+                    }
+                }
+            }
+        }
+
+        ResetCodeEntry entry = resetCodes.get(resolvedEmail);
+        if (entry == null) {
+            throw new IllegalArgumentException("Invalid or expired reset code. Please request a new code.");
+        }
+
+        if (System.currentTimeMillis() > entry.expiresAt) {
+            resetCodes.remove(resolvedEmail);
+            throw new IllegalArgumentException("Reset code has expired. Please request a new one.");
+        }
+
+        if (!entry.code.equals(resetCode)) {
+            throw new IllegalArgumentException("Invalid verification code. Please check and try again.");
+        }
+
+        // Update password in DB
+        String encodedPassword = passwordEncoder.encode(newPassword);
+        Optional<Student> studentOpt = studentRepository.findByEmail(resolvedEmail);
+        if (studentOpt.isPresent()) {
+            Student s = studentOpt.get();
+            s.setPassword(encodedPassword);
+            studentRepository.save(s);
+        } else {
+            Optional<Instructor> instOpt = instructorRepository.findByEmail(resolvedEmail);
+            if (instOpt.isPresent()) {
+                Instructor inst = instOpt.get();
+                inst.setPassword(encodedPassword);
+                instructorRepository.save(inst);
+            } else {
+                Optional<AdminUser> adminOpt = adminUserRepository.findByEmail(resolvedEmail);
+                if (adminOpt.isPresent()) {
+                    AdminUser a = adminOpt.get();
+                    a.setPassword(encodedPassword);
+                    adminUserRepository.save(a);
+                } else {
+                    throw new IllegalArgumentException("User account not found.");
+                }
+            }
+        }
+
+        // Clear used code
+        resetCodes.remove(resolvedEmail);
     }
 }
