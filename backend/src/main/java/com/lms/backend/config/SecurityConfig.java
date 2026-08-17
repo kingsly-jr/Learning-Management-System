@@ -44,7 +44,7 @@ public class SecurityConfig {
                 .requestMatchers("/", "/index.html", "/app.js", "/style.css", "/favicon.ico", "/static/**", "/resources/**").permitAll()
                 .requestMatchers("/admin", "/admin-login.html", "/instructor", "/instructor-auth.html").permitAll()
                 .requestMatchers("/api/auth/**", "/api/courses/public", "/api/categories", "/ws-endpoint/**", "/api/cleanup-db", "/api/reset-instructors", "/api/files/download/**", "/api/users/public/instructors").permitAll()
-                .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/courses/*", "/api/courses/*/lessons", "/api/courses/*/quizzes", "/api/courses/*/assignments").permitAll()
+                .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/courses/*", "/api/courses/*/lessons", "/api/courses/*/quizzes", "/api/courses/*/assignments", "/api/courses/*/reviews", "/api/courses/*/rating-summary", "/api/student/certificates/verify/**", "/api/student/certificates/*/download").permitAll()
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);

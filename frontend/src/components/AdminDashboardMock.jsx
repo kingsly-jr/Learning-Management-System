@@ -9,6 +9,22 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
   const [selectedNotif, setSelectedNotif] = useState(null);
   const [inboxTab, setInboxTab] = useState('INSTRUCTOR');
   const [deleteTarget, setDeleteTarget] = useState(null); // { type: 'COURSE' | 'CATEGORY', id: number }
+  const [sendingReminders, setSendingReminders] = useState(false);
+  const [lastReminderInfo, setLastReminderInfo] = useState(null);
+
+  const handleSendReminders = async () => {
+    setSendingReminders(true);
+    try {
+      const res = await apiFetch('/admin/reminders/send', { method: 'POST' });
+      const count = res?.remindersDispatched || 0;
+      setLastReminderInfo({ count, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+      addToast(`Dispatched ${count} learning reminder email(s) successfully!`, 'success');
+    } catch (err) {
+      addToast(err.message || 'Failed to dispatch reminders', 'error');
+    } finally {
+      setSendingReminders(false);
+    }
+  };
 
   // ── Data prep ──
   const publishedCourses = courses?.filter(c => c.published) || [];
@@ -294,6 +310,83 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
             <div className="stat-value" style={{ fontSize: '20px', color: card.color }}>{card.value}</div>
           </div>
         ))}
+      </div>
+
+      {/* ═══ AUTOMATED EMAIL REMINDER DISPATCHER BANNER ═══ */}
+      <div style={{
+        background: 'linear-gradient(135deg, rgba(99,102,241,0.12) 0%, rgba(59,130,246,0.06) 100%)',
+        border: '1px solid rgba(99,102,241,0.3)',
+        borderRadius: '16px',
+        padding: '18px 24px',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        flexWrap: 'wrap',
+        gap: '16px'
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          <div style={{
+            width: '46px',
+            height: '46px',
+            borderRadius: '12px',
+            background: 'rgba(99,102,241,0.2)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontSize: '22px'
+          }}>
+            📬
+          </div>
+          <div>
+            <div style={{ fontSize: '15px', fontWeight: '700', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              Student Learning Reminders
+              <span style={{ fontSize: '11px', background: 'rgba(34,197,94,0.15)', color: '#4ade80', padding: '2px 8px', borderRadius: '12px', fontWeight: 600 }}>
+                ⏰ Daily 10:00 AM Active
+              </span>
+            </div>
+            <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '3px' }}>
+              Automatically emails inactive students with incomplete courses via real-time Gmail SMTP.
+              {lastReminderInfo && (
+                <span style={{ marginLeft: '8px', color: 'var(--accent-blue)', fontWeight: 600 }}>
+                  (Last sent: {lastReminderInfo.count} emails at {lastReminderInfo.time})
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <button
+          onClick={handleSendReminders}
+          disabled={sendingReminders}
+          style={{
+            background: 'linear-gradient(135deg, #6366f1 0%, #3b82f6 100%)',
+            color: '#fff',
+            border: 'none',
+            borderRadius: '10px',
+            padding: '10px 20px',
+            fontWeight: '600',
+            fontSize: '13px',
+            cursor: sendingReminders ? 'not-allowed' : 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            boxShadow: '0 4px 14px rgba(99,102,241,0.25)',
+            opacity: sendingReminders ? 0.7 : 1,
+            transition: 'all 0.2s ease'
+          }}
+        >
+          {sendingReminders ? (
+            <>
+              <span style={{ display: 'inline-block', animation: 'spin 1s linear infinite' }}>⏳</span>
+              Dispatching Emails...
+            </>
+          ) : (
+            <>
+              <span>⚡</span>
+              Send Reminders Now
+            </>
+          )}
+        </button>
       </div>
 
       {/* ═══ MASONRY 2-COLUMN LAYOUT ═══ */}

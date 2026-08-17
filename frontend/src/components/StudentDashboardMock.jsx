@@ -178,12 +178,98 @@ export default function StudentDashboardMock({ user, stats, dashboardData, myCou
             </div>
           )}
 
+          {/* ── My Saved Wishlist Section ── */}
+          {(() => {
+            const savedIds = (() => {
+              try {
+                const s = localStorage.getItem('lms_wishlist');
+                return s ? JSON.parse(s) : [];
+              } catch (e) { return []; }
+            })();
+            const wishlistedCourses = (catalog || []).filter(c => savedIds.includes(c.id));
+
+            return (
+              <div style={{ background: 'var(--bg-secondary)', borderRadius: 'var(--radius-lg)', padding: '24px', border: '1px solid var(--glass-border)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+                  <h3 style={{ fontSize: '18px', fontWeight: 'bold', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span>❤️</span> My Wishlist
+                    <span style={{ fontSize: '12px', background: 'rgba(239,68,68,0.15)', color: '#ef4444', padding: '2px 8px', borderRadius: '12px', fontWeight: 600 }}>
+                      {wishlistedCourses.length} {wishlistedCourses.length === 1 ? 'course' : 'courses'}
+                    </span>
+                  </h3>
+                  <button onClick={() => navigate('catalog')} style={{ background: 'none', border: 'none', color: 'var(--accent-blue)', cursor: 'pointer', fontSize: '13px', textDecoration: 'underline' }}>
+                    Explore More Courses →
+                  </button>
+                </div>
+
+                {wishlistedCourses.length === 0 ? (
+                  <div style={{ textAlign: 'center', padding: '24px', color: 'var(--text-muted)', fontSize: '13px', background: 'rgba(255,255,255,0.01)', borderRadius: '8px', border: '1px dashed var(--glass-border)' }}>
+                    Your wishlist is empty. Click the heart icon 🤍 on any course to save it for later!
+                  </div>
+                ) : (
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '16px' }}>
+                    {wishlistedCourses.map(c => (
+                      <div key={c.id} className="course-card" style={{ background: 'var(--bg-primary)', position: 'relative' }}>
+                        <div className="course-thumb">
+                          {c.thumbnailUrl ? <img src={c.thumbnailUrl} alt={c.title} /> : <div className="course-thumb-placeholder">📚</div>}
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              const next = savedIds.filter(id => id !== c.id);
+                              localStorage.setItem('lms_wishlist', JSON.stringify(next));
+                              if (addToast) addToast('Removed from wishlist', 'info');
+                              // Force re-render
+                              navigate('dashboard');
+                            }}
+                            style={{
+                              position: 'absolute',
+                              top: '8px',
+                              right: '8px',
+                              background: 'rgba(0,0,0,0.65)',
+                              border: 'none',
+                              borderRadius: '50%',
+                              width: '28px',
+                              height: '28px',
+                              cursor: 'pointer',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              fontSize: '14px',
+                              zIndex: 2
+                            }}
+                            title="Remove from Wishlist"
+                          >
+                            ❤️
+                          </button>
+                        </div>
+                        <div className="course-body">
+                          <div className="course-category">{c.categoryName || 'Uncategorized'}</div>
+                          <div className="course-title" style={{ fontSize: '15px' }}>{c.title}</div>
+                          <div className="course-price" style={{ fontSize: '14px', marginBottom: '12px' }}>₹{(c.price || 0).toFixed(2)}</div>
+                          <div style={{ display: 'flex', gap: '8px' }}>
+                            <button className="btn btn-secondary btn-sm" style={{ flex: 1 }} onClick={() => navigate('course-detail', { courseId: c.id })}>
+                              Details
+                            </button>
+                            <button className="btn btn-primary btn-sm" style={{ flex: 1 }} onClick={() => enrollInCourse ? enrollInCourse(c.id) : navigate('course-detail', { courseId: c.id })}>
+                              Enroll
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })()}
+
           {/* Recommended Courses */}
           <div>
             <h3 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '16px' }}>Recommended For You</h3>
             <div style={{ display: 'flex', gap: '16px', overflowX: 'auto', paddingBottom: '16px' }}>
               {catalog.slice(0, 3).map(c => (
-                <div key={c.id} className="course-card" style={{ minWidth: '280px', flex: '0 0 280px' }}>
+                <div key={c.id} className="course-card" style={{ minWidth: '280px', flex: '0 0 280px', position: 'relative' }}>
                   <div className="course-thumb">
                     {c.thumbnailUrl ? <img src={c.thumbnailUrl} alt={c.title} /> : <div className="course-thumb-placeholder">📚</div>}
                   </div>

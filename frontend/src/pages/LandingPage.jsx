@@ -43,6 +43,24 @@ export default function LandingPage({ login, addToast, publicTab, setPublicTab, 
   // Seeding endpoint loading helper
   const [seeding, setSeeding] = useState(false);
 
+  // Course Wishlist State
+  const [wishlist, setWishlist] = useState(() => {
+    try {
+      const saved = localStorage.getItem('lms_wishlist');
+      return saved ? JSON.parse(saved) : [];
+    } catch (e) { return []; }
+  });
+
+  const toggleWishlist = (courseId, e) => {
+    if (e) e.stopPropagation();
+    setWishlist(prev => {
+      const next = prev.includes(courseId) ? prev.filter(id => id !== courseId) : [...prev, courseId];
+      try { localStorage.setItem('lms_wishlist', JSON.stringify(next)); } catch (err) {}
+      addToast(prev.includes(courseId) ? 'Removed from wishlist' : 'Added to wishlist! ❤️', 'info');
+      return next;
+    });
+  };
+
   const loadData = async () => {
     try {
       const [coursesList, catsList, instList] = await Promise.all([
@@ -319,6 +337,7 @@ export default function LandingPage({ login, addToast, publicTab, setPublicTab, 
               if (el) el.scrollIntoView({ behavior: 'smooth' });
             }, 100);
           }}>Contact</button>
+          <button className="public-nav-link" onClick={() => navigate('verify-certificate')} style={{ color: '#60a5fa', fontWeight: 'bold' }}>🛡️ Verify Certificate</button>
         </nav>
         <div className="public-nav-actions">
           <button className="btn btn-secondary btn-sm" onClick={() => { setAuthTab('login'); setShowAuthModal(true); }}>Login</button>
@@ -656,13 +675,41 @@ export default function LandingPage({ login, addToast, publicTab, setPublicTab, 
                   <div className="empty-state">No courses assigned yet.</div>
                 ) : (
                   filteredCatalog.map(c => (
-                    <div key={c.id} className="course-card">
+                    <div key={c.id} className="course-card" style={{ position: 'relative' }}>
                       <div className="course-thumb">
                         {c.thumbnailUrl ? <img src={c.thumbnailUrl} alt={c.title} /> : <div className="course-thumb-placeholder">📚</div>}
                         <span className="course-badge badge-published">Published</span>
+                        <button
+                          type="button"
+                          onClick={(e) => toggleWishlist(c.id, e)}
+                          style={{
+                            position: 'absolute',
+                            top: '10px',
+                            right: '10px',
+                            background: 'rgba(0,0,0,0.65)',
+                            backdropFilter: 'blur(4px)',
+                            border: 'none',
+                            borderRadius: '50%',
+                            width: '32px',
+                            height: '32px',
+                            cursor: 'pointer',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            fontSize: '15px',
+                            zIndex: 2,
+                            transition: 'transform 0.15s ease'
+                          }}
+                          title={wishlist.includes(c.id) ? 'Remove from Wishlist' : 'Add to Wishlist'}
+                        >
+                          {wishlist.includes(c.id) ? '❤️' : '🤍'}
+                        </button>
                       </div>
                       <div className="course-body">
-                        <div className="course-category">{c.categoryName || 'Uncategorized'}</div>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
+                          <div className="course-category" style={{ margin: 0 }}>{c.categoryName || 'Uncategorized'}</div>
+                          <span style={{ fontSize: '11px', color: '#f59e0b', fontWeight: 'bold' }}>⭐ 5.0</span>
+                        </div>
                         <div className="course-title">{c.title}</div>
                         <div className="course-instructor">by {c.instructorName || '—'}</div>
                         <div className="course-price">₹{(c.price || 0).toFixed(2)}</div>
@@ -732,6 +779,7 @@ export default function LandingPage({ login, addToast, publicTab, setPublicTab, 
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }, 100);
               }} style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>FAQ</a></li>
+              <li><a href="#" onClick={(e) => { e.preventDefault(); navigate('verify-certificate'); }} style={{ color: '#60a5fa', textDecoration: 'none', fontWeight: 'bold' }}>🎓 Verify Certificate</a></li>
             </ul>
           </div>
 

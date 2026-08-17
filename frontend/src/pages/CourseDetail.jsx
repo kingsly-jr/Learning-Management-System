@@ -20,6 +20,38 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
   
 
 
+  // Reviews and Ratings State
+  const [reviews, setReviews] = useState([]);
+  const [ratingSummary, setRatingSummary] = useState({ averageRating: 5.0, totalReviews: 0 });
+  const [selectedStars, setSelectedStars] = useState(5);
+  const [hoverStars, setHoverStars] = useState(0);
+  const [reviewComment, setReviewComment] = useState('');
+  const [submittingReview, setSubmittingReview] = useState(false);
+
+  // Wishlist State
+  const [isWishlisted, setIsWishlisted] = useState(false);
+
+  useEffect(() => {
+    if (!courseId) return;
+    try {
+      const saved = localStorage.getItem('lms_wishlist');
+      const list = saved ? JSON.parse(saved) : [];
+      setIsWishlisted(list.includes(parseInt(courseId)));
+    } catch (e) {}
+  }, [courseId]);
+
+  const toggleWishlist = () => {
+    try {
+      const saved = localStorage.getItem('lms_wishlist');
+      const list = saved ? JSON.parse(saved) : [];
+      const cId = parseInt(courseId);
+      const next = list.includes(cId) ? list.filter(id => id !== cId) : [...list, cId];
+      localStorage.setItem('lms_wishlist', JSON.stringify(next));
+      setIsWishlisted(!isWishlisted);
+      addToast(isWishlisted ? 'Removed from wishlist' : 'Added to wishlist! ❤️', 'info');
+    } catch (e) {}
+  };
+
   // Loading
   const [loading, setLoading] = useState(true);
 
@@ -30,19 +62,30 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
       const data = await apiFetch(`/courses/${courseId}`);
       setCourse(data);
 
-      const [lessonsList, quizzesList, assignmentsList] = await Promise.all([
-        apiFetch(`/courses/${courseId}/lessons`),
-        apiFetch(`/courses/${courseId}/quizzes`),
-        apiFetch(`/courses/${courseId}/assignments`)
+      const [lessonsList, quizzesList, assignmentsList, reviewsList, summaryData] = await Promise.all([
+        apiFetch(`/courses/${courseId}/lessons`).catch(() => []),
+        apiFetch(`/courses/${courseId}/quizzes`).catch(() => []),
+        apiFetch(`/courses/${courseId}/assignments`).catch(() => []),
+        apiFetch(`/courses/${courseId}/reviews`).catch(() => []),
+        apiFetch(`/courses/${courseId}/rating-summary`).catch(() => ({ averageRating: 5.0, totalReviews: 0 }))
       ]);
       setLessons(lessonsList || []);
       setQuizzes(quizzesList || []);
       setAssignments(assignmentsList || []);
+      setReviews(reviewsList || []);
+      setRatingSummary(summaryData || { averageRating: 5.0, totalReviews: 0 });
 
       if (user && (user.role === 'STUDENT' || user.role === 'GRADUATE')) {
         try {
           const activeEnroll = await apiFetch(`/student/enrollments/course/${courseId}`);
           setEnrollment(activeEnroll);
+
+          // Check if current user already submitted a review
+          const existing = (reviewsList || []).find(r => r.studentUsername === user.username);
+          if (existing) {
+            setSelectedStars(existing.rating);
+            setReviewComment(existing.comment || '');
+          }
         } catch (e) {
           setEnrollment(null);
         }
@@ -51,6 +94,44 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
       addToast(err.message, 'error');
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleReviewSubmit = async (e) => {
+    e.preventDefault();
+    if (!user) {
+      return addToast('Please log in to leave a review.', 'info');
+    }
+    setSubmittingReview(true);
+    try {
+      await apiFetch(`/courses/${courseId}/reviews`, {
+        method: 'POST',
+        body: JSON.stringify({ rating: selectedStars, comment: reviewComment })
+      });
+      addToast('Thank you for your review!', 'success');
+      // Refresh reviews & summary
+      const [updatedReviews, updatedSummary] = await Promise.all([
+        apiFetch(`/courses/${courseId}/reviews`),
+        apiFetch(`/courses/${courseId}/rating-summary`)
+      ]);
+      setReviews(updatedReviews || []);
+      setRatingSummary(updatedSummary || { averageRating: 5.0, totalReviews: 0 });
+    } catch (err) {
+      addToast(err.message, 'error');
+    } finally {
+      setSubmittingReview(false);
+    }
+  };
+
+  const handleDeleteReview = async (reviewId) => {
+    try {
+      await apiFetch(`/courses/reviews/${reviewId}`, { method: 'DELETE' });
+      addToast('Review deleted', 'info');
+      setReviews(prev => prev.filter(r => r.id !== reviewId));
+      const updatedSummary = await apiFetch(`/courses/${courseId}/rating-summary`);
+      setRatingSummary(updatedSummary || { averageRating: 5.0, totalReviews: 0 });
+    } catch (err) {
+      addToast(err.message, 'error');
     }
   };
 
@@ -209,6 +290,9 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
               {course.categoryName || 'Uncategorized'}
             </span>
             <span style={{ fontSize: '13px', color: 'var(--text-muted)' }}>👨‍🏫 {course.instructorName || '—'}</span>
+            <span style={{ fontSize: '13px', color: '#f59e0b', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '4px' }}>
+              ⭐ {ratingSummary.averageRating?.toFixed(1) || '5.0'} ({ratingSummary.totalReviews || 0} {ratingSummary.totalReviews === 1 ? 'review' : 'reviews'})
+            </span>
             <span style={{ fontSize: '13px', color: 'var(--accent-green)', fontWeight: 'bold' }}>{course.price > 0 ? `₹${course.price.toFixed(2)}` : 'Free'}</span>
             <span style={{ fontSize: '13px', color: 'var(--text-muted)' }}>📚 {lessons.length} Modules</span>
           </div>
@@ -245,9 +329,20 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
                 )}
               </div>
             ) : (
-              <button className="btn btn-primary" onClick={handleEnrollment}>
-                Enroll Now
-              </button>
+              <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+                <button className="btn btn-primary" onClick={handleEnrollment}>
+                  Enroll Now
+                </button>
+                <button
+                  type="button"
+                  onClick={toggleWishlist}
+                  className="btn btn-secondary"
+                  style={{ display: 'flex', alignItems: 'center', gap: '6px' }}
+                >
+                  <span>{isWishlisted ? '❤️' : '🤍'}</span>
+                  <span>{isWishlisted ? 'Wishlisted' : 'Add to Wishlist'}</span>
+                </button>
+              </div>
             )
           )}
 
@@ -340,7 +435,214 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
           </React.Fragment>
         </div>
 
+        {/* ── Student Reviews & Ratings Section ── */}
+        <div style={{ marginTop: '16px' }}>
+          <div className="section-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+            <h3 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '10px' }}>
+              ⭐ Student Reviews &amp; Ratings
+              <span style={{ fontSize: '14px', fontWeight: 'normal', color: 'var(--text-muted)' }}>
+                ({reviews.length} {reviews.length === 1 ? 'review' : 'reviews'})
+              </span>
+            </h3>
+          </div>
 
+          {/* Rating Summary Card */}
+          <div style={{
+            background: 'var(--bg-card)',
+            border: '1px solid var(--glass-border)',
+            borderRadius: '16px',
+            padding: '24px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '32px',
+            marginBottom: '24px',
+            flexWrap: 'wrap'
+          }}>
+            <div style={{ textAlign: 'center', minWidth: '120px' }}>
+              <div style={{ fontSize: '42px', fontWeight: '900', color: '#f59e0b', lineHeight: 1 }}>
+                {ratingSummary.averageRating?.toFixed(1) || '5.0'}
+              </div>
+              <div style={{ fontSize: '20px', color: '#f59e0b', margin: '6px 0' }}>
+                {'★'.repeat(Math.round(ratingSummary.averageRating || 5))}
+                {'☆'.repeat(5 - Math.round(ratingSummary.averageRating || 5))}
+              </div>
+              <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Course Rating</div>
+            </div>
+
+            <div style={{ flex: 1, minWidth: '240px', borderLeft: '1px solid var(--glass-border)', paddingLeft: '24px' }}>
+              <div style={{ fontSize: '14px', fontWeight: '600', color: 'var(--text-primary)', marginBottom: '4px' }}>
+                Verified Student Feedback
+              </div>
+              <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: 0, lineHeight: 1.6 }}>
+                All reviews are written by enrolled students who have taken this course. Ratings help other learners choose the right content.
+              </p>
+            </div>
+          </div>
+
+          {/* Review Submission Form (Only for Enrolled Students) */}
+          {isEnrolled && (
+            <div style={{
+              background: 'linear-gradient(135deg, rgba(245,158,11,0.06) 0%, rgba(99,102,241,0.04) 100%)',
+              border: '1px solid rgba(245,158,11,0.25)',
+              borderRadius: '16px',
+              padding: '24px',
+              marginBottom: '24px'
+            }}>
+              <h4 style={{ margin: '0 0 12px 0', fontSize: '16px', color: 'var(--text-primary)' }}>
+                ✍️ Write a Review
+              </h4>
+              <form onSubmit={handleReviewSubmit}>
+                <div style={{ marginBottom: '16px' }}>
+                  <label style={{ fontSize: '13px', color: 'var(--text-secondary)', display: 'block', marginBottom: '8px' }}>
+                    Select Your Rating:
+                  </label>
+                  <div style={{ display: 'flex', gap: '8px', fontSize: '28px', cursor: 'pointer' }}>
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <span
+                        key={star}
+                        onMouseEnter={() => setHoverStars(star)}
+                        onMouseLeave={() => setHoverStars(0)}
+                        onClick={() => setSelectedStars(star)}
+                        style={{
+                          color: (hoverStars || selectedStars) >= star ? '#f59e0b' : 'rgba(255,255,255,0.2)',
+                          transition: 'transform 0.15s ease, color 0.15s ease',
+                          transform: (hoverStars || selectedStars) >= star ? 'scale(1.15)' : 'scale(1)'
+                        }}
+                      >
+                        ★
+                      </span>
+                    ))}
+                    <span style={{ fontSize: '14px', color: 'var(--text-muted)', alignSelf: 'center', marginLeft: '8px' }}>
+                      ({hoverStars || selectedStars} of 5 stars)
+                    </span>
+                  </div>
+                </div>
+
+                <div style={{ marginBottom: '16px' }}>
+                  <label style={{ fontSize: '13px', color: 'var(--text-secondary)', display: 'block', marginBottom: '8px' }}>
+                    Your Review Comment:
+                  </label>
+                  <textarea
+                    className="form-input"
+                    rows="3"
+                    placeholder="Share what you liked, what you learned, and how this course helped you..."
+                    value={reviewComment}
+                    onChange={(e) => setReviewComment(e.target.value)}
+                    style={{ width: '100%', resize: 'vertical' }}
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={submittingReview}
+                  className="btn btn-primary"
+                  style={{
+                    background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
+                    border: 'none',
+                    fontWeight: 'bold',
+                    boxShadow: '0 4px 12px rgba(245,158,11,0.3)'
+                  }}
+                >
+                  {submittingReview ? 'Submitting...' : 'Submit Review ⭐'}
+                </button>
+              </form>
+            </div>
+          )}
+
+          {/* Reviews List */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            {reviews.length === 0 ? (
+              <div style={{
+                textAlign: 'center',
+                padding: '36px',
+                background: 'var(--bg-card)',
+                borderRadius: '12px',
+                border: '1px dashed var(--glass-border)',
+                color: 'var(--text-muted)',
+                fontSize: '14px'
+              }}>
+                No reviews yet. Be the first to review this course! 🌟
+              </div>
+            ) : (
+              reviews.map((r) => (
+                <div
+                  key={r.id}
+                  style={{
+                    background: 'var(--bg-card)',
+                    border: '1px solid var(--glass-border)',
+                    borderRadius: '12px',
+                    padding: '18px 20px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '10px'
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                      <div style={{
+                        width: '36px',
+                        height: '36px',
+                        borderRadius: '50%',
+                        background: 'linear-gradient(135deg, #6366f1 0%, #3b82f6 100%)',
+                        color: '#fff',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontWeight: 'bold',
+                        fontSize: '14px',
+                        overflow: 'hidden'
+                      }}>
+                        {r.studentThumbnailUrl ? (
+                          <img src={r.studentThumbnailUrl} alt={r.studentUsername} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                        ) : (
+                          (r.studentFullName || r.studentUsername || 'S').charAt(0).toUpperCase()
+                        )}
+                      </div>
+                      <div>
+                        <div style={{ fontSize: '14px', fontWeight: 'bold', color: 'var(--text-primary)' }}>
+                          {r.studentFullName || r.studentUsername}
+                        </div>
+                        <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
+                          {r.createdAt ? new Date(r.createdAt).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : 'Verified Student'}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                      <div style={{ color: '#f59e0b', fontSize: '16px' }}>
+                        {'★'.repeat(r.rating || 5)}
+                        {'☆'.repeat(5 - (r.rating || 5))}
+                      </div>
+
+                      {(user?.username === r.studentUsername || user?.role === 'ADMIN') && (
+                        <button
+                          onClick={() => handleDeleteReview(r.id)}
+                          style={{
+                            background: 'none',
+                            border: 'none',
+                            color: '#ef4444',
+                            cursor: 'pointer',
+                            fontSize: '13px',
+                            opacity: 0.8
+                          }}
+                          title="Delete Review"
+                        >
+                          🗑️
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  {r.comment && (
+                    <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+                      {r.comment}
+                    </p>
+                  )}
+                </div>
+              ))
+            )}
+          </div>
+        </div>
       </div>
 
       {/* Lesson Add/Edit Modal */}

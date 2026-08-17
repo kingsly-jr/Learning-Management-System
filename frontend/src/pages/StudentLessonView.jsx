@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { apiFetch, API_BASE } from '../utils/api.js';
 import DiscussionBoard from '../components/DiscussionBoard.jsx';
 
@@ -17,11 +17,134 @@ export default function StudentLessonView({ courseId, lessonId, user, navigate, 
   const [activeAssignment, setActiveAssignment] = useState(null);
   const [selectedQuizAnswers, setSelectedQuizAnswers] = useState({});
 
-  // YouTube API loader
+  // Timed Quiz State
+  const [quizTimeLeft, setQuizTimeLeft] = useState(0);
+  const [quizTotalTime, setQuizTotalTime] = useState(0);
+
+  // Video tracking & player ref
   const [ytApiLoaded, setYtApiLoaded] = useState(false);
-  
-  // Video tracking
   const [isVideoUnlocked, setIsVideoUnlocked] = useState(false);
+  const playerRef = useRef(null);
+
+  // Video Timestamp Notes State
+  const [notes, setNotes] = useState([]);
+  const [noteText, setNoteText] = useState('');
+  const [capturedSeconds, setCapturedSeconds] = useState(0);
+
+  // Load persistent notes for this user and lesson
+  useEffect(() => {
+    if (lessonId) {
+      const key = `lms_notes_${user?.username || 'guest'}_${lessonId}`;
+      try {
+        const saved = localStorage.getItem(key);
+        setNotes(saved ? JSON.parse(saved) : []);
+      } catch (e) {
+        setNotes([]);
+      }
+    }
+  }, [lessonId, user]);
+
+  const saveNotesToStorage = (updated) => {
+    setNotes(updated);
+    const key = `lms_notes_${user?.username || 'guest'}_${lessonId}`;
+    try {
+      localStorage.setItem(key, JSON.stringify(updated));
+    } catch (e) {}
+  };
+
+  const formatSeconds = (sec) => {
+    if (isNaN(sec) || sec == null || sec < 0) return '00:00';
+    const m = Math.floor(sec / 60).toString().padStart(2, '0');
+    const s = (Math.floor(sec) % 60).toString().padStart(2, '0');
+    return `${m}:${s}`;
+  };
+
+  const handleCaptureTime = () => {
+    if (playerRef.current && typeof playerRef.current.getCurrentTime === 'function') {
+      const t = Math.floor(playerRef.current.getCurrentTime());
+      setCapturedSeconds(t);
+      addToast(`Captured timestamp: ${formatSeconds(t)}`, 'info');
+    } else {
+      addToast('Play the video to capture timestamp', 'info');
+    }
+  };
+
+  const handleAddNote = (e) => {
+    e.preventDefault();
+    if (!noteText.trim()) return;
+    const newNote = {
+      id: Date.now(),
+      timestamp: capturedSeconds,
+      formattedTime: formatSeconds(capturedSeconds),
+      text: noteText.trim(),
+      createdAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    };
+    const updated = [newNote, ...notes];
+    saveNotesToStorage(updated);
+    setNoteText('');
+    addToast('Note saved!', 'success');
+  };
+
+  const handleDeleteNote = (noteId) => {
+    const updated = notes.filter(n => n.id !== noteId);
+    saveNotesToStorage(updated);
+    addToast('Note deleted', 'info');
+  };
+
+  const handleSeekTo = (seconds) => {
+    if (playerRef.current && typeof playerRef.current.seekTo === 'function') {
+      playerRef.current.seekTo(seconds, true);
+      addToast(`Seeked video to ${formatSeconds(seconds)}`, 'info');
+      window.scrollTo({ top: 150, behavior: 'smooth' });
+    }
+  };
+
+  const handleExportNotes = () => {
+    if (notes.length === 0) return addToast('No notes to export', 'info');
+    const title = `Study Notes - ${course?.title || 'Course'} - ${lesson?.title || 'Lesson'}`;
+    let text = `${title}\n${'='.repeat(title.length)}\nDate: ${new Date().toLocaleDateString()}\nStudent: ${user?.username || 'Student'}\n\n`;
+    notes.forEach((n) => {
+      text += `[${n.formattedTime}] ${n.text} (${n.createdAt || ''})\n\n`;
+    });
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${(lesson?.title || 'lesson').replace(/[^a-zA-Z0-9]/g, '_')}-notes.txt`;
+    link.click();
+    URL.revokeObjectURL(url);
+    addToast('Notes exported to file!', 'success');
+  };
+
+  // Timed Quiz Countdown Hook
+  const handleStartQuiz = (q) => {
+    const qCount = q.questions?.length || 1;
+    const timeLimit = Math.max(120, qCount * 60); // 60s per question, min 2 mins
+    setQuizTotalTime(timeLimit);
+    setQuizTimeLeft(timeLimit);
+    setSelectedQuizAnswers({});
+    setActiveQuiz(q);
+  };
+
+  useEffect(() => {
+    if (!activeQuiz) return;
+    const timer = setInterval(() => {
+      setQuizTimeLeft(prev => {
+        if (prev <= 1) {
+          clearInterval(timer);
+          handleAutoSubmitQuiz(activeQuiz.id);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [activeQuiz]);
+
+  const handleAutoSubmitQuiz = async (quizId) => {
+    addToast('⏰ Time expired! Submitting your answers automatically...', 'info');
+    await submitQuizAnswer(quizId, true);
+  };
   
   useEffect(() => {
     if (lesson) {
@@ -35,6 +158,7 @@ export default function StudentLessonView({ courseId, lessonId, user, navigate, 
       }
     }
   }, [lesson, enrollment, quizzes, assignments, quizSubmissions, assignmentSubmissions]);
+
   useEffect(() => {
     if (!window.YT) {
       const tag = document.createElement('script');
@@ -126,7 +250,11 @@ export default function StudentLessonView({ courseId, lessonId, user, navigate, 
         width: '100%',
         videoId: videoId,
         events: {
+          'onReady': () => {
+            playerRef.current = player;
+          },
           'onStateChange': (event) => {
+            playerRef.current = player;
             if (event.data === window.YT.PlayerState.PLAYING) {
               if (!window.ytProgressInterval) {
                 window.ytProgressInterval = setInterval(() => {
@@ -156,6 +284,7 @@ export default function StudentLessonView({ courseId, lessonId, user, navigate, 
           }
         }
       });
+      playerRef.current = player;
     };
     initTimeout = setTimeout(initPlayer, 50);
 
@@ -168,6 +297,7 @@ export default function StudentLessonView({ courseId, lessonId, user, navigate, 
       if (player && typeof player.destroy === 'function') {
         player.destroy();
       }
+      playerRef.current = null;
     };
   }, [lesson, ytApiLoaded, enrollment]);
 
@@ -181,15 +311,20 @@ export default function StudentLessonView({ courseId, lessonId, user, navigate, 
     }
   };
 
-  const submitQuizAnswer = async (quizId) => {
+  const submitQuizAnswer = async (quizId, isAutoSubmit = false) => {
     try {
       const quiz = quizzes.find(q => q.id === quizId);
+      if (!quiz) return;
       
       const payloadAnswers = [];
       for (const question of quiz.questions) {
         const selectedOptionId = selectedQuizAnswers[question.id];
-        if (!selectedOptionId) return addToast('Please answer all questions before submitting', 'error');
-        payloadAnswers.push({ questionId: question.id, selectedOptionId });
+        if (!selectedOptionId && !isAutoSubmit) {
+          return addToast('Please answer all questions before submitting', 'error');
+        }
+        if (selectedOptionId) {
+          payloadAnswers.push({ questionId: question.id, selectedOptionId });
+        }
       }
 
       const payload = { answers: payloadAnswers };
@@ -347,6 +482,145 @@ export default function StudentLessonView({ courseId, lessonId, user, navigate, 
             <span style={{ fontSize: '15px', fontWeight: 'bold', color: '#22c55e' }}>Lesson Completed! You can proceed to the next lesson.</span>
           </div>
         )}
+
+        {/* ── Video Timestamp Notes & Study Bookmarks Panel ── */}
+        <div style={{
+          marginTop: '28px',
+          padding: '20px 24px',
+          background: 'linear-gradient(135deg, rgba(59,130,246,0.05) 0%, rgba(99,102,241,0.03) 100%)',
+          borderRadius: '12px',
+          border: '1px solid var(--glass-border)'
+        }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '12px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <span style={{ fontSize: '20px' }}>📝</span>
+              <h4 style={{ margin: 0, fontSize: '16px', fontWeight: 'bold', color: 'var(--text-primary)' }}>
+                My Lesson Notes &amp; Video Bookmarks
+              </h4>
+              <span style={{ fontSize: '12px', background: 'rgba(255,255,255,0.08)', padding: '2px 8px', borderRadius: '12px', color: 'var(--text-muted)' }}>
+                {notes.length} {notes.length === 1 ? 'note' : 'notes'}
+              </span>
+            </div>
+
+            {notes.length > 0 && (
+              <button
+                type="button"
+                onClick={handleExportNotes}
+                className="btn btn-secondary btn-sm"
+                style={{ fontSize: '12px', display: 'flex', alignItems: 'center', gap: '6px' }}
+              >
+                <span>📥</span> Export Notes (.txt)
+              </button>
+            )}
+          </div>
+
+          {/* Add Note Form */}
+          <form onSubmit={handleAddNote} style={{ display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '18px', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={handleCaptureTime}
+              style={{
+                background: 'rgba(59,130,246,0.15)',
+                border: '1px solid rgba(59,130,246,0.3)',
+                color: '#60a5fa',
+                padding: '8px 14px',
+                borderRadius: '8px',
+                fontSize: '13px',
+                fontWeight: '600',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                flexShrink: 0
+              }}
+              title="Capture current video playback timestamp"
+            >
+              <span>⏱️</span>
+              <span>{capturedSeconds > 0 ? formatSeconds(capturedSeconds) : 'Capture Time'}</span>
+            </button>
+
+            <input
+              type="text"
+              className="form-input"
+              placeholder="Type your note at this timestamp..."
+              value={noteText}
+              onChange={(e) => setNoteText(e.target.value)}
+              style={{ flex: 1, minWidth: '220px', padding: '9px 14px', fontSize: '14px' }}
+            />
+
+            <button
+              type="submit"
+              className="btn btn-primary"
+              style={{ padding: '9px 18px', fontSize: '13px', fontWeight: '600', flexShrink: 0 }}
+            >
+              + Save Note
+            </button>
+          </form>
+
+          {/* Notes List */}
+          {notes.length === 0 ? (
+            <div style={{ textAlign: 'center', padding: '16px', color: 'var(--text-muted)', fontSize: '13px', background: 'rgba(255,255,255,0.01)', borderRadius: '8px', border: '1px dashed var(--glass-border)' }}>
+              💡 Click <strong>"Capture Time"</strong> while watching the video to save timestamped study notes!
+            </div>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxHeight: '240px', overflowY: 'auto' }}>
+              {notes.map((n) => (
+                <div
+                  key={n.id}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    padding: '10px 14px',
+                    borderRadius: '8px',
+                    background: 'rgba(255,255,255,0.03)',
+                    border: '1px solid rgba(255,255,255,0.05)',
+                    gap: '12px'
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1, minWidth: 0 }}>
+                    <button
+                      type="button"
+                      onClick={() => handleSeekTo(n.timestamp)}
+                      style={{
+                        background: 'linear-gradient(135deg, rgba(59,130,246,0.2) 0%, rgba(99,102,241,0.2) 100%)',
+                        border: '1px solid rgba(59,130,246,0.4)',
+                        color: '#93c5fd',
+                        borderRadius: '6px',
+                        padding: '3px 8px',
+                        fontSize: '12px',
+                        fontWeight: '700',
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '4px',
+                        flexShrink: 0
+                      }}
+                      title="Click to jump video to this timestamp"
+                    >
+                      ▶ {n.formattedTime}
+                    </button>
+                    <span style={{ fontSize: '13px', color: 'var(--text-primary)', wordBreak: 'break-word' }}>
+                      {n.text}
+                    </span>
+                  </div>
+
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+                    <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{n.createdAt}</span>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteNote(n.id)}
+                      style={{ background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer', fontSize: '12px', opacity: 0.7 }}
+                      title="Delete Note"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
@@ -378,7 +652,7 @@ export default function StudentLessonView({ courseId, lessonId, user, navigate, 
                       </span>
                     )}
                     {(!latestAttempt || latestAttempt.score < 100) && (
-                      <button className="btn btn-primary btn-sm" onClick={() => setActiveQuiz(q)}>
+                      <button className="btn btn-primary btn-sm" onClick={() => handleStartQuiz(q)}>
                         {latestAttempt ? 'Retake Quiz' : 'Take Quiz'}
                       </button>
                     )}
@@ -430,21 +704,61 @@ export default function StudentLessonView({ courseId, lessonId, user, navigate, 
         <DiscussionBoard courseId={courseId} lessonId={lesson.id} user={user} addToast={addToast} />
       </div>
 
-      {/* Active Quiz details (Modal) */}
+      {/* Active Quiz details (Timed Modal) */}
       {activeQuiz && (
         <div className="modal-overlay" style={{ display: 'flex' }} onClick={() => setActiveQuiz(null)}>
-          <div className="modal" style={{ width: '500px' }} onClick={e => e.stopPropagation()}>
-            <div className="modal-header">
-              <h3 className="modal-title">{activeQuiz.title || 'Solve Quiz'}</h3>
-              <button className="modal-close" onClick={() => setActiveQuiz(null)}>✕</button>
+          <div className="modal" style={{ width: '540px' }} onClick={e => e.stopPropagation()}>
+            <div className="modal-header" style={{ alignItems: 'flex-start' }}>
+              <div>
+                <h3 className="modal-title" style={{ margin: 0, fontSize: '18px' }}>
+                  {activeQuiz.title || 'Lesson Quiz'}
+                </h3>
+                <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '2px' }}>
+                  Passing Score: 50% • {activeQuiz.questions?.length || 0} Questions
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                {/* ⏱️ Live Countdown Timer Badge */}
+                <div style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '5px 12px',
+                  borderRadius: '20px',
+                  background: quizTimeLeft < 60 ? 'rgba(239,68,68,0.2)' : quizTimeLeft < 120 ? 'rgba(245,158,11,0.2)' : 'rgba(59,130,246,0.2)',
+                  border: `1px solid ${quizTimeLeft < 60 ? '#ef4444' : quizTimeLeft < 120 ? '#f59e0b' : '#3b82f6'}`,
+                  color: quizTimeLeft < 60 ? '#ef4444' : quizTimeLeft < 120 ? '#f59e0b' : '#60a5fa',
+                  fontWeight: '700',
+                  fontSize: '13px',
+                  animation: quizTimeLeft < 60 ? 'pulse 1s infinite' : 'none'
+                }}>
+                  <span>{quizTimeLeft < 60 ? '🚨' : '⏱️'}</span>
+                  <span>{formatSeconds(quizTimeLeft)}</span>
+                </div>
+                <button className="modal-close" onClick={() => setActiveQuiz(null)}>✕</button>
+              </div>
             </div>
+
+            {/* Time progress bar */}
+            <div style={{ height: '4px', background: 'rgba(255,255,255,0.08)', borderRadius: '2px', overflow: 'hidden', margin: '12px 0 18px 0' }}>
+              <div style={{
+                height: '100%',
+                width: `${(quizTimeLeft / (quizTotalTime || 1)) * 100}%`,
+                background: quizTimeLeft < 60 ? '#ef4444' : quizTimeLeft < 120 ? '#f59e0b' : '#3b82f6',
+                transition: 'width 1s linear'
+              }} />
+            </div>
+
             {activeQuiz.questions?.length > 0 ? (
-               <div style={{ maxHeight: '60vh', overflowY: 'auto', paddingRight: '10px' }}>
+               <div style={{ maxHeight: '55vh', overflowY: 'auto', paddingRight: '6px' }}>
                   {activeQuiz.questions.map((question, qIdx) => (
                     <div key={question.id} className="mb-6">
-                      <p style={{ fontWeight: 'bold', fontSize: '15px', marginBottom: '16px' }}>{qIdx + 1}. {question.text}</p>
+                      <p style={{ fontWeight: 'bold', fontSize: '15px', marginBottom: '14px' }}>
+                        {qIdx + 1}. {question.text}
+                      </p>
                       
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                         {['A', 'B', 'C', 'D'].map((opt, i) => {
                           const option = question.options[i];
                           if (!option) return null;
@@ -454,6 +768,7 @@ export default function StudentLessonView({ courseId, lessonId, user, navigate, 
                               key={opt}
                               className={`quiz-option ${isSel ? 'selected' : ''}`}
                               onClick={() => setSelectedQuizAnswers(prev => ({ ...prev, [question.id]: option.id }))}
+                              style={{ padding: '10px 14px', borderRadius: '8px', fontSize: '14px' }}
                             >
                               <input type="radio" checked={isSel} readOnly />
                               <span>{opt}. {option.text}</span>
@@ -463,7 +778,9 @@ export default function StudentLessonView({ courseId, lessonId, user, navigate, 
                       </div>
                     </div>
                   ))}
-                  <button className="btn btn-primary btn-full" onClick={() => submitQuizAnswer(activeQuiz.id)}>Submit Answers</button>
+                  <button className="btn btn-primary btn-full" onClick={() => submitQuizAnswer(activeQuiz.id)}>
+                    Submit Answers
+                  </button>
                </div>
             ) : (
                <div className="text-muted text-center py-4">No questions configured for this quiz yet.</div>

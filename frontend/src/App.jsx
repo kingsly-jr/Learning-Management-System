@@ -20,6 +20,7 @@ import AdminLogin from './pages/AdminLogin.jsx';
 import InstructorLogin from './pages/InstructorLogin.jsx';
 import PaymentSuccess from './pages/PaymentSuccess.jsx';
 import StudentProfile from './pages/StudentProfile.jsx';
+import VerifyCertificate from './pages/VerifyCertificate.jsx';
 import { apiFetch } from './utils/api.js';
 
 export default function App() {
@@ -42,6 +43,7 @@ export default function App() {
     if (path === '/profile') return 'student-profile';
     if (path === '/course-detail') return 'course-detail';
     if (path === '/student-lesson-view') return 'student-lesson-view';
+    if (path === '/verify-certificate') return 'verify-certificate';
     if (path === '/payment-success') return 'payment-success';
     if (path === '/dashboard') return 'dashboard';
 
@@ -53,6 +55,8 @@ export default function App() {
     const params = {};
     if (searchParams.get('courseId')) params.courseId = searchParams.get('courseId');
     if (searchParams.get('lessonId')) params.lessonId = searchParams.get('lessonId');
+    if (searchParams.get('code')) params.code = searchParams.get('code');
+    if (searchParams.get('page') === 'verify-certificate') setCurrentPage('verify-certificate');
     return params;
   });
 
@@ -199,6 +203,9 @@ export default function App() {
       if (currentPage === 'course-detail') {
         return <CourseDetail courseId={currentParams.courseId} currentParams={currentParams} user={null} navigate={navigate} addToast={addToast} fetchNotifications={() => {}} />;
       }
+      if (currentPage === 'verify-certificate') {
+        return <VerifyCertificate navigate={navigate} addToast={addToast} currentParams={currentParams} />;
+      }
       if (currentPage === 'register') {
         return <PublicRegister navigate={navigate} addToast={addToast} setAuthTab={() => {}} setShowAuthModal={() => {}} />;
       }
@@ -219,6 +226,8 @@ export default function App() {
         return <Dashboard currentPage={currentPage} user={user} navigate={navigate} addToast={addToast} />;
       case 'student-profile':
         return <StudentProfile user={user} navigate={navigate} addToast={addToast} />;
+      case 'verify-certificate':
+        return <VerifyCertificate navigate={navigate} addToast={addToast} currentParams={currentParams} />;
       case 'course-detail':
         return <CourseDetail courseId={currentParams.courseId} currentParams={currentParams} user={user} navigate={navigate} addToast={addToast} fetchNotifications={fetchNotifications} />;
       case 'lesson-workspace':
