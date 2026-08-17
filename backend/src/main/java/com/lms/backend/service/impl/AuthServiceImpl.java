@@ -126,11 +126,7 @@ public class AuthServiceImpl implements AuthService {
     }
     
     private void sendWelcomeEmail(String email, String username, String roleName) {
-        emailService.sendEmail(
-            email,
-            "Welcome to LearnSphere!",
-            "Hi " + username + ",\n\nWelcome to LearnSphere LMS. We are excited to have you on board as a " + roleName + ".\n\nHappy Learning!"
-        );
+        emailService.sendWelcomeEmail(email, username, roleName);
     }
 
     private static class ResetCodeEntry {
@@ -213,12 +209,8 @@ public class AuthServiceImpl implements AuthService {
 
         resetCodes.put(userEmail.toLowerCase(), new ResetCodeEntry(otp, expiresAt));
 
-        // Send email
-        emailService.sendEmail(
-            userEmail,
-            "LearnSphere Password Reset Code",
-            "Hi " + username + ",\n\nYou requested a password reset for your LearnSphere account.\n\nYour 6-digit verification code is:\n" + otp + "\n\nThis code will expire in 15 minutes.\nIf you did not request this reset, please ignore this email."
-        );
+        // Send styled OTP email
+        emailService.sendPasswordResetEmail(userEmail, username, otp);
     }
 
     @Override

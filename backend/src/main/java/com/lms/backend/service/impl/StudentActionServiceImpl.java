@@ -98,11 +98,8 @@ public class StudentActionServiceImpl implements StudentActionService {
         Enrollment enrollment = new Enrollment(student, course);
         enrollmentRepository.save(enrollment);
 
-        emailService.sendEmail(
-            student.getEmail(),
-            "Enrollment Confirmed: " + course.getTitle(),
-            "Hi " + student.getUsername() + ",\n\nYou have successfully enrolled in " + course.getTitle() + ".\nEnjoy the course!"
-        );
+        String instructorName = course.getInstructor() != null ? course.getInstructor().getFullName() : "LearnSphere";
+        emailService.sendCourseEnrollmentEmail(student.getEmail(), student.getUsername(), course.getTitle(), instructorName);
 
         // Notify admin about free enrollment
         com.lms.backend.entity.Notification enrollNotif = new com.lms.backend.entity.Notification(

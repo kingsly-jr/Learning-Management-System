@@ -160,10 +160,14 @@ public class PaymentService {
                     Enrollment enrollment = new Enrollment(transaction.getStudent(), transaction.getCourse());
                     enrollmentRepository.save(enrollment);
 
-                    emailService.sendEmail(
+                    String instructorName = transaction.getCourse().getInstructor() != null
+                        ? transaction.getCourse().getInstructor().getFullName()
+                        : "LearnSphere";
+                    emailService.sendCourseEnrollmentEmail(
                         transaction.getStudent().getEmail(),
-                        "Enrollment Confirmed: " + transaction.getCourse().getTitle(),
-                        "Hi " + transaction.getStudent().getUsername() + ",\n\nYour payment of ₹" + transaction.getAmount() + " was successful.\nYou have been enrolled in " + transaction.getCourse().getTitle() + ".\nEnjoy the course!"
+                        transaction.getStudent().getUsername(),
+                        transaction.getCourse().getTitle(),
+                        instructorName
                     );
                 }
             } else {
