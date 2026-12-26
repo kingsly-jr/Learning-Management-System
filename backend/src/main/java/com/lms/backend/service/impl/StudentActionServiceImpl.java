@@ -20,7 +20,6 @@ import java.util.stream.Collectors;
 public class StudentActionServiceImpl implements StudentActionService {
 
     private final StudentRepository studentRepository;
-    private final InstructorRepository instructorRepository;
     private final AdminUserRepository adminUserRepository;
     private final CourseRepository courseRepository;
     private final EnrollmentRepository enrollmentRepository;
@@ -37,7 +36,6 @@ public class StudentActionServiceImpl implements StudentActionService {
     private final NotificationRepository notificationRepository;
 
     public StudentActionServiceImpl(StudentRepository studentRepository,
-                                    InstructorRepository instructorRepository,
                                     AdminUserRepository adminUserRepository,
                                     CourseRepository courseRepository,
                                     EnrollmentRepository enrollmentRepository,
@@ -53,7 +51,6 @@ public class StudentActionServiceImpl implements StudentActionService {
                                     FileStorageService fileStorageService,
                                     NotificationRepository notificationRepository) {
         this.studentRepository = studentRepository;
-        this.instructorRepository = instructorRepository;
         this.adminUserRepository = adminUserRepository;
         this.courseRepository = courseRepository;
         this.enrollmentRepository = enrollmentRepository;

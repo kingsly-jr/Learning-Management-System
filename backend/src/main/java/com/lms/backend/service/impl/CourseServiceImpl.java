@@ -26,7 +26,6 @@ public class CourseServiceImpl implements CourseService {
     private final CourseRepository courseRepository;
     private final CategoryRepository categoryRepository;
     private final InstructorRepository instructorRepository;
-    private final StudentRepository studentRepository;
     private final AdminUserRepository adminUserRepository;
     private final FileStorageService fileStorageService;
     private final EnrollmentRepository enrollmentRepository;
@@ -39,7 +38,6 @@ public class CourseServiceImpl implements CourseService {
     public CourseServiceImpl(CourseRepository courseRepository,
                              CategoryRepository categoryRepository,
                              InstructorRepository instructorRepository,
-                             StudentRepository studentRepository,
                              AdminUserRepository adminUserRepository,
                              FileStorageService fileStorageService,
                              EnrollmentRepository enrollmentRepository,
@@ -48,7 +46,6 @@ public class CourseServiceImpl implements CourseService {
         this.courseRepository = courseRepository;
         this.categoryRepository = categoryRepository;
         this.instructorRepository = instructorRepository;
-        this.studentRepository = studentRepository;
         this.adminUserRepository = adminUserRepository;
         this.fileStorageService = fileStorageService;
         this.enrollmentRepository = enrollmentRepository;
