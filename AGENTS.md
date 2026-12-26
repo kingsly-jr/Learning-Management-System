@@ -30,6 +30,7 @@ Act as a **Senior Software Architect, Senior Full-Stack Web Developer, Technical
 - **Architecture:** Monorepo with `backend/` (REST API + JPA + local `uploads/` storage) and `frontend/` (SPA communicating over HTTP JSON with Bearer JWT authentication).
 - **Main Modules:** Authentication & Users, Categories & Courses (including review/approval workflow), Lessons/Quizzes/Assignments/Live Classes, Student Learning & Progress Tracking, Certificates (server-side & client-side PDF + verification), Razorpay Payments & Transactions (with GST and 80/20 revenue split), Discussions/Reviews/Feedback, Announcements & Notifications, Analytics & Activity Logs.
 - **Deployment Config:** Backend container via `backend/Dockerfile` (multi-stage Maven + Eclipse Temurin 21); frontend SPA routing via `frontend/vercel.json` and `frontend/public/_redirects`.
+- **Configured Git Repository (`origin`):** `https://github.com/kingsly-jr/Learning-Management-System.git` (target branch: `main`).
 
 For complete product and technical context, see [docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md).
 
@@ -116,9 +117,9 @@ Before writing any code, prepare a complete implementation plan containing:
 
 **IMPORTANT — EDITOR APPROVAL GATE**
 
-- Present the complete implementation plan in the IDE's editor/planning interface (or clearly in the conversation if unavailable) so the user can inspect it.
+- Always present the clear and detailed implementation plan in the **IDE's editor/planning page** (as a reviewable artifact/plan document in the editor) so the user can double-check, alter, and approve it before proceeding.
 - **Do not start implementation until the user explicitly approves the plan.**
-- If the user requests changes, revise the plan and obtain approval again before implementing.
+- If the user alters or requests changes to the plan, revise the plan in the editor page and obtain explicit approval again before implementing.
 
 ### STEP 5 — Implement the Approved Plan
 
@@ -159,7 +160,7 @@ After all required implementation, verification, and documentation steps exit wi
 1. Inspect `git status`.
 2. Review all modified, created, and deleted files.
 3. Confirm there are no unrelated pre-existing user changes.
-4. Verify the configured remote URL (`git remote -v`).
+4. Verify the configured remote URL (`git remote -v`) matches `https://github.com/kingsly-jr/Learning-Management-System.git`.
 5. Verify the target branch is `main`.
 6. Stage approved changes with `git add .` (only after confirming no unrelated or sensitive files exist).
 7. Create a Conventional Commit message describing the actual completed task:
@@ -169,7 +170,7 @@ After all required implementation, verification, and documentation steps exit wi
 
 **STRICT GIT RULES:**
 
-- Push **only** to the configured remote (`origin`).
+- Push **only** to the configured remote (`origin` → `https://github.com/kingsly-jr/Learning-Management-System.git`).
 - Never push to another repository or change the remote URL without permission.
 - Never create or push to another branch unless explicitly approved.
 - Target branch is `main`.
