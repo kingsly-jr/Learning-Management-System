@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { apiFetch } from '../utils/api.js';
+import { apiFetch, API_BASE } from '../utils/api.js';
 
 export default function AdminAddInstructor({ navigate, addToast, editMode, readOnly, instructorId }) {
   const [formData, setFormData] = useState({
@@ -199,7 +199,7 @@ export default function AdminAddInstructor({ navigate, addToast, editMode, readO
 
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch('/api/files/upload', {
+      const response = await fetch(`${API_BASE}/files/upload`, {
         method: 'POST',
         headers: token ? { 'Authorization': `Bearer ${token}` } : {},
         body: formDataObj

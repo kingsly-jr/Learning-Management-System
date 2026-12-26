@@ -92,12 +92,8 @@ Monorepo with `backend/` (layered Spring Boot REST API) and `frontend/` (React S
 
 ## 17. Current Implementation Status
 
-- **Implemented:** Core backend REST API (18 controllers), 25+ JPA entities, full React SPA (20 pages, 9 components), Razorpay integration, JWT auth, certificates, discussions, notifications, analytics, Docker build.
-- **Partially Implemented / Inconsistent:**
-  - `JWT_SECRET` exists in `.env.example`, but `JwtTokenProvider.java` still uses a hardcoded secret.
-  - `frontend/vite.config.js` proxies `/api` to Render while `frontend/src/utils/api.js` hardcodes `http://localhost:8080/api`.
-  - `/api/student/certificates/*/download` is permitted in `SecurityConfig.java` but annotated `@PreAuthorize("hasRole('STUDENT')")` in `StudentActionController.java`.
-- **Not Implemented:** Comprehensive unit/integration test suite (only default `BackendApplicationTests.java` exists), frontend automated tests, database migration scripts, centralized env-based API URL configuration.
+- **Implemented:** Core backend REST API (18 controllers), 25+ JPA entities, Flyway schema migrations (`V1__initial_schema.sql`, `V2__seed_roles.sql`), Cloudinary file uploads (`CloudinaryConfig.java` + `FileStorageServiceImpl.java`), hardened JWT/RBAC security, full React SPA (20 pages, 9 components), Razorpay integration, certificates, discussions, notifications, analytics, Docker build, and backend unit tests (`JwtTokenProviderTest`, `FileStorageServiceImplTest`).
+- **Deferred / Not Yet Configured:** Frontend automated test runner (Vitest), ESLint configuration file (`.eslintrc.*`), full badge awarding UI, and formal WCAG contrast auditing.
 
 ## 18. Known Limitations
 

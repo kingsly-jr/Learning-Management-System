@@ -82,9 +82,13 @@ MAIL_HOST=smtp.gmail.com
 MAIL_PORT=587
 MAIL_USERNAME=your-email@gmail.com
 MAIL_PASSWORD=your-16-char-app-password
+
+CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
 ```
 
-> **Note:** `BackendApplication.java` automatically loads `.env` via `dotenv-java` into Java system properties. Currently, `JwtTokenProvider.java` uses a hardcoded secret instead of reading `JWT_SECRET`, and `application.properties` uses `spring.jpa.hibernate.ddl-auto=update`. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#17-security-architecture) for details.
+> **Note:** `BackendApplication.java` automatically loads `.env` via `dotenv-java` into Java system properties. `JwtTokenProvider.java` requires `JWT_SECRET` (minimum 32 bytes for HS256) and fails fast at startup if unset. File uploads use Cloudinary (`CLOUDINARY_*` variables).
 
 ### 3. Start the Backend
 
@@ -108,7 +112,7 @@ npm run dev
 
 The frontend runs at `http://localhost:5173`.
 
-> **API Base URL Note:** `frontend/src/utils/api.js` currently hardcodes `API_BASE = 'http://localhost:8080/api'`, while `frontend/vite.config.js` proxies `/api` to `https://learning-management-system-t7bn.onrender.com`. Keep these aligned when switching between local and deployed backends.
+> **API Base URL Note:** `frontend/src/utils/api.js` reads `import.meta.env.VITE_API_BASE` and defaults to `/api`, which `frontend/vite.config.js` proxies to `http://localhost:8080` in development. See `frontend/.env.example`.
 
 ---
 
@@ -137,15 +141,18 @@ The frontend runs at `http://localhost:5173`.
 
 ## Database Setup
 
-Hibernate automatically creates and updates tables on startup via:
+Database schema is managed by **Flyway** (`backend/src/main/resources/db/migration/`):
 
 ```properties
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.database=postgresql
-spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.hibernate.ddl-auto=validate
+spring.flyway.enabled=true
+spring.flyway.baseline-on-migrate=true
+spring.flyway.baseline-version=0
 ```
 
-No separate Flyway or Liquibase migration scripts are configured in this repository. Initial roles and seed data are handled by `AppDatabaseInitializer` and `DataSeeder` under `backend/src/main/java/com/lms/backend/config/`.
+- `V1__initial_schema.sql` defines the baseline PostgreSQL schema matching all JPA entities.
+- `V2__seed_roles.sql` idempotently seeds `ADMIN`, `INSTRUCTOR`, and `STUDENT` roles.
+- `AppDatabaseInitializer` ensures the default admin account (`kingsly`) is created only if missing (without overwriting an existing password).
 
 ---
 

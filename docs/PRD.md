@@ -122,10 +122,11 @@ Deliver a unified, reliable, and role-segmented learning ecosystem where learner
 
 ## 19. Security Requirements
 
-- **Known Gaps Requiring Remediation:**
-  - Remove `.permitAll()` from `/api/cleanup-db` and `/api/reset-instructors` (and disable/restrict `/api/seed-data-now`).
-  - Move JWT signing secret in `JwtTokenProvider.java` from hardcoded string to environment variable (`JWT_SECRET`).
-  - Align `SecurityConfig.java` and `StudentActionController.java` authorization on `/api/student/certificates/*/download`.
+- **Implemented Controls:**
+  - `/api/cleanup-db`, `/api/reset-instructors`, and `/api/seed-data-now` are excluded from `.permitAll()` and gated behind `@Profile("dev")` + `@PreAuthorize("hasRole('ADMIN')")`.
+  - `JwtTokenProvider.java` requires `JWT_SECRET` (≥ 32 bytes) from environment variables and fails fast at startup if missing.
+  - `/api/student/certificates/*/download` requires `@PreAuthorize("hasRole('STUDENT')")` consistently in both `SecurityConfig.java` and `StudentActionController.java`.
+  - `FileUploadController.java` checks for path traversal on local legacy downloads and stores new uploads in Cloudinary.
 
 ## 20. Performance Requirements & 21. Accessibility Requirements
 

@@ -1,7 +1,6 @@
 package com.lms.backend.controller;
 
 import com.lms.backend.dto.StudentDashboardDataDTO;
-import com.lms.backend.entity.Student;
 import com.lms.backend.repository.StudentRepository;
 import com.lms.backend.service.StudentDashboardService;
 import org.springframework.beans.factory.annotation.Autowired;

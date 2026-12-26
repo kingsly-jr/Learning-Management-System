@@ -90,8 +90,8 @@ Instead of `react-router-dom`, `frontend/src/App.jsx` maintains `currentPage`, `
 | `AdminActivityLogController` | `/api/admin/activities` | `GET` (Admin) |
 | `AdminReminderController` | `/api/admin/reminders` | `POST /send` (Admin) |
 | `FileUploadController` | `/api/files` | `POST /upload`, `GET /download/{fileName:.+}` (public download) |
-| `DataCleanupController` | `/api/cleanup-db` | `GET` — **WARNING: unauthenticated DB truncate** |
-| `SeedController` | `/api` | `GET /seed-data-now`, `GET /reset-instructors` — **WARNING: unauthenticated password reset** |
+| `DataCleanupController` | `/api/cleanup-db` | `GET` — Guarded with `@Profile("dev")` + `@PreAuthorize("hasRole('ADMIN')")` |
+| `SeedController` | `/api` | `GET /seed-data-now`, `GET /reset-instructors` — Guarded with `@Profile("dev")` + `@PreAuthorize("hasRole('ADMIN')")` |
 
 ## 8. Database Architecture & 17. Schema Relationships
 
@@ -166,14 +166,14 @@ sequenceDiagram
 
 ## 20. Error Handling & 21. Security Architecture
 
-**Critical Security Findings (Verified in Source):**
+**Security Hardening Applied:**
 
-1. **`GET /api/cleanup-db` (`DataCleanupController.java`)** is explicitly `.permitAll()` in `SecurityConfig.java` and truncates almost all database tables with `RESTART IDENTITY CASCADE`.
-2. **`GET /api/reset-instructors` (`SeedController.java`)** is explicitly `.permitAll()` in `SecurityConfig.java` and resets every instructor's password to `pass@123`.
-3. **Hardcoded JWT secret (`JwtTokenProvider.java`)** uses `DEFAULT_SECRET` directly instead of reading `JWT_SECRET` from environment variables.
-4. **`GET /api/seed-data-now` (`SeedController.java`)** executes `AppDatabaseInitializer.run()` via a GET endpoint (not in `permitAll()`, still unsafe in production).
-5. **Auth mismatch:** `/api/student/certificates/*/download` is `.permitAll()` in `SecurityConfig.java` but requires `@PreAuthorize("hasRole('STUDENT')")` in `StudentActionController.java`.
-6. **Error message exposure:** `GlobalExceptionHandler.handleGeneralException` returns `ex.getMessage()` on HTTP 500 responses.
+1. `GET /api/cleanup-db` (`DataCleanupController.java`) and `GET /api/seed-data-now` / `GET /api/reset-instructors` (`SeedController.java`) are removed from `.permitAll()` and gated behind `@Profile("dev")` + `@PreAuthorize("hasRole('ADMIN')")`.
+2. `JwtTokenProvider.java` loads `JWT_SECRET` (required, ≥ 32 bytes) and `JWT_EXPIRATION_MS` from environment/properties and fails fast if invalid or missing.
+3. `/api/student/certificates/*/download` is removed from `.permitAll()` so it aligns with `@PreAuthorize("hasRole('STUDENT')")` in `StudentActionController.java`.
+4. `AppDatabaseInitializer.java` no longer force-resets the admin (`kingsly`) password or drops `badges`/`student_badges` tables on startup.
+5. `FileUploadController.java` validates resolved download paths against path traversal and delegates uploads to Cloudinary via `FileStorageServiceImpl.java`.
+6. `GlobalExceptionHandler.handleGeneralException` returns a generic message on HTTP 500 instead of exposing `ex.getMessage()`.
 
 ## 22. Performance Considerations
 
@@ -189,8 +189,8 @@ sequenceDiagram
 
 ## 26. Testing Architecture
 
-- Backend contains only `backend/src/test/java/com/lms/backend/BackendApplicationTests.java`.
-- Frontend has no automated test runner configured in `frontend/package.json` (only ESLint via `npm run lint`).
+- Backend includes `BackendApplicationTests.java`, `JwtTokenProviderTest.java` (4 tests), and `FileStorageServiceImplTest.java` (3 tests).
+- Frontend has no automated test runner or ESLint config file (`.eslintrc.*`) configured yet.
 
 ## 27. Architectural Limitations & 28. Future Considerations
 

@@ -14,14 +14,21 @@ import java.util.Date;
 @Component
 public class JwtTokenProvider {
 
-    private static final String DEFAULT_SECRET = "LMSProjectStatelessJWTSecurityKeySuperSecretSecure2026";
     private final SecretKey key;
+    private final long jwtExpirationInMs;
 
-    @Value("${app.jwt.expiration-ms:86400000}")
-    private long jwtExpirationInMs;
-
-    public JwtTokenProvider() {
-        this.key = Keys.hmacShaKeyFor(DEFAULT_SECRET.getBytes(StandardCharsets.UTF_8));
+    public JwtTokenProvider(
+            @Value("${app.jwt.secret:${JWT_SECRET:}}") String jwtSecret,
+            @Value("${app.jwt.expiration-ms:${JWT_EXPIRATION_MS:86400000}}") long jwtExpirationInMs) {
+        if (jwtSecret == null || jwtSecret.isBlank()) {
+            throw new IllegalStateException("JWT secret is not configured. Set the JWT_SECRET environment variable.");
+        }
+        byte[] keyBytes = jwtSecret.getBytes(StandardCharsets.UTF_8);
+        if (keyBytes.length < 32) {
+            throw new IllegalStateException("JWT_SECRET must be at least 32 bytes (256 bits) for HS256.");
+        }
+        this.key = Keys.hmacShaKeyFor(keyBytes);
+        this.jwtExpirationInMs = jwtExpirationInMs;
     }
 
     public String generateToken(Authentication authentication) {

@@ -18,7 +18,6 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
-import jakarta.persistence.Query;
 
 @Service
 @Transactional

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { API_BASE } from '../utils/api.js';
 
 export default function StudentRegistrationForm({ onSubmit, loading, onCancel, onGoToLogin }) {
   const [formData, setFormData] = useState({
@@ -184,7 +185,7 @@ export default function StudentRegistrationForm({ onSubmit, loading, onCancel, o
 
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch('/api/files/upload', {
+      const response = await fetch(`${API_BASE}/files/upload`, {
         method: 'POST',
         headers: token ? { 'Authorization': `Bearer ${token}` } : {},
         body: formDataObj

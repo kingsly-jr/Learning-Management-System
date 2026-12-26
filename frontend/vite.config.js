@@ -12,7 +12,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'https://learning-management-system-t7bn.onrender.com',
+        target: 'http://localhost:8080',
         changeOrigin: true,
         secure: false
       }
