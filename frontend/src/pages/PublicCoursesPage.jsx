@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { apiFetch } from '../utils/api.js';
 import CourseCard from '../components/CourseCard.jsx';
+import { CourseGridSkeleton } from '../components/Skeleton.jsx';
 
 const PAGE_SIZE = 8;
 
@@ -103,7 +104,7 @@ export default function PublicCoursesPage({ navigate, currentParams = {} }) {
         </div>
 
         {loading ? (
-          <div className="loading-overlay"><div className="spinner" /></div>
+          <CourseGridSkeleton count={8} />
         ) : displayed.length === 0 ? (
           <div className="empty-state">
             <h3>No courses match your filters</h3>

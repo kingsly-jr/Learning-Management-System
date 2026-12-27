@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Layers } from 'lucide-react';
 import { apiFetch } from '../utils/api.js';
+import { CategoryGridSkeleton } from '../components/Skeleton.jsx';
 
 export default function PublicCategoriesPage({ navigate }) {
   const [categories, setCategories] = useState([]);
@@ -37,7 +38,7 @@ export default function PublicCategoriesPage({ navigate }) {
         </div>
 
         {loading ? (
-          <div className="loading-overlay"><div className="spinner" /></div>
+          <CategoryGridSkeleton count={8} />
         ) : categories.length === 0 ? (
           <div className="empty-state">
             <h3>No categories available yet</h3>

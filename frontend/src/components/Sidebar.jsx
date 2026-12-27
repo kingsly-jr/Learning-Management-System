@@ -7,13 +7,23 @@ import {
   Home,
   LogOut,
   Megaphone,
+  PanelLeftClose,
+  PanelLeftOpen,
   ShoppingBag,
   Tag,
   Users,
 } from 'lucide-react';
 import { apiFetch } from '../utils/api';
 
-export default function Sidebar({ user, currentPage, currentParams, navigate, logout }) {
+export default function Sidebar({
+  user,
+  currentPage,
+  currentParams,
+  navigate,
+  logout,
+  collapsed = false,
+  onToggleCollapse,
+}) {
   const { username, role } = user;
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const [avatarUrl, setAvatarUrl] = useState(null);
@@ -90,27 +100,53 @@ export default function Sidebar({ user, currentPage, currentParams, navigate, lo
   };
 
   return (
-    <nav className="sidebar" id="sidebar">
+    <nav className={`sidebar${collapsed ? ' collapsed' : ''}`} id="sidebar">
       <div className="sidebar-header">
-        <div className="sidebar-logo">
-          <img
-            src="/logo.png"
-            alt="Skillora logo"
-            style={{ width: '36px', height: '36px', objectFit: 'contain', borderRadius: '8px', flexShrink: 0 }}
-          />
-          <h2>Skillora</h2>
+        <div
+          className="sidebar-logo"
+          style={{ justifyContent: collapsed ? 'center' : 'space-between', width: '100%' }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
+            <img
+              src="/logo.png"
+              alt="Skillora logo"
+              style={{ width: '34px', height: '34px', objectFit: 'contain', borderRadius: '8px', flexShrink: 0 }}
+            />
+            {!collapsed && <h2>Skillora</h2>}
+          </div>
+          {onToggleCollapse && !collapsed && (
+            <button
+              type="button"
+              className="sidebar-collapse-btn"
+              onClick={onToggleCollapse}
+              title="Collapse sidebar"
+              aria-label="Collapse sidebar"
+            >
+              <PanelLeftClose size={16} />
+            </button>
+          )}
         </div>
+        {onToggleCollapse && collapsed && (
+          <button
+            type="button"
+            className="sidebar-collapse-btn"
+            onClick={onToggleCollapse}
+            title="Expand sidebar"
+            aria-label="Expand sidebar"
+          >
+            <PanelLeftOpen size={16} />
+          </button>
+        )}
       </div>
 
       <div
         className={`sidebar-user ${role === 'STUDENT' ? 'cursor-pointer' : ''}`}
         id="sidebar-user"
+        title={collapsed ? `${username} (${role})` : undefined}
         onClick={() => { if (role === 'STUDENT') navigate('student-profile'); }}
         style={role === 'STUDENT' ? { cursor: 'pointer', transition: 'background-color 0.2s' } : {}}
-        onMouseEnter={(e) => { if (role === 'STUDENT') e.currentTarget.style.backgroundColor = 'rgba(235, 235, 241, 0.6)'; }}
-        onMouseLeave={(e) => { if (role === 'STUDENT') e.currentTarget.style.backgroundColor = 'transparent'; }}
       >
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3" style={{ justifyContent: collapsed ? 'center' : 'flex-start' }}>
           <div className="user-avatar" id="user-avatar" style={{ overflow: 'hidden' }}>
             {avatarUrl ? (
               <img src={avatarUrl} alt="Profile" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -118,17 +154,19 @@ export default function Sidebar({ user, currentPage, currentParams, navigate, lo
               username[0].toUpperCase()
             )}
           </div>
-          <div className="user-info">
-            <div className="name truncate" id="sidebar-username">{username}</div>
-            <span className={`role-badge ${role.toLowerCase()}`} id="sidebar-role-badge">{role}</span>
-          </div>
+          {!collapsed && (
+            <div className="user-info">
+              <div className="name truncate" id="sidebar-username">{username}</div>
+              <span className={`role-badge ${role.toLowerCase()}`} id="sidebar-role-badge">{role}</span>
+            </div>
+          )}
         </div>
       </div>
 
       <div className="sidebar-nav" id="sidebar-nav">
         {getNavLinks().map((section, idx) => (
           <React.Fragment key={idx}>
-            <div className="nav-section-label">{section.label}</div>
+            {!collapsed && <div className="nav-section-label">{section.label}</div>}
             {section.items.map((item) => {
               const Icon = item.icon;
               const isActive =
@@ -139,13 +177,15 @@ export default function Sidebar({ user, currentPage, currentParams, navigate, lo
                 <button
                   key={item.id}
                   type="button"
+                  title={collapsed ? item.text : undefined}
+                  aria-label={item.text}
                   className={`nav-item ${isActive ? 'active' : ''}`}
                   onClick={() => handleNavClick(item.id)}
                 >
                   <span className="nav-icon" style={{ display: 'inline-flex', alignItems: 'center' }}>
                     <Icon size={18} strokeWidth={1.9} aria-hidden="true" />
                   </span>
-                  <span>{item.text}</span>
+                  {!collapsed && <span>{item.text}</span>}
                 </button>
               );
             })}
@@ -154,9 +194,16 @@ export default function Sidebar({ user, currentPage, currentParams, navigate, lo
       </div>
 
       <div className="sidebar-footer">
-        <button className="btn btn-secondary btn-full btn-sm" onClick={() => setShowLogoutConfirm(true)} id="logout-btn">
+        <button
+          className="btn btn-secondary btn-full btn-sm"
+          onClick={() => setShowLogoutConfirm(true)}
+          id="logout-btn"
+          title={collapsed ? 'Sign Out' : undefined}
+          aria-label="Sign Out"
+          style={collapsed ? { padding: '8px 0' } : undefined}
+        >
           <LogOut size={15} aria-hidden="true" />
-          <span>Sign Out</span>
+          {!collapsed && <span>Sign Out</span>}
         </button>
       </div>
 

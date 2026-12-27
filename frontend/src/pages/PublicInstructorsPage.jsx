@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { BookOpen } from 'lucide-react';
 import { apiFetch } from '../utils/api.js';
+import { InstructorGridSkeleton } from '../components/Skeleton.jsx';
 
 export default function PublicInstructorsPage({ navigate }) {
   const [instructors, setInstructors] = useState([]);
@@ -35,7 +36,7 @@ export default function PublicInstructorsPage({ navigate }) {
         </div>
 
         {loading ? (
-          <div className="loading-overlay"><div className="spinner" /></div>
+          <InstructorGridSkeleton count={4} />
         ) : instructors.length === 0 ? (
           <div className="empty-state">
             <h3>No instructor profiles yet</h3>

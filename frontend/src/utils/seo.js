@@ -15,7 +15,7 @@ function setMetaTag(selector, attrName, attrValue, content) {
 }
 
 export function setPageMeta({ title, description = DEFAULT_DESCRIPTION, path = '/', type = 'website' } = {}) {
-  const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} — Learn Today. Lead Tomorrow.`;
+  const fullTitle = title ? title : `${SITE_NAME} — Learn Today. Lead Tomorrow.`;
   const normalizedPath = path.startsWith('/') ? path : `/${path}`;
   const canonicalUrl = `${SITE_URL}${normalizedPath}`;
 

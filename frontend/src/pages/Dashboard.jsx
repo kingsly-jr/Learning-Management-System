@@ -3,6 +3,7 @@ import { apiFetch } from '../utils/api.js';
 import StudentDashboardMock from '../components/StudentDashboardMock.jsx';
 import InstructorDashboardMock from '../components/InstructorDashboardMock.jsx';
 import AdminDashboardMock from '../components/AdminDashboardMock.jsx';
+import { DashboardSkeleton } from '../components/Skeleton.jsx';
 
 export default function Dashboard({ user, navigate, addToast, currentPage = 'dashboard' }) {
   const [stats, setStats] = useState(null);
@@ -82,18 +83,7 @@ export default function Dashboard({ user, navigate, addToast, currentPage = 'das
 
   // ── Skeleton loader (only shown on very first load, not on tab switches) ──
   if (loading && !hasData.current) {
-    return (
-      <div style={{ padding: '28px' }}>
-        {[1, 2, 3].map(i => (
-          <div key={i} style={{
-            height: '80px', borderRadius: '14px', marginBottom: '16px',
-            background: 'rgba(21, 25, 30, 0.03)',
-            animation: 'pulse 1.5s ease-in-out infinite',
-          }} />
-        ))}
-        <style>{`@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }`}</style>
-      </div>
-    );
+    return <DashboardSkeleton />;
   }
 
   const enrollInCourse = async (course) => {

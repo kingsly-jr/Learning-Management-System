@@ -1,8 +1,10 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { AlertCircle, ArrowLeft, CheckCircle2, Info } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import Sidebar from './components/Sidebar.jsx';
 import NotificationBell from './components/NotificationBell.jsx';
 import BackToTop from './components/BackToTop.jsx';
+import ThemeToggle from './components/ThemeToggle.jsx';
+import ToastContainer from './components/ToastContainer.jsx';
 import PublicLayout from './components/PublicLayout.jsx';
 import AuthModal from './components/AuthModal.jsx';
 import HomePage from './pages/HomePage.jsx';
@@ -99,12 +101,35 @@ export default function App() {
   // Auth modal for public "Get Started" CTA
   const [showAuthModal, setShowAuthModal] = useState(false);
 
+  // Light / Dark theme (persisted)
+  const [theme, setTheme] = useState(() => localStorage.getItem('skillora_theme') || 'light');
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('skillora_theme', theme);
+  }, [theme]);
+
+  // Collapsible sidebar (persisted)
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(
+    () => localStorage.getItem('skillora_sidebar_collapsed') === 'true'
+  );
+  const toggleSidebarCollapse = () => {
+    setSidebarCollapsed((prev) => {
+      const next = !prev;
+      localStorage.setItem('skillora_sidebar_collapsed', String(next));
+      return next;
+    });
+  };
+
   // Notifications
   const [notifications, setNotifications] = useState([]);
   const [showNotifDropdown, setShowNotifDropdown] = useState(false);
 
   // Toasts
   const [toasts, setToasts] = useState([]);
+
+  const removeToast = useCallback((id) => {
+    setToasts((prev) => prev.filter((t) => t.id !== id));
+  }, []);
 
   const addToast = useCallback((message, type = 'info') => {
     const id = Date.now() + Math.random();
@@ -237,12 +262,6 @@ export default function App() {
     return () => window.removeEventListener('click', handleOutsideClick);
   }, []);
 
-  const renderToastIcon = (type) => {
-    if (type === 'success') return <CheckCircle2 size={18} aria-hidden="true" />;
-    if (type === 'error') return <AlertCircle size={18} aria-hidden="true" />;
-    return <Info size={18} aria-hidden="true" />;
-  };
-
   const renderPublicContent = () => {
     let path = window.location.pathname;
     if (path.endsWith('/') && path.length > 1) path = path.slice(0, -1);
@@ -363,14 +382,7 @@ export default function App() {
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <div className="toast-container" id="toast-container">
-        {toasts.map((t) => (
-          <div key={t.id} className={`toast toast-${t.type}`}>
-            {renderToastIcon(t.type)}
-            <div>{t.message}</div>
-          </div>
-        ))}
-      </div>
+      <ToastContainer toasts={toasts} onDismiss={removeToast} />
 
       {!token ? (
         <>
@@ -384,8 +396,20 @@ export default function App() {
           />
         </>
       ) : (
-        <div id="app-shell" className="visible" style={{ flex: 1, display: 'flex' }}>
-          <Sidebar user={user} currentPage={currentPage} currentParams={currentParams} navigate={navigate} logout={logout} />
+        <div
+          id="app-shell"
+          className={`visible${sidebarCollapsed ? ' app-shell-collapsed' : ''}`}
+          style={{ flex: 1, display: 'flex' }}
+        >
+          <Sidebar
+            user={user}
+            currentPage={currentPage}
+            currentParams={currentParams}
+            navigate={navigate}
+            logout={logout}
+            collapsed={sidebarCollapsed}
+            onToggleCollapse={toggleSidebarCollapse}
+          />
           <div className="main-content">
             <header className="topbar">
               <div className="topbar-title">
@@ -422,6 +446,7 @@ export default function App() {
         </div>
       )}
 
+      <ThemeToggle theme={theme} onToggle={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))} />
       <BackToTop />
     </div>
   );

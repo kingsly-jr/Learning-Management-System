@@ -104,3 +104,37 @@ This document is the single source of truth for **Skillora LMS**'s visual identi
 - [Project Overview](PROJECT_OVERVIEW.md)
 - [Product Requirements Document](PRD.md)
 - [Development Guidelines](DEVELOPMENT_GUIDELINES.md)
+
+
+---
+
+## G. Dark Mode Palette (`html[data-theme="dark"]`)
+
+Toggled via the floating `ThemeToggle` button (`Sun` / `Moon` Lucide icons) positioned directly above `BackToTop` and persisted in `localStorage` (`skillora_theme`).
+
+| Token | Dark Mode Value | Purpose |
+|---|---|---|
+| `--bg-primary` | `#0F1115` | Primary page background |
+| `--bg-secondary` | `#181B22` | Sidebar, section bands, footer |
+| `--bg-card` | `#181B22` | Cards, inputs, modals, tables |
+| `--bg-card-hover` | `rgba(255, 255, 255, 0.06)` | Hover overlay |
+| `--glass` | `rgba(15, 17, 21, 0.88)` | Frosted sticky header/topbar |
+| `--glass-border` | `rgba(255, 255, 255, 0.12)` | Hairline borders |
+| `--text-primary` | `#F4F5F7` | Headings & primary ink |
+| `--text-secondary` | `#B4B8C2` | Descriptions & secondary ink |
+| `--text-muted` | `#8A909E` | Captions, placeholders, labels |
+| `--accent-primary` | `#FF3D00` | Signature orange accent (`#FF5900` hover) |
+| `--accent-info` | `#3B82F6` | Info semantic |
+| `--accent-green` | `#10B981` | Success semantic |
+| `--accent-amber` | `#F59E0B` | Warning semantic |
+| `--accent-red` | `#EF4444` | Danger semantic |
+
+---
+
+## H. Favicon, Tab Titles, Toasts, Skeletons & Collapsible Sidebar
+
+- **Favicon:** `frontend/public/favicon.png` (128×128 circular white-background PNG derived from `logo.png`).
+- **Browser `<title>`:** Shows `Skillora — Learn Today. Lead Tomorrow.` on `/` (Home) only; all other pages display only their page name (`Categories`, `Courses`, `Instructors`, `Dashboard`, etc.).
+- **Toast Notifications:** Rendered via `ToastContainer.jsx` with Lucide status icon and a close (`X`) dismiss button.
+- **Skeleton Loaders:** Rendered via `Skeleton.jsx` (`CourseGridSkeleton`, `CategoryGridSkeleton`, `InstructorGridSkeleton`, `DashboardSkeleton`) with theme-aware shimmer animation.
+- **Collapsible Sidebar:** `Sidebar.jsx` toggles smoothly between `260px` (expanded) and `72px` (icon-rail with hover `title` tooltips), persisted in `localStorage` (`skillora_sidebar_collapsed`).
