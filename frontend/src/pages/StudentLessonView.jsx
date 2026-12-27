@@ -441,12 +441,12 @@ export default function StudentLessonView({ courseId, lessonId, user, navigate, 
           </div>
         )}
         <h4 style={{ fontWeight: 'bold', marginBottom: '12px' }}>Lesson Content</h4>
-        <p style={{ fontSize: '15px', lineHeight: '1.7', background: 'rgba(255,255,255,0.02)', padding: '20px', borderRadius: '8px' }}>
+        <p style={{ fontSize: '15px', lineHeight: '1.7', background: 'rgba(21, 25, 30, 0.03)', padding: '20px', borderRadius: '8px' }}>
           {lesson.description || 'No additional content provided.'}
         </p>
 
         {enrollment && !isCompleted && (
-          <div style={{ marginTop: '24px', padding: '20px', background: 'rgba(255,255,255,0.02)', borderRadius: '10px', border: '1px solid var(--glass-border)' }}>
+          <div style={{ marginTop: '24px', padding: '20px', background: 'rgba(21, 25, 30, 0.03)', borderRadius: '10px', border: '1px solid var(--glass-border)' }}>
             <h4 style={{ fontWeight: 'bold', marginBottom: '16px', fontSize: '15px' }}>Lesson Completion Requirements</h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '20px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 14px', borderRadius: '8px', background: videoOk ? 'rgba(34,197,94,0.08)' : 'rgba(239,68,68,0.08)', border: `1px solid ${videoOk ? 'rgba(34,197,94,0.25)' : 'rgba(239,68,68,0.25)'}` }}>
@@ -497,7 +497,7 @@ export default function StudentLessonView({ courseId, lessonId, user, navigate, 
               <h4 style={{ margin: 0, fontSize: '16px', fontWeight: 'bold', color: 'var(--text-primary)' }}>
                 My Lesson Notes &amp; Video Bookmarks
               </h4>
-              <span style={{ fontSize: '12px', background: 'rgba(255,255,255,0.08)', padding: '2px 8px', borderRadius: '12px', color: 'var(--text-muted)' }}>
+              <span style={{ fontSize: '12px', background: 'rgba(66, 87, 138, 0.12)', padding: '2px 8px', borderRadius: '12px', color: 'var(--text-muted)' }}>
                 {notes.length} {notes.length === 1 ? 'note' : 'notes'}
               </span>
             </div>
@@ -559,7 +559,7 @@ export default function StudentLessonView({ courseId, lessonId, user, navigate, 
 
           {/* Notes List */}
           {notes.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '16px', color: 'var(--text-muted)', fontSize: '13px', background: 'rgba(255,255,255,0.01)', borderRadius: '8px', border: '1px dashed var(--glass-border)' }}>
+            <div style={{ textAlign: 'center', padding: '16px', color: 'var(--text-muted)', fontSize: '13px', background: 'rgba(21, 25, 30, 0.03)', borderRadius: '8px', border: '1px dashed var(--glass-border)' }}>
               💡 Click <strong>"Capture Time"</strong> while watching the video to save timestamped study notes!
             </div>
           ) : (
@@ -573,8 +573,8 @@ export default function StudentLessonView({ courseId, lessonId, user, navigate, 
                     justifyContent: 'space-between',
                     padding: '10px 14px',
                     borderRadius: '8px',
-                    background: 'rgba(255,255,255,0.03)',
-                    border: '1px solid rgba(255,255,255,0.05)',
+                    background: 'rgba(21, 25, 30, 0.03)',
+                    border: '1px solid rgba(66, 87, 138, 0.12)',
                     gap: '12px'
                   }}
                 >
@@ -610,7 +610,7 @@ export default function StudentLessonView({ courseId, lessonId, user, navigate, 
                     <button
                       type="button"
                       onClick={() => handleDeleteNote(n.id)}
-                      style={{ background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer', fontSize: '12px', opacity: 0.7 }}
+                      style={{ background: 'none', border: 'none', color: '#D92D20', cursor: 'pointer', fontSize: '12px', opacity: 0.7 }}
                       title="Delete Note"
                     >
                       ✕
@@ -631,7 +631,7 @@ export default function StudentLessonView({ courseId, lessonId, user, navigate, 
             {quizzes.length === 0 ? (
               <div className="text-muted text-xs py-4 text-center">No quizzes for this lesson.</div>
             ) : !isVideoUnlocked ? (
-              <div className="text-center py-6" style={{ background: 'rgba(255,255,255,0.02)', borderRadius: '8px', border: '1px dashed var(--glass-border)' }}>
+              <div className="text-center py-6" style={{ background: 'rgba(21, 25, 30, 0.03)', borderRadius: '8px', border: '1px dashed var(--glass-border)' }}>
                 <div style={{ fontSize: '24px', marginBottom: '8px' }}>🔒</div>
                 <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>Watch the video to unlock quizzes</div>
               </div>
@@ -640,7 +640,7 @@ export default function StudentLessonView({ courseId, lessonId, user, navigate, 
               const latestAttempt = attempts.length > 0 ? attempts.reduce((prev, current) => (prev.id > current.id) ? prev : current) : null;
               const isPassed = latestAttempt?.score >= 50;
               return (
-                <div key={q.id} style={{ display: 'flex', justifyContent: 'space-between', background: 'rgba(255,255,255,0.03)', padding: '14px 16px', borderRadius: '8px', alignItems: 'center', border: '1px solid var(--glass-border)' }}>
+                <div key={q.id} style={{ display: 'flex', justifyContent: 'space-between', background: 'rgba(21, 25, 30, 0.03)', padding: '14px 16px', borderRadius: '8px', alignItems: 'center', border: '1px solid var(--glass-border)' }}>
                   <div>
                     <span style={{ fontSize: '14px', fontWeight: 'bold', display: 'block' }}>{q.title || `Lesson Quiz`}</span>
                     <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Test your knowledge</span>
@@ -670,14 +670,14 @@ export default function StudentLessonView({ courseId, lessonId, user, navigate, 
             {assignments.length === 0 ? (
               <div className="text-muted text-xs py-4 text-center">No assignments for this lesson.</div>
             ) : !isVideoUnlocked ? (
-              <div className="text-center py-6" style={{ background: 'rgba(255,255,255,0.02)', borderRadius: '8px', border: '1px dashed var(--glass-border)' }}>
+              <div className="text-center py-6" style={{ background: 'rgba(21, 25, 30, 0.03)', borderRadius: '8px', border: '1px dashed var(--glass-border)' }}>
                 <div style={{ fontSize: '24px', marginBottom: '8px' }}>🔒</div>
                 <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>Watch the video to unlock assignments</div>
               </div>
             ) : assignments.map(a => {
               const sub = assignmentSubmissions.find(s => s.assignmentId === a.id);
               return (
-                <div key={a.id} style={{ display: 'flex', justifyContent: 'space-between', background: 'rgba(255,255,255,0.03)', padding: '14px 16px', borderRadius: '8px', alignItems: 'center', border: '1px solid var(--glass-border)' }}>
+                <div key={a.id} style={{ display: 'flex', justifyContent: 'space-between', background: 'rgba(21, 25, 30, 0.03)', padding: '14px 16px', borderRadius: '8px', alignItems: 'center', border: '1px solid var(--glass-border)' }}>
                   <div>
                     <span style={{ fontSize: '14px', fontWeight: 'bold', display: 'block' }}>{a.title}</span>
                     <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Max Score: {a.maxScore || 100}</span>
@@ -727,8 +727,8 @@ export default function StudentLessonView({ courseId, lessonId, user, navigate, 
                   padding: '5px 12px',
                   borderRadius: '20px',
                   background: quizTimeLeft < 60 ? 'rgba(239,68,68,0.2)' : quizTimeLeft < 120 ? 'rgba(245,158,11,0.2)' : 'rgba(59,130,246,0.2)',
-                  border: `1px solid ${quizTimeLeft < 60 ? '#ef4444' : quizTimeLeft < 120 ? '#f59e0b' : '#3b82f6'}`,
-                  color: quizTimeLeft < 60 ? '#ef4444' : quizTimeLeft < 120 ? '#f59e0b' : '#60a5fa',
+                  border: `1px solid ${quizTimeLeft < 60 ? '#D92D20' : quizTimeLeft < 120 ? '#f59e0b' : '#006EF5'}`,
+                  color: quizTimeLeft < 60 ? '#D92D20' : quizTimeLeft < 120 ? '#f59e0b' : '#60a5fa',
                   fontWeight: '700',
                   fontSize: '13px',
                   animation: quizTimeLeft < 60 ? 'pulse 1s infinite' : 'none'
@@ -741,11 +741,11 @@ export default function StudentLessonView({ courseId, lessonId, user, navigate, 
             </div>
 
             {/* Time progress bar */}
-            <div style={{ height: '4px', background: 'rgba(255,255,255,0.08)', borderRadius: '2px', overflow: 'hidden', margin: '12px 0 18px 0' }}>
+            <div style={{ height: '4px', background: 'rgba(66, 87, 138, 0.12)', borderRadius: '2px', overflow: 'hidden', margin: '12px 0 18px 0' }}>
               <div style={{
                 height: '100%',
                 width: `${(quizTimeLeft / (quizTotalTime || 1)) * 100}%`,
-                background: quizTimeLeft < 60 ? '#ef4444' : quizTimeLeft < 120 ? '#f59e0b' : '#3b82f6',
+                background: quizTimeLeft < 60 ? '#D92D20' : quizTimeLeft < 120 ? '#f59e0b' : '#006EF5',
                 transition: 'width 1s linear'
               }} />
             </div>
@@ -837,7 +837,7 @@ export default function StudentLessonView({ courseId, lessonId, user, navigate, 
               )}
             </div>
             
-            <div style={{ border: '2px dashed var(--glass-border)', padding: '32px', borderRadius: '8px', textAlign: 'center', background: 'rgba(255,255,255,0.02)' }}>
+            <div style={{ border: '2px dashed var(--glass-border)', padding: '32px', borderRadius: '8px', textAlign: 'center', background: 'rgba(21, 25, 30, 0.03)' }}>
               <input 
                 type="file" 
                 id="assignment-file" 

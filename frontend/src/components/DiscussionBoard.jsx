@@ -112,7 +112,7 @@ export default function DiscussionBoard({ courseId, lessonId = null, user, addTo
           <h3 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '12px' }}>{activeThread.title}</h3>
           
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-            <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: 'rgba(59,130,246,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 'bold', fontSize: '12px', overflow: 'hidden' }}>
+            <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: 'rgba(0,110,245,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#006EF5', fontWeight: 'bold', fontSize: '12px', overflow: 'hidden' }}>
               {activeThread.authorThumbnailUrl ? <img src={activeThread.authorThumbnailUrl} alt={activeThread.authorName} style={{width:'100%', height:'100%', objectFit:'cover'}}/> : activeThread.authorName?.charAt(0).toUpperCase()}
             </div>
             <div>
@@ -134,8 +134,8 @@ export default function DiscussionBoard({ courseId, lessonId = null, user, addTo
             <div className="text-muted text-sm">No replies yet. Be the first to answer!</div>
           ) : (
             replies.map(r => (
-              <div key={r.id} style={{ display: 'flex', gap: '12px', background: r.isInstructorResponse ? 'rgba(34,197,94,0.05)' : 'rgba(255,255,255,0.02)', padding: '16px', borderRadius: '8px', border: r.isInstructorResponse ? '1px solid rgba(34,197,94,0.2)' : '1px solid transparent' }}>
-                <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: r.isInstructorResponse ? 'rgba(34,197,94,0.2)' : 'rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 'bold', fontSize: '12px', flexShrink: 0, overflow: 'hidden' }}>
+              <div key={r.id} style={{ display: 'flex', gap: '12px', background: r.isInstructorResponse ? 'rgba(34,197,94,0.05)' : 'rgba(21, 25, 30, 0.03)', padding: '16px', borderRadius: '8px', border: r.isInstructorResponse ? '1px solid rgba(34,197,94,0.2)' : '1px solid transparent' }}>
+                <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: r.isInstructorResponse ? 'rgba(16,185,129,0.16)' : 'rgba(66, 87, 138, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: r.isInstructorResponse ? '#067647' : '#15191E', fontWeight: 'bold', fontSize: '12px', flexShrink: 0, overflow: 'hidden' }}>
                   {r.authorThumbnailUrl ? <img src={r.authorThumbnailUrl} alt={r.authorName} style={{width:'100%', height:'100%', objectFit:'cover'}}/> : r.authorName?.charAt(0).toUpperCase()}
                 </div>
                 <div style={{ flex: 1 }}>
@@ -153,7 +153,7 @@ export default function DiscussionBoard({ courseId, lessonId = null, user, addTo
 
         {/* Reply Form */}
         {user ? (
-          <form onSubmit={handlePostReply} style={{ background: 'rgba(0,0,0,0.2)', padding: '16px', borderRadius: '8px', border: '1px solid var(--glass-border)' }}>
+          <form onSubmit={handlePostReply} style={{ background: '#F8F8F8', padding: '16px', borderRadius: '8px', border: '1px solid var(--glass-border)' }}>
             <textarea
               className="form-input mb-3"
               rows="3"
@@ -167,7 +167,7 @@ export default function DiscussionBoard({ courseId, lessonId = null, user, addTo
             </div>
           </form>
         ) : (
-          <div className="text-muted text-sm text-center py-3" style={{ background: 'rgba(0,0,0,0.2)', borderRadius: '8px' }}>Log in to post a reply.</div>
+          <div className="text-muted text-sm text-center py-3" style={{ background: '#F8F8F8', borderRadius: '8px' }}>Log in to post a reply.</div>
         )}
       </div>
     );
@@ -184,7 +184,7 @@ export default function DiscussionBoard({ courseId, lessonId = null, user, addTo
       </div>
 
       {showNewThreadForm && (
-        <form onSubmit={handleCreateThread} style={{ background: 'rgba(255,255,255,0.02)', padding: '20px', borderRadius: '8px', marginBottom: '24px', border: '1px solid var(--glass-border)' }}>
+        <form onSubmit={handleCreateThread} style={{ background: 'rgba(21, 25, 30, 0.03)', padding: '20px', borderRadius: '8px', marginBottom: '24px', border: '1px solid var(--glass-border)' }}>
           <h4 style={{ fontSize: '15px', fontWeight: 'bold', marginBottom: '16px' }}>New Discussion</h4>
           <input
             type="text"
@@ -215,7 +215,7 @@ export default function DiscussionBoard({ courseId, lessonId = null, user, addTo
           <div className="empty-state">No discussions yet. Start one!</div>
         ) : (
           threads.map(thread => (
-            <div key={thread.id} onClick={() => openThread(thread)} style={{ display: 'flex', alignItems: 'flex-start', gap: '16px', padding: '16px', borderRadius: '8px', background: 'rgba(255,255,255,0.02)', border: '1px solid var(--glass-border)', cursor: 'pointer', transition: 'var(--transition)' }} className="hover-bg-elevated">
+            <div key={thread.id} onClick={() => openThread(thread)} style={{ display: 'flex', alignItems: 'flex-start', gap: '16px', padding: '16px', borderRadius: '8px', background: 'rgba(21, 25, 30, 0.03)', border: '1px solid var(--glass-border)', cursor: 'pointer', transition: 'var(--transition)' }} className="hover-bg-elevated">
               <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'rgba(168,85,247,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#c084fc', fontSize: '16px', flexShrink: 0 }}>
                 💬
               </div>
@@ -223,10 +223,10 @@ export default function DiscussionBoard({ courseId, lessonId = null, user, addTo
                 <div style={{ fontSize: '15px', fontWeight: 'bold', marginBottom: '4px' }}>{thread.title}</div>
                 <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
                   By {thread.authorName} • {new Date(thread.createdAt).toLocaleDateString()}
-                  {thread.lessonTitle && <span style={{ marginLeft: '8px', color: '#3b82f6' }}>• Lesson: {thread.lessonTitle}</span>}
+                  {thread.lessonTitle && <span style={{ marginLeft: '8px', color: '#006EF5' }}>• Lesson: {thread.lessonTitle}</span>}
                 </div>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: thread.replyCount === 0 ? 'rgba(239,68,68,0.1)' : 'rgba(34,197,94,0.1)', color: thread.replyCount === 0 ? '#ef4444' : '#4ade80', padding: '4px 10px', borderRadius: '20px', fontSize: '12px', fontWeight: 'bold' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: thread.replyCount === 0 ? 'rgba(239,68,68,0.1)' : 'rgba(34,197,94,0.1)', color: thread.replyCount === 0 ? '#D92D20' : '#4ade80', padding: '4px 10px', borderRadius: '20px', fontSize: '12px', fontWeight: 'bold' }}>
                 <span>{thread.replyCount}</span>
                 <span>Replies</span>
               </div>

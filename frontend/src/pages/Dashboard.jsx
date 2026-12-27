@@ -87,7 +87,7 @@ export default function Dashboard({ user, navigate, addToast, currentPage = 'das
         {[1, 2, 3].map(i => (
           <div key={i} style={{
             height: '80px', borderRadius: '14px', marginBottom: '16px',
-            background: 'rgba(255,255,255,0.04)',
+            background: 'rgba(21, 25, 30, 0.03)',
             animation: 'pulse 1.5s ease-in-out infinite',
           }} />
         ))}
@@ -134,7 +134,7 @@ export default function Dashboard({ user, navigate, addToast, currentPage = 'das
           email: user?.email,
         },
         theme: {
-          color: "#6366f1",
+          color: "#FF3D00",
         },
       };
 

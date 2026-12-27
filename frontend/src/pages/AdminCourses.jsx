@@ -340,14 +340,14 @@ export default function AdminCourses({ currentParams, navigate, addToast, fetchN
                 <input
                   id="title"
                   className={`form-input ${formTouched.title && formErrors.title ? 'is-invalid' : ''}`}
-                  style={formTouched.title && formErrors.title ? { borderColor: '#ef4444' } : {}}
+                  style={formTouched.title && formErrors.title ? { borderColor: '#D92D20' } : {}}
                   placeholder="e.g. Advanced React Development"
                   value={formData.title}
                   onChange={handleFormChange}
                   onBlur={() => setFormTouched(prev => ({ ...prev, title: true }))}
                   required
                 />
-                {formTouched.title && formErrors.title && <div style={{ color: '#ef4444', fontSize: '12px', marginTop: '4px' }}>{formErrors.title}</div>}
+                {formTouched.title && formErrors.title && <div style={{ color: '#D92D20', fontSize: '12px', marginTop: '4px' }}>{formErrors.title}</div>}
               </div>
 
               <div className="form-group mb-3">
@@ -355,13 +355,13 @@ export default function AdminCourses({ currentParams, navigate, addToast, fetchN
                 <input
                   id="subtitle"
                   className={`form-input ${formTouched.subtitle && formErrors.subtitle ? 'is-invalid' : ''}`}
-                  style={formTouched.subtitle && formErrors.subtitle ? { borderColor: '#ef4444' } : {}}
+                  style={formTouched.subtitle && formErrors.subtitle ? { borderColor: '#D92D20' } : {}}
                   placeholder="Short tagline for the course"
                   value={formData.subtitle}
                   onChange={handleFormChange}
                   onBlur={() => setFormTouched(prev => ({ ...prev, subtitle: true }))}
                 />
-                {formTouched.subtitle && formErrors.subtitle && <div style={{ color: '#ef4444', fontSize: '12px', marginTop: '4px' }}>{formErrors.subtitle}</div>}
+                {formTouched.subtitle && formErrors.subtitle && <div style={{ color: '#D92D20', fontSize: '12px', marginTop: '4px' }}>{formErrors.subtitle}</div>}
               </div>
 
               <div className="form-group mb-3">
@@ -369,14 +369,14 @@ export default function AdminCourses({ currentParams, navigate, addToast, fetchN
                 <textarea
                   id="description"
                   className={`form-input ${formTouched.description && formErrors.description ? 'is-invalid' : ''}`}
-                  style={formTouched.description && formErrors.description ? { borderColor: '#ef4444' } : {}}
+                  style={formTouched.description && formErrors.description ? { borderColor: '#D92D20' } : {}}
                   rows="3"
                   placeholder="What will students learn in this course?"
                   value={formData.description}
                   onChange={handleFormChange}
                   onBlur={() => setFormTouched(prev => ({ ...prev, description: true }))}
                 ></textarea>
-                {formTouched.description && formErrors.description && <div style={{ color: '#ef4444', fontSize: '12px', marginTop: '4px' }}>{formErrors.description}</div>}
+                {formTouched.description && formErrors.description && <div style={{ color: '#D92D20', fontSize: '12px', marginTop: '4px' }}>{formErrors.description}</div>}
               </div>
               
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }} className="mb-3">
@@ -393,7 +393,7 @@ export default function AdminCourses({ currentParams, navigate, addToast, fetchN
                     }}
                     placeholder="Search category..."
                   />
-                  {formTouched.categoryId && formErrors.categoryId && <div style={{ color: '#ef4444', fontSize: '12px', marginTop: '4px' }}>{formErrors.categoryId}</div>}
+                  {formTouched.categoryId && formErrors.categoryId && <div style={{ color: '#D92D20', fontSize: '12px', marginTop: '4px' }}>{formErrors.categoryId}</div>}
                 </div>
                 <div className="form-group">
                   <label className="form-label">Assign Instructor *</label>
@@ -408,7 +408,7 @@ export default function AdminCourses({ currentParams, navigate, addToast, fetchN
                     }}
                     placeholder="Search instructor..."
                   />
-                  {formTouched.instructorId && formErrors.instructorId && <div style={{ color: '#ef4444', fontSize: '12px', marginTop: '4px' }}>{formErrors.instructorId}</div>}
+                  {formTouched.instructorId && formErrors.instructorId && <div style={{ color: '#D92D20', fontSize: '12px', marginTop: '4px' }}>{formErrors.instructorId}</div>}
                 </div>
               </div>
 
@@ -422,12 +422,12 @@ export default function AdminCourses({ currentParams, navigate, addToast, fetchN
                     max="100000"
                     step="0.01"
                     className={`form-input ${formTouched.price && formErrors.price ? 'is-invalid' : ''}`}
-                    style={formTouched.price && formErrors.price ? { borderColor: '#ef4444' } : {}}
+                    style={formTouched.price && formErrors.price ? { borderColor: '#D92D20' } : {}}
                     value={formData.price}
                     onChange={handleFormChange}
                     onBlur={() => setFormTouched(prev => ({ ...prev, price: true }))}
                   />
-                  {formTouched.price && formErrors.price && <div style={{ color: '#ef4444', fontSize: '12px', marginTop: '4px' }}>{formErrors.price}</div>}
+                  {formTouched.price && formErrors.price && <div style={{ color: '#D92D20', fontSize: '12px', marginTop: '4px' }}>{formErrors.price}</div>}
                 </div>
                 <div className="form-group">
                   <label className="form-label">Thumbnail URL</label>
@@ -435,13 +435,13 @@ export default function AdminCourses({ currentParams, navigate, addToast, fetchN
                     id="thumbnailUrl"
                     type="text"
                     className={`form-input ${formTouched.thumbnailUrl && formErrors.thumbnailUrl ? 'is-invalid' : ''}`}
-                    style={formTouched.thumbnailUrl && formErrors.thumbnailUrl ? { borderColor: '#ef4444' } : {}}
+                    style={formTouched.thumbnailUrl && formErrors.thumbnailUrl ? { borderColor: '#D92D20' } : {}}
                     placeholder="https://..."
                     value={formData.thumbnailUrl}
                     onChange={handleFormChange}
                     onBlur={() => setFormTouched(prev => ({ ...prev, thumbnailUrl: true }))}
                   />
-                  {formTouched.thumbnailUrl && formErrors.thumbnailUrl && <div style={{ color: '#ef4444', fontSize: '12px', marginTop: '4px' }}>{formErrors.thumbnailUrl}</div>}
+                  {formTouched.thumbnailUrl && formErrors.thumbnailUrl && <div style={{ color: '#D92D20', fontSize: '12px', marginTop: '4px' }}>{formErrors.thumbnailUrl}</div>}
                 </div>
               </div>
 

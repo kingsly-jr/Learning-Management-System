@@ -70,13 +70,13 @@ export default function NotificationBell({
     <div className="notification-bell-container" style={{ position: 'relative', cursor: 'pointer', display: 'flex', alignItems: 'center' }} onClick={toggleDropdown}>
       <span style={{ fontSize: '20px', color: 'var(--text-secondary)' }}>🔔</span>
       {unreadCount > 0 && (
-        <span className="notification-badge" id="notification-badge" style={{ position: 'absolute', top: '-5px', right: '-5px', background: '#ef4444', color: 'white', borderRadius: '50%', padding: '2px 6px', fontSize: '10px', fontWeight: 'bold', lineHeight: '1' }}>
+        <span className="notification-badge" id="notification-badge" style={{ position: 'absolute', top: '-5px', right: '-5px', background: '#D92D20', color: 'white', borderRadius: '50%', padding: '2px 6px', fontSize: '10px', fontWeight: 'bold', lineHeight: '1' }}>
           {unreadCount}
         </span>
       )}
 
       {showNotifDropdown && (
-        <div className="notification-dropdown" id="notification-dropdown" style={{ display: 'block', position: 'absolute', top: '35px', right: 0, width: '320px', background: '#13152a', border: '1px solid var(--glass-border)', borderRadius: 'var(--radius-md)', zIndex: 200, boxShadow: '0 8px 32px rgba(0,0,0,0.6)', backdropFilter: 'blur(12px)' }}>
+        <div className="notification-dropdown" id="notification-dropdown" style={{ display: 'block', position: 'absolute', top: '35px', right: 0, width: '320px', background: '#FFFFFF', border: '1px solid var(--glass-border)', borderRadius: 'var(--radius-md)', zIndex: 200, boxShadow: '0 8px 32px rgba(0,0,0,0.6)', backdropFilter: 'blur(12px)' }}>
           <div style={{ padding: '12px 16px', borderBottom: '1px solid var(--glass-border)', fontWeight: 'bold', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-primary)' }}>Notifications</span>
             <button className="btn btn-link btn-xs" onClick={markAllRead} style={{ fontSize: '11px', padding: 0, textDecoration: 'none', color: 'var(--accent-blue)', background: 'none', border: 'none', cursor: 'pointer' }}>
@@ -89,8 +89,8 @@ export default function NotificationBell({
             ) : (
               notifications.map(n => {
                 const itemStyle = n.isRead ? 
-                  { padding: '10px 12px', borderBottom: '1px solid rgba(255,255,255,0.04)', fontSize: '13px', color: 'var(--text-muted)', cursor: 'pointer', transition: 'background 0.2s' } :
-                  { padding: '10px 12px', borderBottom: '1px solid rgba(255,255,255,0.04)', fontSize: '13px', color: 'var(--text-primary)', fontWeight: '600', background: 'rgba(255,255,255,0.03)', cursor: 'pointer', transition: 'background 0.2s' };
+                  { padding: '10px 12px', borderBottom: '1px solid rgba(21, 25, 30, 0.03)', fontSize: '13px', color: 'var(--text-muted)', cursor: 'pointer', transition: 'background 0.2s' } :
+                  { padding: '10px 12px', borderBottom: '1px solid rgba(21, 25, 30, 0.03)', fontSize: '13px', color: 'var(--text-primary)', fontWeight: '600', background: 'rgba(21, 25, 30, 0.03)', cursor: 'pointer', transition: 'background 0.2s' };
 
                 return (
                   <div 

@@ -151,7 +151,7 @@ export default function StudentProfile({ user, navigate, addToast }) {
                   {formData.thumbnailUrl ? (
                     <img src={formData.thumbnailUrl} alt="Profile" style={{ width: '80px', height: '80px', borderRadius: '50%', objectFit: 'cover' }} />
                   ) : (
-                    <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: 'rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '32px' }}>
+                    <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: 'rgba(66, 87, 138, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '32px' }}>
                       {formData.username ? formData.username[0].toUpperCase() : 'U'}
                     </div>
                   )}
@@ -289,7 +289,7 @@ export default function StudentProfile({ user, navigate, addToast }) {
             <h4 style={{ borderBottom: '1px solid var(--border-color)', paddingBottom: '10px', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
               📌 Account Details (Read-Only)
             </h4>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px', background: 'rgba(255,255,255,0.02)', padding: '20px', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px', background: 'rgba(21, 25, 30, 0.03)', padding: '20px', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
               <div><strong>Username:</strong> <span style={{ color: 'var(--text-muted)', marginLeft: '5px' }}>{formData.username}</span></div>
               <div><strong>Email Address:</strong> <span style={{ color: 'var(--text-muted)', marginLeft: '5px' }}>{formData.email}</span></div>
               <div><strong>Student ID:</strong> <span style={{ color: 'var(--text-muted)', marginLeft: '5px' }}>#{formData.id}</span></div>

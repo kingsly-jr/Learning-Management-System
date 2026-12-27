@@ -93,7 +93,7 @@ export default function AdminPayments({ navigate, addToast }) {
         ) : (
           <table className="table" style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
-              <tr style={{ borderBottom: '1px solid var(--glass-border)', background: 'rgba(255,255,255,0.02)' }}>
+              <tr style={{ borderBottom: '1px solid var(--glass-border)', background: 'rgba(21, 25, 30, 0.03)' }}>
                 <th style={{ textAlign: 'left', padding: '16px', fontSize: '12px', color: 'var(--text-muted)' }}>ORDER ID</th>
                 <th style={{ textAlign: 'left', padding: '16px', fontSize: '12px', color: 'var(--text-muted)' }}>STUDENT</th>
                 <th style={{ textAlign: 'left', padding: '16px', fontSize: '12px', color: 'var(--text-muted)' }}>COURSE</th>
@@ -116,7 +116,7 @@ export default function AdminPayments({ navigate, addToast }) {
                     <span style={{
                       padding: '4px 8px', borderRadius: '4px', fontSize: '11px', fontWeight: 'bold',
                       background: t.status === 'PAID' ? 'rgba(34,197,94,0.1)' : t.status === 'FAILED' ? 'rgba(239,68,68,0.1)' : 'rgba(234,179,8,0.1)',
-                      color: t.status === 'PAID' ? '#22c55e' : t.status === 'FAILED' ? '#ef4444' : '#eab308'
+                      color: t.status === 'PAID' ? '#22c55e' : t.status === 'FAILED' ? '#D92D20' : '#eab308'
                     }}>
                       {t.status}
                     </span>

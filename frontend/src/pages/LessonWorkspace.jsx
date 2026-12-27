@@ -300,7 +300,7 @@ export default function LessonWorkspace({ courseId, lessonId, user, navigate, ad
         <h4 style={{ fontWeight: 'bold', marginBottom: '16px' }}>Lesson Details</h4>
         <p className="text-muted" style={{ fontSize: '14px', lineHeight: '1.6' }}>{lesson.description}</p>
         {lesson.videoUrl && (
-          <div style={{ marginTop: '16px', padding: '12px', background: 'rgba(255,255,255,0.02)', borderRadius: '6px', border: '1px solid var(--glass-border)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ marginTop: '16px', padding: '12px', background: 'rgba(21, 25, 30, 0.03)', borderRadius: '6px', border: '1px solid var(--glass-border)', display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span>🎥</span>
             <span style={{ fontSize: '13px' }}>Video attached: <a href={lesson.videoUrl} target="_blank" rel="noreferrer" style={{ color: 'var(--accent-blue)' }}>{lesson.videoUrl}</a></span>
           </div>
@@ -325,7 +325,7 @@ export default function LessonWorkspace({ courseId, lessonId, user, navigate, ad
             </div>
             
             {activeQuiz ? (
-              <div style={{ background: 'rgba(255,255,255,0.02)', padding: '16px', borderRadius: '8px', border: '1px solid var(--glass-border)' }}>
+              <div style={{ background: 'rgba(21, 25, 30, 0.03)', padding: '16px', borderRadius: '8px', border: '1px solid var(--glass-border)' }}>
                 <h5 style={{ fontWeight: 'bold', marginBottom: '16px', color: 'var(--accent-blue)' }}>{activeQuiz.title || 'Untitled Quiz'}</h5>
                 
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
@@ -337,7 +337,7 @@ export default function LessonWorkspace({ courseId, lessonId, user, navigate, ad
                   {(!activeQuiz.questions || activeQuiz.questions.length === 0) ? (
                     <div className="text-muted text-xs text-center py-4">No questions added yet.</div>
                   ) : activeQuiz.questions.map((q, idx) => (
-                    <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', background: 'rgba(255,255,255,0.03)', padding: '12px 16px', borderRadius: '8px', alignItems: 'center', border: '1px solid var(--glass-border)' }}>
+                    <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', background: 'rgba(21, 25, 30, 0.03)', padding: '12px 16px', borderRadius: '8px', alignItems: 'center', border: '1px solid var(--glass-border)' }}>
                       <div>
                         <span style={{ fontSize: '14px', fontWeight: 'bold', display: 'block' }}>Q{idx + 1}. {q.text}</span>
                         <span style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'block', marginTop: '4px' }}>
@@ -367,7 +367,7 @@ export default function LessonWorkspace({ courseId, lessonId, user, navigate, ad
               {assignments.length === 0 ? (
                 <div className="text-muted text-xs text-center py-4">No assignments created for this lesson yet.</div>
               ) : assignments.map(a => (
-                <div key={a.id} style={{ display: 'flex', justifyContent: 'space-between', background: 'rgba(255,255,255,0.03)', padding: '12px 16px', borderRadius: '8px', alignItems: 'center', border: '1px solid var(--glass-border)' }}>
+                <div key={a.id} style={{ display: 'flex', justifyContent: 'space-between', background: 'rgba(21, 25, 30, 0.03)', padding: '12px 16px', borderRadius: '8px', alignItems: 'center', border: '1px solid var(--glass-border)' }}>
                   <div>
                     <span style={{ fontSize: '14px', fontWeight: 'bold', display: 'block' }}>{a.title}</span>
                     <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Max Score: {a.maxScore || 100}</span>
@@ -399,7 +399,7 @@ export default function LessonWorkspace({ courseId, lessonId, user, navigate, ad
               ) : studentSubmissions.map(sub => {
                 const assignment = assignments.find(a => a.id === sub.assignmentId);
                 return (
-                  <div key={sub.id} style={{ display: 'flex', justifyContent: 'space-between', background: 'rgba(255,255,255,0.03)', padding: '14px', borderRadius: '8px', alignItems: 'center', border: '1px solid var(--glass-border)' }}>
+                  <div key={sub.id} style={{ display: 'flex', justifyContent: 'space-between', background: 'rgba(21, 25, 30, 0.03)', padding: '14px', borderRadius: '8px', alignItems: 'center', border: '1px solid var(--glass-border)' }}>
                     <div>
                       <span style={{ fontSize: '14px', fontWeight: 'bold', display: 'block' }}>{sub.studentName}</span>
                       <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Assignment: {assignment?.title || `#${sub.assignmentId}`}</span>
@@ -567,7 +567,7 @@ export default function LessonWorkspace({ courseId, lessonId, user, navigate, ad
                 <input type="number" min="0" className="form-input" value={gradeValue} onChange={e => setGradeValue(e.target.value)} required />
               </div>
               {gradingSubmission.submissionUrl && (
-                <div className="form-group mb-3" style={{ padding: '12px', background: 'rgba(255,255,255,0.05)', borderRadius: '6px' }}>
+                <div className="form-group mb-3" style={{ padding: '12px', background: 'rgba(66, 87, 138, 0.12)', borderRadius: '6px' }}>
                   <label className="form-label">Student Submission</label>
                   <a href={gradingSubmission.submissionUrl} target="_blank" rel="noreferrer" className="btn btn-secondary btn-sm" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
                     <span>📄</span> View Submitted File

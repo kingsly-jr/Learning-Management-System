@@ -61,12 +61,12 @@ export default function StudentDashboardMock({ user, stats, dashboardData, myCou
             <button 
               onClick={() => setShowFeedbackModal(true)}
               style={{
-                background: 'rgba(255,255,255,0.1)', color: '#fff', border: '1px solid rgba(255,255,255,0.2)',
+                background: 'rgba(66, 87, 138, 0.12)', color: '#15191E', border: '1px solid rgba(66, 87, 138, 0.22)',
                 padding: '8px 16px', borderRadius: '20px', cursor: 'pointer', fontSize: '13px', fontWeight: '600',
                 transition: 'var(--transition)'
               }}
-              onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.2)'}
-              onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,255,255,0.1)'}
+              onMouseEnter={e => e.currentTarget.style.background = 'rgba(66, 87, 138, 0.22)'}
+              onMouseLeave={e => e.currentTarget.style.background = 'rgba(66, 87, 138, 0.15)'}
             >
               💬 Give Feedback
             </button>
@@ -97,7 +97,7 @@ export default function StudentDashboardMock({ user, stats, dashboardData, myCou
       {/* 8 Stats Cards */}
       <div className="stats-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))' }}>
         <div className="stat-card">
-          <div className="stat-icon" style={{ background: 'rgba(99, 102, 241, 0.15)', color: '#6366f1' }}>📚</div>
+          <div className="stat-icon" style={{ background: 'rgba(99, 102, 241, 0.15)', color: '#FF3D00' }}>📚</div>
           <div className="stat-value">{stats?.totalEnrolledCourses || 0}</div>
           <div className="stat-label">Active Courses</div>
         </div>
@@ -117,17 +117,17 @@ export default function StudentDashboardMock({ user, stats, dashboardData, myCou
           <div className="stat-label">Learning Hours</div>
         </div>
         <div className="stat-card">
-          <div className="stat-icon" style={{ background: 'rgba(168, 85, 247, 0.15)', color: '#a855f7' }}>✨</div>
+          <div className="stat-icon" style={{ background: 'rgba(168, 85, 247, 0.15)', color: '#FF3D00' }}>✨</div>
           <div className="stat-value">{stats?.totalXp ? stats.totalXp.toLocaleString() : '0'}</div>
           <div className="stat-label">Total XP</div>
         </div>
         <div className="stat-card">
-          <div className="stat-icon" style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#ef4444' }}>🔥</div>
+          <div className="stat-icon" style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#D92D20' }}>🔥</div>
           <div className="stat-value">{stats?.currentStreak || 0} Days</div>
           <div className="stat-label">Current Streak</div>
         </div>
         <div className="stat-card">
-          <div className="stat-icon" style={{ background: 'rgba(14, 165, 233, 0.15)', color: '#0ea5e9' }}>📝</div>
+          <div className="stat-icon" style={{ background: 'rgba(14, 165, 233, 0.15)', color: '#006EF5' }}>📝</div>
           <div className="stat-value">{stats?.averageQuizScore ? stats.averageQuizScore.toFixed(0) : '0'}%</div>
           <div className="stat-label">Avg Quiz Score</div>
         </div>
@@ -193,7 +193,7 @@ export default function StudentDashboardMock({ user, stats, dashboardData, myCou
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
                   <h3 style={{ fontSize: '18px', fontWeight: 'bold', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <span>❤️</span> My Wishlist
-                    <span style={{ fontSize: '12px', background: 'rgba(239,68,68,0.15)', color: '#ef4444', padding: '2px 8px', borderRadius: '12px', fontWeight: 600 }}>
+                    <span style={{ fontSize: '12px', background: 'rgba(239,68,68,0.15)', color: '#D92D20', padding: '2px 8px', borderRadius: '12px', fontWeight: 600 }}>
                       {wishlistedCourses.length} {wishlistedCourses.length === 1 ? 'course' : 'courses'}
                     </span>
                   </h3>
@@ -203,7 +203,7 @@ export default function StudentDashboardMock({ user, stats, dashboardData, myCou
                 </div>
 
                 {wishlistedCourses.length === 0 ? (
-                  <div style={{ textAlign: 'center', padding: '24px', color: 'var(--text-muted)', fontSize: '13px', background: 'rgba(255,255,255,0.01)', borderRadius: '8px', border: '1px dashed var(--glass-border)' }}>
+                  <div style={{ textAlign: 'center', padding: '24px', color: 'var(--text-muted)', fontSize: '13px', background: 'rgba(21, 25, 30, 0.03)', borderRadius: '8px', border: '1px dashed var(--glass-border)' }}>
                     Your wishlist is empty. Click the heart icon 🤍 on any course to save it for later!
                   </div>
                 ) : (
@@ -332,7 +332,7 @@ export default function StudentDashboardMock({ user, stats, dashboardData, myCou
           {/* Learning Streak + Weekly Goal */}
           <div style={{ background: 'var(--bg-secondary)', borderRadius: 'var(--radius-lg)', padding: '24px', border: '1px solid var(--glass-border)', textAlign: 'center' }}>
             <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '24px' }}>Weekly Goal</h3>
-            <div style={{ position: 'relative', width: '120px', height: '120px', margin: '0 auto', borderRadius: '50%', background: 'conic-gradient(#3b82f6 40%, var(--bg-primary) 0)' }}>
+            <div style={{ position: 'relative', width: '120px', height: '120px', margin: '0 auto', borderRadius: '50%', background: 'conic-gradient(#006EF5 40%, var(--bg-primary) 0)' }}>
               <div style={{ position: 'absolute', inset: '10px', background: 'var(--bg-secondary)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column' }}>
                 <div style={{ fontSize: '24px', fontWeight: 'bold' }}>2h</div>
                 <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>of 5h</div>
@@ -344,15 +344,15 @@ export default function StudentDashboardMock({ user, stats, dashboardData, myCou
           {/* Upcoming Live Classes */}
           <div style={{ background: 'var(--bg-secondary)', borderRadius: 'var(--radius-lg)', padding: '24px', border: '1px solid var(--glass-border)' }}>
             <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', background: '#ef4444', animation: 'pulse 1.5s infinite' }}></span>
+              <span style={{ display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', background: '#D92D20', animation: 'pulse 1.5s infinite' }}></span>
               Live Classes
             </h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               {dashboardData?.upcomingClasses && dashboardData.upcomingClasses.length > 0 ? (
                 dashboardData.upcomingClasses.map(lc => (
-                  <div key={lc.id} style={{ padding: '12px', background: 'rgba(255,255,255,0.02)', borderRadius: 'var(--radius-md)', border: '1px solid var(--glass-border)' }}>
+                  <div key={lc.id} style={{ padding: '12px', background: 'rgba(21, 25, 30, 0.03)', borderRadius: 'var(--radius-md)', border: '1px solid var(--glass-border)' }}>
                     <div style={{ fontWeight: 'bold', fontSize: '14px', marginBottom: '4px' }}>{lc.title}</div>
-                    <div style={{ fontSize: '12px', color: '#3b82f6', marginBottom: '8px' }}>{new Date(lc.scheduledAt).toLocaleDateString()} ({new Date(lc.scheduledAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})} - {lc.endTime ? new Date(lc.endTime).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : '?'}) • {lc.instructorName}</div>
+                    <div style={{ fontSize: '12px', color: '#006EF5', marginBottom: '8px' }}>{new Date(lc.scheduledAt).toLocaleDateString()} ({new Date(lc.scheduledAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})} - {lc.endTime ? new Date(lc.endTime).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : '?'}) • {lc.instructorName}</div>
                     <button className="btn btn-secondary btn-sm btn-full" onClick={() => window.open(lc.zoomLink, '_blank')}>Join Zoom</button>
                   </div>
                 ))
@@ -368,8 +368,8 @@ export default function StudentDashboardMock({ user, stats, dashboardData, myCou
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               {dashboardData?.leaderboard && dashboardData.leaderboard.length > 0 ? (
                 dashboardData.leaderboard.map((lb, index) => (
-                  <div key={lb.username} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '8px', background: lb.isCurrentUser ? 'var(--bg-primary)' : index === 0 ? 'rgba(234, 179, 8, 0.1)' : 'transparent', borderRadius: 'var(--radius-sm)', border: lb.isCurrentUser ? '1px solid #3b82f6' : 'none' }}>
-                    <div style={{ fontWeight: 'bold', color: index === 0 ? '#eab308' : lb.isCurrentUser ? '#3b82f6' : 'var(--text-muted)' }}>#{index + 1}</div>
+                  <div key={lb.username} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '8px', background: lb.isCurrentUser ? 'var(--bg-primary)' : index === 0 ? 'rgba(234, 179, 8, 0.1)' : 'transparent', borderRadius: 'var(--radius-sm)', border: lb.isCurrentUser ? '1px solid #006EF5' : 'none' }}>
+                    <div style={{ fontWeight: 'bold', color: index === 0 ? '#eab308' : lb.isCurrentUser ? '#006EF5' : 'var(--text-muted)' }}>#{index + 1}</div>
                     <div style={{ flex: 1, fontSize: '14px' }}>{lb.username} {lb.isCurrentUser ? '(You)' : ''}</div>
                     <div style={{ fontSize: '12px', fontWeight: 'bold' }}>{(lb.xp || 0).toLocaleString()} XP</div>
                   </div>
@@ -395,7 +395,7 @@ export default function StudentDashboardMock({ user, stats, dashboardData, myCou
         }}>
           <div style={{
             background: 'var(--bg-secondary)', padding: '24px', borderRadius: '12px',
-            width: '100%', maxWidth: '500px', border: '1px solid rgba(255,255,255,0.1)'
+            width: '100%', maxWidth: '500px', border: '1px solid rgba(66, 87, 138, 0.15)'
           }}>
             <h3 style={{ marginTop: 0, marginBottom: '16px', fontSize: '20px' }}>Give Feedback</h3>
             <p style={{ color: 'var(--text-muted)', fontSize: '14px', marginBottom: '16px' }}>
@@ -407,8 +407,8 @@ export default function StudentDashboardMock({ user, stats, dashboardData, myCou
               placeholder="Type your feedback here..."
               style={{
                 width: '100%', height: '120px', padding: '12px', borderRadius: '8px',
-                background: 'rgba(0,0,0,0.2)', border: '1px solid rgba(255,255,255,0.1)',
-                color: '#fff', fontSize: '14px', resize: 'vertical', marginBottom: '16px'
+                background: '#F8F8F8', border: '1px solid rgba(66, 87, 138, 0.15)',
+                color: '#15191E', fontSize: '14px', resize: 'vertical', marginBottom: '16px'
               }}
             />
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px' }}>

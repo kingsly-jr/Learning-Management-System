@@ -123,12 +123,12 @@ export default function InstructorDashboardMock({ user, dashboardData, myCourses
       {/* ─── ADMIN ANNOUNCEMENTS FEED ─── */}
       {announcements.length > 0 && (
         <div style={{ background: 'var(--bg-secondary)', borderRadius: 'var(--radius-lg)', padding: '24px', border: '1px solid rgba(99,102,241,0.3)' }}>
-          <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px', color: '#6366f1' }}>
+          <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px', color: '#FF3D00' }}>
             📢 Official Admin Announcements
           </h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {announcements.map(a => (
-              <div key={a.id} style={{ padding: '16px', background: 'var(--bg-primary)', borderRadius: 'var(--radius-md)', borderLeft: '4px solid #6366f1' }}>
+              <div key={a.id} style={{ padding: '16px', background: 'var(--bg-primary)', borderRadius: 'var(--radius-md)', borderLeft: '4px solid #FF3D00' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
                   <span style={{ fontWeight: 'bold', fontSize: '15px' }}>{a.title}</span>
                   <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>{new Date(a.createdAt).toLocaleDateString()}</span>
@@ -174,7 +174,7 @@ export default function InstructorDashboardMock({ user, dashboardData, myCourses
         </div>
         <div className="stat-card" onClick={() => { navigate('my-courses'); addToast('Check your courses to answer student questions', 'info'); }} style={{ cursor: 'pointer', background: 'linear-gradient(135deg, rgba(239,68,68,0.1), rgba(220,38,38,0.05))', border: '1px solid rgba(239,68,68,0.2)' }}>
           <div className="stat-icon" style={{ animation: (stats?.unansweredQuestions || 0) > 0 ? 'pulse 2s infinite' : 'none' }}>💬</div>
-          <div className="stat-value" style={{ color: (stats?.unansweredQuestions || 0) > 0 ? '#ef4444' : 'inherit' }}>{stats?.unansweredQuestions || 0}</div>
+          <div className="stat-value" style={{ color: (stats?.unansweredQuestions || 0) > 0 ? '#D92D20' : 'inherit' }}>{stats?.unansweredQuestions || 0}</div>
           <div className="stat-label">Unanswered Questions</div>
         </div>
       </div>
@@ -238,14 +238,14 @@ export default function InstructorDashboardMock({ user, dashboardData, myCourses
               <div className="empty-state text-sm" style={{ padding: '20px' }}>No upcoming classes scheduled.</div>
             ) : (
               upcomingClasses?.map((lc) => (
-                <div key={lc.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(255,255,255,0.03)', padding: '12px', borderRadius: '8px', borderLeft: '4px solid #a855f7' }}>
+                <div key={lc.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(21, 25, 30, 0.03)', padding: '12px', borderRadius: '8px', borderLeft: '4px solid #FF3D00' }}>
                   <div>
                     <div style={{ fontWeight: 'bold', fontSize: '14px', marginBottom: '4px' }}>{lc.title}</div>
                     <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>{lc.courseName} • {new Date(lc.scheduledAt).toLocaleDateString()} ({new Date(lc.scheduledAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})} - {lc.endTime ? new Date(lc.endTime).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : '?'})</div>
                   </div>
                   <div style={{ display: 'flex', gap: '8px' }}>
                     <a href={lc.zoomLink} target="_blank" rel="noreferrer" className="btn btn-secondary btn-sm">Host</a>
-                    <button onClick={() => setClassToDelete(lc.id)} className="btn btn-secondary btn-sm" style={{ padding: '4px 8px', borderColor: 'rgba(239,68,68,0.2)', color: '#ef4444' }} title="Delete Class">
+                    <button onClick={() => setClassToDelete(lc.id)} className="btn btn-secondary btn-sm" style={{ padding: '4px 8px', borderColor: 'rgba(239,68,68,0.2)', color: '#D92D20' }} title="Delete Class">
                       🗑️
                     </button>
                   </div>
@@ -286,7 +286,7 @@ export default function InstructorDashboardMock({ user, dashboardData, myCourses
           ) : (
             leaderboard.map((lb, index) => (
               <div key={lb.username} style={{ display: 'flex', alignItems: 'center', gap: '16px', background: 'var(--bg-elevated)', padding: '12px 16px', borderRadius: '8px' }}>
-                <div style={{ fontWeight: 'bold', width: '30px', color: index === 0 ? '#eab308' : index === 1 ? '#9ca3af' : index === 2 ? '#b45309' : 'var(--text-muted)' }}>#{index + 1}</div>
+                <div style={{ fontWeight: 'bold', width: '30px', color: index === 0 ? '#eab308' : index === 1 ? '#60646C' : index === 2 ? '#b45309' : 'var(--text-muted)' }}>#{index + 1}</div>
 
                 <div style={{ flex: 1 }}>
                   <div style={{ fontWeight: 'bold', fontSize: '15px' }}>{lb.username}</div>
@@ -348,15 +348,15 @@ export default function InstructorDashboardMock({ user, dashboardData, myCourses
                   style={{
                     width: '100%', padding: '12px', borderRadius: 'var(--radius-md)',
                     background: 'var(--bg-primary)', border: '1px solid var(--glass-border)',
-                    color: '#fff', fontSize: '14px', outline: 'none'
+                    color: '#15191E', fontSize: '14px', outline: 'none'
                   }}
                   value={feedbackCategory}
                   onChange={e => setFeedbackCategory(e.target.value)}
                 >
-                  <option value="General Question" style={{ background: '#18181B', color: '#FFF' }}>📌 General Question</option>
-                  <option value="Technical Issue" style={{ background: '#18181B', color: '#FFF' }}>⚠️ Technical Issue / Bug Report</option>
-                  <option value="Payout Inquiry" style={{ background: '#18181B', color: '#FFF' }}>💳 Payout / Earnings Inquiry</option>
-                  <option value="Others" style={{ background: '#18181B', color: '#FFF' }}>📁 Others / Custom Report</option>
+                  <option value="General Question" style={{ background: '#FFFFFF', color: '#15191E' }}>📌 General Question</option>
+                  <option value="Technical Issue" style={{ background: '#FFFFFF', color: '#15191E' }}>⚠️ Technical Issue / Bug Report</option>
+                  <option value="Payout Inquiry" style={{ background: '#FFFFFF', color: '#15191E' }}>💳 Payout / Earnings Inquiry</option>
+                  <option value="Others" style={{ background: '#FFFFFF', color: '#15191E' }}>📁 Others / Custom Report</option>
                 </select>
               </div>
 
@@ -367,13 +367,13 @@ export default function InstructorDashboardMock({ user, dashboardData, myCourses
                   style={{
                     width: '100%', padding: '12px', borderRadius: 'var(--radius-md)',
                     background: 'var(--bg-primary)', border: '1px solid var(--glass-border)',
-                    color: '#fff', fontSize: '14px', outline: 'none'
+                    color: '#15191E', fontSize: '14px', outline: 'none'
                   }}
                   value={feedbackUrgency}
                   onChange={e => setFeedbackUrgency(e.target.value)}
                 >
-                  <option value="NORMAL" style={{ background: '#18181B', color: '#FFF' }}>🟢 Normal Priority</option>
-                  <option value="URGENT" style={{ background: '#18181B', color: '#FFF' }}>🚨 Urgent (Requires Immediate Attention)</option>
+                  <option value="NORMAL" style={{ background: '#FFFFFF', color: '#15191E' }}>🟢 Normal Priority</option>
+                  <option value="URGENT" style={{ background: '#FFFFFF', color: '#15191E' }}>🚨 Urgent (Requires Immediate Attention)</option>
                 </select>
               </div>
 
@@ -387,7 +387,7 @@ export default function InstructorDashboardMock({ user, dashboardData, myCourses
                   style={{
                     width: '100%', height: '130px', padding: '12px', borderRadius: 'var(--radius-md)',
                     background: 'var(--bg-primary)', border: '1px solid var(--glass-border)',
-                    color: '#fff', fontSize: '14px', resize: 'vertical', outline: 'none', fontFamily: 'inherit'
+                    color: '#15191E', fontSize: '14px', resize: 'vertical', outline: 'none', fontFamily: 'inherit'
                   }}
                 />
               </div>

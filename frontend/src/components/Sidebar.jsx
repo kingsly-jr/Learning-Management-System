@@ -90,7 +90,7 @@ export default function Sidebar({ user, currentPage, currentParams, navigate, lo
         id="sidebar-user" 
         onClick={() => { if (role === 'STUDENT') navigate('student-profile'); }}
         style={role === 'STUDENT' ? { cursor: 'pointer', transition: 'background-color 0.2s' } : {}}
-        onMouseEnter={(e) => { if (role === 'STUDENT') e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.05)'; }}
+        onMouseEnter={(e) => { if (role === 'STUDENT') e.currentTarget.style.backgroundColor = 'rgba(66, 87, 138, 0.12)'; }}
         onMouseLeave={(e) => { if (role === 'STUDENT') e.currentTarget.style.backgroundColor = 'transparent'; }}
       >
         <div className="flex items-center gap-3">
@@ -128,7 +128,7 @@ export default function Sidebar({ user, currentPage, currentParams, navigate, lo
                       left: '95%', 
                       top: '0', 
                       background: 'var(--bg-card)', 
-                      border: '1px solid rgba(255,255,255,0.1)', 
+                      border: '1px solid rgba(66, 87, 138, 0.15)', 
                       borderRadius: '8px', 
                       padding: '8px 0',
                       minWidth: '200px',
@@ -145,7 +145,7 @@ export default function Sidebar({ user, currentPage, currentParams, navigate, lo
                            e.stopPropagation();
                            handleNavClick(subItem.id);
                         }}
-                        onMouseEnter={e => { e.currentTarget.style.color = '#fff'; e.currentTarget.style.background = 'rgba(255,255,255,0.05)'; }}
+                        onMouseEnter={e => { e.currentTarget.style.color = '#fff'; e.currentTarget.style.background = 'rgba(66, 87, 138, 0.12)'; }}
                         onMouseLeave={e => { e.currentTarget.style.color = 'var(--text-muted)'; e.currentTarget.style.background = 'transparent'; }}
                       >
                         {subItem.text}

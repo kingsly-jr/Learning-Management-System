@@ -155,7 +155,7 @@ export default function AdminAnnouncements({ navigate, addToast }) {
                   <span 
                     style={{
                       background: a.targetAudience === 'INSTRUCTORS' ? 'rgba(99, 102, 241, 0.15)' : a.targetAudience === 'STUDENTS' ? 'rgba(34, 197, 94, 0.15)' : 'rgba(234, 179, 8, 0.15)',
-                      color: a.targetAudience === 'INSTRUCTORS' ? '#6366f1' : a.targetAudience === 'STUDENTS' ? '#22c55e' : '#eab308',
+                      color: a.targetAudience === 'INSTRUCTORS' ? '#FF3D00' : a.targetAudience === 'STUDENTS' ? '#22c55e' : '#eab308',
                       padding: '4px 12px',
                       borderRadius: '20px',
                       fontSize: '12px',
@@ -174,7 +174,7 @@ export default function AdminAnnouncements({ navigate, addToast }) {
                   onClick={() => handleDelete(a.id)}
                   style={{
                     background: 'rgba(239, 68, 68, 0.1)',
-                    color: '#ef4444',
+                    color: '#D92D20',
                     border: '1px solid rgba(239, 68, 68, 0.2)',
                     padding: '6px 12px',
                     borderRadius: '6px',
@@ -261,9 +261,9 @@ export default function AdminAnnouncements({ navigate, addToast }) {
                   value={form.targetAudience}
                   onChange={e => setForm({ ...form, targetAudience: e.target.value })}
                 >
-                  <option value="INSTRUCTORS" style={{ background: '#18181B', color: '#FFF' }}>👨‍🏫 Instructors Only</option>
-                  <option value="STUDENTS" style={{ background: '#18181B', color: '#FFF' }}>🎓 Students Only</option>
-                  <option value="ALL" style={{ background: '#18181B', color: '#FFF' }}>🌐 All Users (Instructors & Students)</option>
+                  <option value="INSTRUCTORS" style={{ background: '#FFFFFF', color: '#15191E' }}>👨‍🏫 Instructors Only</option>
+                  <option value="STUDENTS" style={{ background: '#FFFFFF', color: '#15191E' }}>🎓 Students Only</option>
+                  <option value="ALL" style={{ background: '#FFFFFF', color: '#15191E' }}>🌐 All Users (Instructors & Students)</option>
                 </select>
               </div>
 

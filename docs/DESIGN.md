@@ -1,6 +1,6 @@
-# Design System — LearnSphere LMS
+# Design System — LearnSphere LMS (Brex Light Theme)
 
-This document is the single source of truth for **LearnSphere LMS**'s visual identity and UI standards. All values below are extracted directly from `frontend/src/index.css`.
+This document is the single source of truth for **LearnSphere LMS**'s visual identity and UI standards. Tokens are derived from the **Brex (`www.brex.com`)** theme captured via 21st.dev MCP ([hero section](https://21st.dev/community/sites?site=www.brex.com&section=02-section), [control-spending section](https://21st.dev/community/sites?site=www.brex.com&section=06-section)) and implemented in `frontend/src/index.css`.
 
 > **CRITICAL COLOR RESTRICTION:** Only use colors explicitly documented in this file. Do not introduce additional colors, random hex values, arbitrary gradients, or new palettes without explicit user approval and updating this document.
 
@@ -8,166 +8,96 @@ This document is the single source of truth for **LearnSphere LMS**'s visual ide
 
 ## A. Design Philosophy
 
-- **Visual Direction:** Sleek dark-mode monochrome base with subtle glassmorphism, crisp borders, and high-contrast white typography.
-- **Semantic Accents:** Status badges, role badges, toasts, and success actions use restrained emerald, amber, and red accents with translucent backgrounds.
-- **Consistency:** Reuse CSS custom properties (`var(--...)`) defined in `:root` rather than hardcoding colors in new components.
+- **Visual Direction:** Clean, high-contrast **light fintech aesthetic** inspired by Brex — crisp white canvases, soft neutral surfaces, hairline cool-gray borders, dark ink typography, and signature **Brex Orange (`#FF3D00`)** accents.
+- **Hierarchy & Clarity:** Surfaces stay quiet (`#FFFFFF`, `#F8F8F8`) so content, course cards, metrics, and primary CTAs stand out effortlessly.
+- **Consistency:** Always reuse CSS custom properties (`var(--...)`) defined in `:root` of `frontend/src/index.css`.
 
 ---
 
-## B. Color System (Dark Theme — Only Active Mode)
+## B. Color System (Light Theme — Active Mode)
 
-No light mode toggle is implemented in `frontend/src/index.css`.
-
-### Core Surfaces & Neutrals
+### Core Surfaces & Borders
 
 | Token / Name | Exact HEX / Value | Purpose | Usage |
 |---|---|---|---|
-| `--bg-primary` | `#0A0A0B` | Primary page background | `body` background |
-| `--bg-secondary` | `#18181B` | Secondary surface | Sidebar, select dropdown options |
-| `--bg-card` | `#18181B` | Card surface | Cards, panels |
-| Surface Dark (inline) | `#131313` | Secondary dark surface | Specific dark containers |
-| Gradient Dark End | `#09090B` | Card/container gradient end | `linear-gradient(135deg, #18181b 0%, #09090b 100%)` |
-| `--bg-card-hover` | `rgba(255,255,255,0.03)` | Subtle hover overlay | Nav items, cards |
-| `--glass` | `rgba(18, 18, 18, 0.7)` | Glassmorphic surface | `.auth-box` and frosted containers |
-| `--glass-border` | `rgba(255,255,255,0.1)` | Default hairline border | Cards, sidebar, topbar, inputs |
-| Topbar glass | `rgba(10,11,20,0.85)` | Sticky header backdrop | `.topbar` |
-| Pure Black | `#000000` (`#000`) | Contrast text on light fills | Active auth tab, primary button text |
+| `--bg-primary` | `#FFFFFF` | Primary page background | `body`, `.main-content`, cards, inputs |
+| `--bg-secondary` | `#F8F8F8` | Secondary muted surface | Sidebar, table headers, auth right panel, demo banner |
+| `--bg-card` | `#FFFFFF` | Card & modal surface | Cards, modals, dropdowns, tables |
+| `--bg-card-hover` | `rgba(235, 235, 241, 0.5)` | Subtle hover tint | Nav items, table rows, secondary button hover |
+| `--glass` | `rgba(255, 255, 255, 0.88)` | Frosted light surface | Sticky `.topbar`, `.public-navbar`, `.auth-box` |
+| `--glass-border` | `rgba(66, 87, 138, 0.15)` | Hairline divider/border | Cards, sidebar, topbar, inputs, tables |
 
-### Typography & Monochrome Accents
+### Typography & Ink
 
 | Token / Name | Exact HEX / Value | Purpose | Usage |
 |---|---|---|---|
-| `--text-primary` / `--accent-blue` | `#FFFFFF` | Primary text & active accent | Headings, active nav items, primary focus borders |
-| `--text-secondary` / `--accent-green` | `#E4E4E7` | Secondary text | Body copy, form labels, nav items |
-| `--accent-purple` | `#D4D4D8` | Light neutral accent | Secondary highlights |
-| `--text-muted` / `--accent-cyan` | `#A1A1AA` | Muted text | Captions, placeholders, section labels |
-| `--accent-amber` | `#71717A` | Dim neutral / gradient start | Primary gradient start, muted elements |
-| `--accent-red` | `#3F3F46` | Deep neutral border/accent | Subtle dark neutral states |
-| Danger button text | `#E5E5E5` | Danger button label | `.btn-danger` |
+| `--text-primary` | `#15191E` | Primary ink | Headings, primary copy, active dark text |
+| `--text-secondary` | `#60646C` | Secondary ink | Subtitles, descriptions, inactive nav items |
+| `--text-muted` | `#777E8B` | Muted ink | Captions, placeholders, section labels |
 
-### Gradients
+### Brand & Semantic Accents
+
+| Token / Name | Exact HEX / Value | Purpose | Usage |
+|---|---|---|---|
+| `--accent-primary` (`--accent-blue`) | `#FF3D00` | Brex signature orange | Primary CTAs, active nav/tabs, links, focus borders |
+| `--accent-primary-hover` | `#FF5900` | Primary hover | Primary button & link hover states |
+| `--accent-primary-light` | `#FF6B18` | Highlight / gradient end | Primary gradient (`--grad-primary`) |
+| `--accent-info` | `#006EF5` | Secondary interactive accent | Info highlights, floating chat button |
+| `--accent-green` | `#067647` | Success / Published / Student role | `.badge-published`, `.role-badge.student`, `.toast-success` (`#ECFDF3` bg) |
+| `--accent-amber` | `#B54708` | Warning / Draft / Instructor role | `.badge-draft`, `.role-badge.instructor` (`rgba(245,158,11,0.12)` bg) |
+| `--accent-red` | `#D92D20` | Danger / Error / Admin role | `.btn-danger`, `.role-badge.admin`, `.toast-error` (`#FEF3F2` bg) |
+| `--accent-red-hover` | `#BD0800` | Danger hover | Destructive hover state |
+
+### Gradients & Shadows
 
 | Token | Exact Value | Usage |
 |---|---|---|
-| `--grad-primary` | `linear-gradient(135deg, #71717A 0%, #FFFFFF 100%)` | Logo icons, logo text, `.btn-primary`, avatars |
-| `--grad-card` | `linear-gradient(135deg, rgba(113,113,122,0.1) 0%, rgba(255,255,255,0.05) 100%)` | Subtle card gradient |
-| `--grad-glow` | `radial-gradient(600px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,0.04), transparent 60%)` | Interactive hover glow |
-
-### Semantic Status Colors (Existing Implementation)
-
-| Role / State | Text HEX | Background | Border |
-|---|---|---|---|
-| Success / Published / Student role | `#10B981` | `rgba(16,185,129,0.15)` / `0.2` | `rgba(16,185,129,0.3)` |
-| Warning / Draft / Instructor role | `#F59E0B` | `rgba(245,158,11,0.15)` / `0.2` | `rgba(245,158,11,0.3)` |
-| Error / Admin role | `#EF4444` | `rgba(239,68,68,0.15)` | `rgba(239,68,68,0.3)` |
-| Enrolled badge | `#FFFFFF` | `rgba(255,255,255,0.12)` | `rgba(255,255,255,0.2)` |
+| `--grad-primary` | `linear-gradient(135deg, #FF3D00 0%, #FF6B18 100%)` | Logo icons, avatars, progress bars |
+| `--grad-card` | `linear-gradient(135deg, #FFFFFF 0%, #F8F8F8 100%)` | Subtle elevated cards, certificate preview |
+| `--shadow-card` | `0 8px 24px rgba(16, 19, 23, 0.08)` | Light-mode elevation |
+| `--shadow-glow` | `0 4px 16px rgba(255, 61, 0, 0.16)` | Primary orange CTA elevation |
 
 ### Interactive States
 
-- **Hover:** Slight elevation (`translateY(-2px)` on `.btn-primary`) and stronger white opacity overlays (`rgba(255,255,255,0.12)` on `.btn-secondary`).
-- **Focus:** `border-color: var(--accent-blue)` (`#FFFFFF`) with `box-shadow: 0 0 0 3px rgba(255,255,255,0.1)`.
+- **Primary Button (`.btn-primary`):** `#FF3D00` background, `#FFFFFF` text; hover `#FF5900` with `translateY(-2px)`.
+- **Secondary Button (`.btn-secondary`):** `#FFFFFF` background, `#15191E` text, `--glass-border` border; hover `--bg-card-hover`.
+- **Focus:** `border-color: #FF3D00` with `box-shadow: 0 0 0 3px rgba(255, 61, 0, 0.14)`.
 - **Disabled:** `opacity: 0.5; cursor: not-allowed;`.
 
 ---
 
 ## C. Typography
 
-Loaded from Google Fonts in `frontend/src/index.css`:
-
-- **Body Font:** `'Inter', sans-serif` (weights `300`, `400`, `500`, `600`, `700`, `800`).
-- **Display / Brand Font:** `'Space Grotesk', sans-serif` (weights `500`, `600`, `700`) — used for logo titles (`26px` auth, `18px` sidebar).
-- **Common Scale:**
-  - Auth title: `26px`, weight `700`
-  - Sidebar brand: `18px`, weight `700`
-  - Form input / Button default: `15px`, weight `400` / `600`
-  - Body / Nav item / Auth tab / Subtitle: `14px`, weight `400` / `500`
-  - Form label / Small button (`.btn-sm`): `13px`, weight `500` / `600`
-  - Section label (`.nav-section-label`) & Role badge: `10px`, weight `600`–`700`, uppercase, `letter-spacing: 0.05em`–`0.1em`
+- **Primary Font:** `'Inter', Arial, sans-serif` (weights `300`–`800`, `-webkit-font-smoothing: antialiased`).
+- **Display Font:** `'Space Grotesk', 'Inter', sans-serif` (used for brand titles, headings, KPI stats with tight negative tracking `-0.02em` to `-0.03em`).
+- **Scale:** Auth title `26px`, Sidebar brand `18px`, Topbar heading `20px`, Hero title `48px`, Body/nav `14px`–`15px`, Small/label `13px`, Micro badge/section label `10px`–`11px`.
 
 ---
 
-## D. Spacing System & E. Layout System
+## D. Spacing, Layout & Responsive Breakpoints
 
-- **Sidebar width:** `--sidebar-w: 260px` (fixed left; collapses off-canvas on `≤768px` with `--sidebar-w: 0px`).
-- **Topbar:** Sticky (`position: sticky; top: 0; z-index: 90`), padding `16px 28px`, flex space-between.
-- **Auth box:** Max width `460px`, padding `48px 40px`.
-- **Forms:** `.form-group` bottom margin `18px`; `.form-label` bottom margin `8px`; `.form-input` padding `12px 16px`.
-- **Buttons:** Default padding `12px 22px`, gap `8px`; `.btn-sm` padding `7px 14px`.
-- **Border Radius Tokens:**
-  - `--radius-sm`: `8px` (inputs, buttons, nav items, auth tabs)
-  - `--radius-md`: `14px`
-  - `--radius-lg`: `20px`
-  - `--radius-xl`: `28px` (auth box)
-- **Shadows:**
-  - `--shadow-glow`: `0 0 40px rgba(255,255,255,0.05)`
-  - `--shadow-card`: `0 8px 32px rgba(0,0,0,0.8)`
+- **Sidebar width:** `--sidebar-w: 260px` (collapses off-canvas at `≤768px`).
+- **Border Radius:** `--radius-sm: 8px`, `--radius-md: 14px`, `--radius-lg: 20px`, `--radius-xl: 28px`.
+- **Breakpoints:**
+  - `@media (max-width: 992px)`: `.about-grid` collapses to 1 column; tighter navbar padding.
+  - `@media (max-width: 768px)`: `--sidebar-w: 0px`, off-canvas `.sidebar`, compact topbar/page/auth padding.
 
 ---
 
-## F. Responsive Design
+## E. Certificate Exception
 
-Actual breakpoints defined in `frontend/src/index.css`:
-
-- **`@media (max-width: 992px)`:** `.about-grid` collapses to a single column (`grid-template-columns: 1fr`).
-- **`@media (max-width: 768px)`:** `--sidebar-w` becomes `0px` and `.sidebar` slides off-canvas (`transform: translateX(-260px); width: 260px`).
+- `frontend/src/components/CertificateGenerator.jsx` retains colors aligned with `frontend/public/certificate-template.png` so exported PDF certificates stay visually consistent.
 
 ---
 
-## G. Component Design Standards
-
-- **Buttons:** `.btn` base (`inline-flex`, centered, `gap: 8px`) with `.btn-primary`, `.btn-secondary`, `.btn-danger`, `.btn-success`, `.btn-sm`, `.btn-full`.
-- **Inputs & Selects:** `.form-input` with translucent `rgba(255,255,255,0.05)` fill and `rgba(255,255,255,0.1)` border; `<option>` uses `#18181B` background.
-- **Auth Screens:** Centered `#auth-screen` with frosted `.auth-box` (`backdrop-filter: blur(24px)`) and `.auth-tabs`.
-- **Sidebar & Navigation:** Fixed `260px` `.sidebar` with logo header, user avatar/role badge, grouped `.nav-section-label` + `.nav-item` buttons, and footer logout action.
-- **Badges:** `.role-badge` (`admin`, `instructor`, `student`) and status badges (`.badge-draft`, `.badge-enrolled`, `.badge-published`).
-- **Toasts:** `.toast-container` rendered at root in `App.jsx` with `.toast-success` / `.toast-error` / info styles (auto-dismiss after `4000ms`).
-- **Modals / Cards / Tables / Empty States:** Reuse existing dark card (`--bg-card`) and `--glass-border` styling defined in `frontend/src/index.css`.
-
----
-
-## H. Icons and Assets
-
-- **Icons:** Currently uses **Unicode emojis** (e.g., in toasts `✅`, `❌`, `ℹ️`, nav items, and UI controls) — no third-party icon library is installed in `frontend/package.json`. Do not add an icon library without explicit approval.
-- **Static Assets:** Stored in `frontend/public/` (e.g., `certificate-template.png`).
-
----
-
-## I. Interaction and Motion
-
-- **Default Transition:** `--transition: all 0.25s cubic-bezier(0.4,0,0.2,1)`.
-- **Sidebar Transition:** `transform 0.3s ease`.
-- **Scroll Behavior:** `html { scroll-behavior: smooth; }`, plus `window.scrollTo(0, 0)` on SPA page transitions.
-- **Button Feedback:** Hover lift (`translateY(-2px)`) and active reset (`translateY(0)`).
-
----
-
-## J. Accessibility
-
-- Form inputs include `.form-label` and clear white focus rings (`box-shadow: 0 0 0 3px rgba(255,255,255,0.1)`).
-- Keep contrast high on dark backgrounds; **note:** automated WCAG contrast auditing has not yet been performed (especially `#71717A` on `#0A0A0B` / `#18181B` and `#EF4444` on dark translucent surfaces).
-
----
-
-## K. Page-Specific Design Guidelines
-
-- **Public & Auth Pages (`LandingPage`, `AdminLogin`, `InstructorLogin`, `PublicRegister`):** Full-viewport dark ambient radial gradients with centered glassmorphic card layouts.
-- **Authenticated App Shell (`App.jsx`):** Fixed left `Sidebar` + sticky blurred `topbar` (back button, page title, `NotificationBell`) + scrollable `page-content` area.
-- **Certificates (`CertificateGenerator`, `VerifyCertificate`):** Uses `frontend/public/certificate-template.png` rendered with `html2canvas` / `jsPDF`.
-
----
-
-## L. Strict Design Rules
+## F. Strict Design Rules
 
 1. Always consult `docs/DESIGN.md` before creating or modifying any UI.
-2. Never introduce colors outside the documented color palette.
-3. Never hardcode arbitrary hex colors into new components.
-4. Reuse existing CSS variables (`var(--...)`), border radii, shadows, and transition tokens.
-5. Never introduce a new CSS framework, UI library, or icon library without approval.
-6. Maintain consistent typography (`Inter` for UI, `Space Grotesk` for brand/headings).
-7. Maintain responsive behavior across `992px` and `768px` breakpoints.
-8. Avoid inconsistent component styling across portals.
-9. Do not redesign existing pages unless explicitly requested.
-10. Any proposed design-system change requires explicit user approval and an update to this document.
+2. Never introduce colors outside the documented Brex Light Theme palette.
+3. Prefer CSS variables (`var(--...)`) over hardcoded hex values in new components.
+4. Keep primary CTA buttons Brex Orange (`#FF3D00`) with white (`#FFFFFF`) text.
+5. Maintain consistent typography (`Inter` / `Space Grotesk`) and responsive behavior (`992px`, `768px`).
+6. Any design-system change requires explicit user approval and an update to this document.
 
 ## Related Documentation
 

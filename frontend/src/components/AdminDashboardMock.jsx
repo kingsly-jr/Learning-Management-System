@@ -50,9 +50,9 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
   const totalUsers = studentCount + instructorCount + adminCount;
 
   const categoryColors = [
-    '#3b82f6', '#22c55e', '#a855f7', '#eab308', '#ef4444',
-    '#06b6d4', '#ec4899', '#f97316', '#14b8a6', '#8b5cf6',
-    '#64748b', '#e11d48',
+    '#006EF5', '#22c55e', '#FF3D00', '#eab308', '#D92D20',
+    '#006EF5', '#ec4899', '#f97316', '#14b8a6', '#FF3D00',
+    '#60646C', '#e11d48',
   ];
 
   // ── Handlers ──
@@ -197,7 +197,7 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
       APPROVED: { bg: 'rgba(34,197,94,0.15)', color: '#4ade80' },
       PENDING: { bg: 'rgba(234,179,8,0.15)', color: '#facc15' },
       REJECTED: { bg: 'rgba(239,68,68,0.15)', color: '#f87171' },
-      DRAFT: { bg: 'rgba(113,113,122,0.15)', color: '#a1a1aa' },
+      DRAFT: { bg: 'rgba(113,113,122,0.15)', color: '#777E8B' },
     };
     const c = colors[course.reviewStatus] || colors.DRAFT;
     return (
@@ -290,10 +290,10 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '16px' }}>
         {[
           { icon: '💰', value: `₹${(stats?.totalCourseSales || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, label: 'Total Sales', bg: 'rgba(234,179,8,0.15)', color: '#eab308' },
-          { icon: '🏛️', value: `₹${(stats?.totalGstCollected || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, label: 'GST Collected', bg: 'rgba(239,68,68,0.15)', color: '#ef4444' },
-          { icon: '📈', value: `₹${(stats?.totalNetRevenue || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, label: 'Net Revenue', bg: 'rgba(59,130,246,0.15)', color: '#3b82f6' },
+          { icon: '🏛️', value: `₹${(stats?.totalGstCollected || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, label: 'GST Collected', bg: 'rgba(239,68,68,0.15)', color: '#D92D20' },
+          { icon: '📈', value: `₹${(stats?.totalNetRevenue || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, label: 'Net Revenue', bg: 'rgba(59,130,246,0.15)', color: '#006EF5' },
           { icon: '💼', value: `₹${(stats?.totalPlatformEarnings || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, label: 'Platform (80%)', bg: 'rgba(16,185,129,0.15)', color: '#10b981' },
-          { icon: '👨‍🏫', value: `₹${(stats?.totalInstructorPayout || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, label: 'Instructors (20%)', bg: 'rgba(139,92,246,0.15)', color: '#8b5cf6' },
+          { icon: '👨‍🏫', value: `₹${(stats?.totalInstructorPayout || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, label: 'Instructors (20%)', bg: 'rgba(139,92,246,0.15)', color: '#FF3D00' },
         ].map((card, i) => (
           <div key={i} className="stat-card" style={{
             background: 'var(--bg-card)',
@@ -359,7 +359,7 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
           onClick={handleSendReminders}
           disabled={sendingReminders}
           style={{
-            background: 'linear-gradient(135deg, #6366f1 0%, #3b82f6 100%)',
+            background: 'linear-gradient(135deg, #FF3D00 0%, #006EF5 100%)',
             color: '#fff',
             border: 'none',
             borderRadius: '10px',
@@ -405,11 +405,11 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
               {quickActions.map((a, i) => (
                 <div key={i} onClick={a.onClick} style={{
                   cursor: 'pointer', padding: '12px 14px', display: 'flex', alignItems: 'center', gap: '10px',
-                  borderRadius: '10px', background: 'rgba(255,255,255,0.02)',
-                  border: '1px solid rgba(255,255,255,0.05)', transition: 'var(--transition)',
+                  borderRadius: '10px', background: 'rgba(21, 25, 30, 0.03)',
+                  border: '1px solid rgba(66, 87, 138, 0.12)', transition: 'var(--transition)',
                 }}
-                onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.05)'}
-                onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,255,255,0.02)'}
+                onMouseEnter={e => e.currentTarget.style.background = 'rgba(66, 87, 138, 0.12)'}
+                onMouseLeave={e => e.currentTarget.style.background = 'rgba(21, 25, 30, 0.03)'}
                 >
                   <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: a.bg, color: a.color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px', flexShrink: 0 }}>{a.icon}</div>
                   <div>
@@ -428,7 +428,7 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
                 <span style={iconBoxStyle('rgba(168,85,247,0.15)')}>📚</span>
                 Latest Courses
               </h3>
-              <button onClick={() => navigate('admin-courses')} style={{ ...smallBtnStyle('rgba(255,255,255,0.06)', 'var(--text-secondary)'), fontSize: '12px' }}>View All →</button>
+              <button onClick={() => navigate('admin-courses')} style={{ ...smallBtnStyle('rgba(66, 87, 138, 0.12)', 'var(--text-secondary)'), fontSize: '12px' }}>View All →</button>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {latestCourses.length === 0 ? (
@@ -437,7 +437,7 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
                 <div key={c.id} style={{
                   display: 'flex', alignItems: 'center', gap: '12px',
                   padding: '10px 12px', borderRadius: '8px',
-                  background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.04)',
+                  background: 'rgba(21, 25, 30, 0.03)', border: '1px solid rgba(21, 25, 30, 0.03)',
                 }}>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: '13px', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{c.title}</div>
@@ -469,7 +469,7 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
                     <span style={{ fontSize: '12px', fontWeight: 500 }}>{cat}</span>
                     <span style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 600 }}>{count} course{count !== 1 ? 's' : ''}</span>
                   </div>
-                  <div style={{ height: '6px', borderRadius: '3px', background: 'rgba(255,255,255,0.06)', overflow: 'hidden' }}>
+                  <div style={{ height: '6px', borderRadius: '3px', background: 'rgba(66, 87, 138, 0.12)', overflow: 'hidden' }}>
                     <div style={{
                       height: '100%', borderRadius: '3px',
                       width: `${(count / maxCategoryCount) * 100}%`,
@@ -495,7 +495,7 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
                 <div key={a.id} style={{
                   display: 'flex', alignItems: 'flex-start', gap: '10px',
                   padding: '10px 12px', borderRadius: '8px',
-                  background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.04)',
+                  background: 'rgba(21, 25, 30, 0.03)', border: '1px solid rgba(21, 25, 30, 0.03)',
                   cursor: a.targetType === 'COURSE' && a.targetId ? 'pointer' : 'default',
                 }}
                 onClick={() => {
@@ -530,11 +530,11 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
                 <div key={u.id} onClick={() => navigate('admin-users', { filterRole: u.role })} style={{
                   display: 'flex', alignItems: 'center', gap: '10px',
                   padding: '8px 12px', borderRadius: '8px', cursor: 'pointer',
-                  background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.04)',
+                  background: 'rgba(21, 25, 30, 0.03)', border: '1px solid rgba(21, 25, 30, 0.03)',
                   transition: 'var(--transition)',
                 }}
-                onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.05)'}
-                onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,255,255,0.02)'}
+                onMouseEnter={e => e.currentTarget.style.background = 'rgba(66, 87, 138, 0.12)'}
+                onMouseLeave={e => e.currentTarget.style.background = 'rgba(21, 25, 30, 0.03)'}
                 >
                   <div style={{
                     width: '34px', height: '34px', borderRadius: '50%',
@@ -563,7 +563,7 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
                 <span style={iconBoxStyle('rgba(6,182,212,0.15)')}>🏷️</span>
                 Latest Categories
               </h3>
-              <button onClick={() => navigate('admin-cats')} style={{ ...smallBtnStyle('rgba(255,255,255,0.06)', 'var(--text-secondary)'), fontSize: '12px' }}>View All →</button>
+              <button onClick={() => navigate('admin-cats')} style={{ ...smallBtnStyle('rgba(66, 87, 138, 0.12)', 'var(--text-secondary)'), fontSize: '12px' }}>View All →</button>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {latestCategories.length === 0 ? (
@@ -572,7 +572,7 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
                 <div key={cat.id} style={{
                   display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                   padding: '10px 12px', borderRadius: '8px',
-                  background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.04)',
+                  background: 'rgba(21, 25, 30, 0.03)', border: '1px solid rgba(21, 25, 30, 0.03)',
                 }}>
                   <div>
                     <div style={{ fontSize: '13px', fontWeight: 600 }}>{cat.name}</div>
@@ -595,9 +595,9 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
             </h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               {[
-                { label: 'Students', count: studentCount, color: '#3b82f6', bg: 'rgba(59,130,246,0.15)', role: 'STUDENT' },
+                { label: 'Students', count: studentCount, color: '#006EF5', bg: 'rgba(59,130,246,0.15)', role: 'STUDENT' },
                 { label: 'Instructors', count: instructorCount, color: '#22c55e', bg: 'rgba(34,197,94,0.15)', role: 'INSTRUCTOR' },
-                { label: 'Admins', count: adminCount, color: '#a855f7', bg: 'rgba(168,85,247,0.15)', role: 'ADMIN' },
+                { label: 'Admins', count: adminCount, color: '#FF3D00', bg: 'rgba(168,85,247,0.15)', role: 'ADMIN' },
               ].map(r => (
                 <div key={r.label} onClick={() => navigate('admin-users', { filterRole: r.role })} style={{ cursor: 'pointer' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
@@ -607,7 +607,7 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
                     </div>
                     <span style={{ fontSize: '12px', color: 'var(--text-muted)', fontWeight: 600 }}>{r.count} ({totalUsers > 0 ? Math.round((r.count / totalUsers) * 100) : 0}%)</span>
                   </div>
-                  <div style={{ height: '8px', borderRadius: '4px', background: 'rgba(255,255,255,0.06)', overflow: 'hidden' }}>
+                  <div style={{ height: '8px', borderRadius: '4px', background: 'rgba(66, 87, 138, 0.12)', overflow: 'hidden' }}>
                     <div style={{
                       height: '100%', borderRadius: '4px',
                       width: totalUsers > 0 ? `${(r.count / totalUsers) * 100}%` : '0%',
@@ -620,13 +620,13 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
               {/* Summary */}
               <div style={{
                 marginTop: '4px', padding: '12px', borderRadius: '8px',
-                background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.04)',
+                background: 'rgba(21, 25, 30, 0.03)', border: '1px solid rgba(21, 25, 30, 0.03)',
                 display: 'flex', justifyContent: 'space-around', textAlign: 'center',
               }}>
                 {[
-                  { v: studentCount, l: 'Students', c: '#3b82f6' },
+                  { v: studentCount, l: 'Students', c: '#006EF5' },
                   { v: instructorCount, l: 'Instructors', c: '#22c55e' },
-                  { v: adminCount, l: 'Admins', c: '#a855f7' },
+                  { v: adminCount, l: 'Admins', c: '#FF3D00' },
                 ].map(s => (
                   <div key={s.l}>
                     <div style={{ fontSize: '20px', fontWeight: 700, color: s.c, fontFamily: "'Space Grotesk', sans-serif" }}>{s.v}</div>
@@ -673,7 +673,7 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
                 <button key={tab.id} onClick={() => setInboxTab(tab.id)} style={{
                   padding: '6px 14px', borderRadius: '20px', border: 'none', cursor: 'pointer',
                   fontSize: '12px', fontWeight: 600, transition: 'var(--transition)',
-                  background: inboxTab === tab.id ? 'rgba(168,85,247,0.25)' : 'rgba(255,255,255,0.05)',
+                  background: inboxTab === tab.id ? 'rgba(168,85,247,0.25)' : 'rgba(66, 87, 138, 0.12)',
                   color: inboxTab === tab.id ? '#c084fc' : 'var(--text-muted)',
                   outline: inboxTab === tab.id ? '1px solid rgba(168,85,247,0.4)' : 'none',
                 }}>
@@ -694,8 +694,8 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
                   <div key={`n-${n.id}`} style={{
                     display: 'flex', alignItems: 'flex-start', gap: '10px',
                     padding: '10px 12px', borderRadius: '8px',
-                    background: n.isRead ? 'rgba(255,255,255,0.01)' : 'rgba(59,130,246,0.07)',
-                    border: `1px solid ${n.isRead ? 'rgba(255,255,255,0.04)' : 'rgba(59,130,246,0.2)'}`,
+                    background: n.isRead ? 'rgba(21, 25, 30, 0.03)' : 'rgba(59,130,246,0.07)',
+                    border: `1px solid ${n.isRead ? 'rgba(21, 25, 30, 0.03)' : 'rgba(59,130,246,0.2)'}`,
                     cursor: 'pointer', opacity: n.isRead ? 0.7 : 1, transition: 'var(--transition)',
                   }}
                   onClick={() => { if (!n.isRead) markNotifRead(n.id); if (n.courseId) navigate('course-detail', { courseId: n.courseId }); }}>
@@ -706,7 +706,7 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
                         {n.senderUsername && <span>from {n.senderUsername} • </span>}{timeAgo(n.createdAt)}
                       </div>
                     </div>
-                    {!n.isRead && <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#3b82f6', flexShrink: 0, marginTop: '5px' }} />}
+                    {!n.isRead && <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#006EF5', flexShrink: 0, marginTop: '5px' }} />}
                   </div>
                 ))}
 
@@ -715,8 +715,8 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
                   <div key={`f-${f.id}`} style={{
                     display: 'flex', flexDirection: 'column', gap: '8px',
                     padding: '12px', borderRadius: '8px',
-                    background: f.isRead ? 'rgba(255,255,255,0.01)' : 'rgba(168,85,247,0.07)',
-                    border: `1px solid ${f.isRead ? 'rgba(255,255,255,0.04)' : 'rgba(168,85,247,0.25)'}`,
+                    background: f.isRead ? 'rgba(21, 25, 30, 0.03)' : 'rgba(168,85,247,0.07)',
+                    border: `1px solid ${f.isRead ? 'rgba(21, 25, 30, 0.03)' : 'rgba(168,85,247,0.25)'}`,
                   }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -733,7 +733,7 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
                       <div style={{
                         marginTop: '8px', padding: '10px 12px', borderRadius: '8px',
                         background: 'rgba(59,130,246,0.08)', border: '1px solid rgba(59,130,246,0.2)',
-                        borderLeft: '3px solid #3b82f6',
+                        borderLeft: '3px solid #006EF5',
                       }}>
                         <div style={{ fontSize: '10px', fontWeight: 700, color: '#60a5fa', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>✅ You replied</div>
                         <div style={{ fontSize: '12px', color: 'var(--text-secondary)', lineHeight: '1.5', whiteSpace: 'pre-wrap' }}>{f.adminReply}</div>
@@ -742,7 +742,7 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
 
                     <div style={{ display: 'flex', gap: '8px', marginTop: '4px' }}>
                       {!f.isRead && (
-                        <button onClick={() => markFeedbackRead(f.id)} style={smallBtnStyle('rgba(255,255,255,0.05)', '#fff')}>Mark as Read</button>
+                        <button onClick={() => markFeedbackRead(f.id)} style={smallBtnStyle('rgba(66, 87, 138, 0.12)', '#15191E')}>Mark as Read</button>
                       )}
                       <button onClick={() => setReplyingTo(replyingTo === f.id ? null : f.id)} style={smallBtnStyle('rgba(59,130,246,0.15)', '#60a5fa')}>
                         {replyingTo === f.id ? 'Cancel' : f.adminReply ? '✏️ Edit Reply' : 'Reply'}
@@ -755,9 +755,9 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
                           type="text" placeholder="Type your reply..."
                           value={replyText[f.id] || ''}
                           onChange={(e) => setReplyText(prev => ({ ...prev, [f.id]: e.target.value }))}
-                          style={{ flex: 1, padding: '8px 12px', borderRadius: '6px', border: '1px solid var(--glass-border)', background: 'rgba(0,0,0,0.2)', color: '#fff', fontSize: '12px' }}
+                          style={{ flex: 1, padding: '8px 12px', borderRadius: '6px', border: '1px solid var(--glass-border)', background: '#F8F8F8', color: '#15191E', fontSize: '12px' }}
                         />
-                        <button onClick={() => submitReply(f.id)} style={smallBtnStyle('#3b82f6', '#fff')}>Send</button>
+                        <button onClick={() => submitReply(f.id)} style={smallBtnStyle('#006EF5', '#fff')}>Send</button>
                       </div>
                     )}
                   </div>
@@ -780,10 +780,10 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
                   <div key={`sn-${n.id}`} style={{
                     display: 'flex', alignItems: 'flex-start', gap: '12px',
                     padding: '12px 14px', borderRadius: '8px',
-                    background: n.isRead ? 'rgba(255,255,255,0.01)' : (
+                    background: n.isRead ? 'rgba(21, 25, 30, 0.03)' : (
                       n.type === 'STUDENT_PAYMENT' ? 'rgba(34,197,94,0.07)' : 'rgba(6,182,212,0.07)'
                     ),
-                    border: `1px solid ${n.isRead ? 'rgba(255,255,255,0.04)' : (
+                    border: `1px solid ${n.isRead ? 'rgba(21, 25, 30, 0.03)' : (
                       n.type === 'STUDENT_PAYMENT' ? 'rgba(34,197,94,0.25)' : 'rgba(6,182,212,0.25)'
                     )}`,
                     cursor: 'pointer', opacity: n.isRead ? 0.7 : 1, transition: 'var(--transition)',

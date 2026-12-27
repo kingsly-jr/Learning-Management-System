@@ -30,7 +30,7 @@ export default function StudentMyLearning({ user, navigate, addToast }) {
         {[1, 2, 3].map(i => (
           <div key={i} style={{
             height: '100px', borderRadius: '14px', marginBottom: '16px',
-            background: 'rgba(255,255,255,0.04)',
+            background: 'rgba(21, 25, 30, 0.03)',
             animation: 'pulse 1.5s ease-in-out infinite',
           }} />
         ))}
@@ -82,7 +82,7 @@ export default function StudentMyLearning({ user, navigate, addToast }) {
                       <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Progress</span>
                       <span style={{ fontSize: '12px', fontWeight: 'bold', color: isCompleted ? '#22c55e' : 'var(--accent-blue)' }}>{Math.round(progress)}%</span>
                     </div>
-                    <div style={{ height: '6px', background: 'rgba(255,255,255,0.08)', borderRadius: '3px', overflow: 'hidden' }}>
+                    <div style={{ height: '6px', background: 'rgba(66, 87, 138, 0.12)', borderRadius: '3px', overflow: 'hidden' }}>
                       <div style={{
                         width: `${progress}%`,
                         height: '100%',

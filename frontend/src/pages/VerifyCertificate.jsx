@@ -102,7 +102,7 @@ export default function VerifyCertificate({ navigate, addToast, currentParams })
               padding: '12px 24px',
               fontSize: '14px',
               fontWeight: '700',
-              background: 'linear-gradient(135deg, #3b82f6 0%, #6366f1 100%)',
+              background: 'linear-gradient(135deg, #006EF5 0%, #FF3D00 100%)',
               border: 'none',
               boxShadow: '0 4px 14px rgba(59,130,246,0.35)'
             }}
@@ -215,7 +215,7 @@ export default function VerifyCertificate({ navigate, addToast, currentParams })
           textAlign: 'center'
         }}>
           <div style={{ fontSize: '32px', marginBottom: '8px' }}>❌</div>
-          <div style={{ fontSize: '16px', fontWeight: '700', color: '#ef4444', marginBottom: '4px' }}>
+          <div style={{ fontSize: '16px', fontWeight: '700', color: '#D92D20', marginBottom: '4px' }}>
             No Matching Certificate Found
           </div>
           <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: 0 }}>

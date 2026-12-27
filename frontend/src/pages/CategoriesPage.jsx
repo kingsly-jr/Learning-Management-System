@@ -255,7 +255,7 @@ export default function CategoriesPage({ navigate, addToast }) {
                 <label className="form-label">Name *</label>
                 <input 
                   className={`form-input ${addTouched.name && addErrors.name ? 'is-invalid' : ''}`}
-                  style={addTouched.name && addErrors.name ? { borderColor: '#ef4444' } : {}}
+                  style={addTouched.name && addErrors.name ? { borderColor: '#D92D20' } : {}}
                   placeholder="e.g. Web Development" 
                   value={newCat.name} 
                   onChange={e => {
@@ -268,13 +268,13 @@ export default function CategoriesPage({ navigate, addToast }) {
                   onBlur={() => setAddTouched(prev => ({ ...prev, name: true }))}
                   required 
                 />
-                {addTouched.name && addErrors.name && <div style={{ color: '#ef4444', fontSize: '12px', marginTop: '4px' }}>{addErrors.name}</div>}
+                {addTouched.name && addErrors.name && <div style={{ color: '#D92D20', fontSize: '12px', marginTop: '4px' }}>{addErrors.name}</div>}
               </div>
               <div className="form-group mb-4">
                 <label className="form-label">Description</label>
                 <textarea 
                   className={`form-input ${addTouched.description && addErrors.description ? 'is-invalid' : ''}`}
-                  style={addTouched.description && addErrors.description ? { borderColor: '#ef4444' } : {}}
+                  style={addTouched.description && addErrors.description ? { borderColor: '#D92D20' } : {}}
                   rows="2" 
                   placeholder="Optional description for category" 
                   value={newCat.description} 
@@ -287,14 +287,14 @@ export default function CategoriesPage({ navigate, addToast }) {
                   }}
                   onBlur={() => setAddTouched(prev => ({ ...prev, description: true }))}
                 ></textarea>
-                {addTouched.description && addErrors.description && <div style={{ color: '#ef4444', fontSize: '12px', marginTop: '4px' }}>{addErrors.description}</div>}
+                {addTouched.description && addErrors.description && <div style={{ color: '#D92D20', fontSize: '12px', marginTop: '4px' }}>{addErrors.description}</div>}
               </div>
               <div className="form-group mb-4">
                 <label className="form-label">Thumbnail URL</label>
                 <input 
                   type="text" 
                   className={`form-input ${addTouched.thumbnailUrl && addErrors.thumbnailUrl ? 'is-invalid' : ''}`}
-                  style={addTouched.thumbnailUrl && addErrors.thumbnailUrl ? { borderColor: '#ef4444' } : {}}
+                  style={addTouched.thumbnailUrl && addErrors.thumbnailUrl ? { borderColor: '#D92D20' } : {}}
                   placeholder="https://example.com/image.jpg" 
                   value={newCat.thumbnailUrl} 
                   onChange={e => {
@@ -306,7 +306,7 @@ export default function CategoriesPage({ navigate, addToast }) {
                   }}
                   onBlur={() => setAddTouched(prev => ({ ...prev, thumbnailUrl: true }))}
                 />
-                {addTouched.thumbnailUrl && addErrors.thumbnailUrl && <div style={{ color: '#ef4444', fontSize: '12px', marginTop: '4px' }}>{addErrors.thumbnailUrl}</div>}
+                {addTouched.thumbnailUrl && addErrors.thumbnailUrl && <div style={{ color: '#D92D20', fontSize: '12px', marginTop: '4px' }}>{addErrors.thumbnailUrl}</div>}
               </div>
               <div className="flex gap-2 justify-end">
                 <button type="button" className="btn btn-secondary" onClick={() => setShowAddModal(false)}>Cancel</button>
@@ -330,7 +330,7 @@ export default function CategoriesPage({ navigate, addToast }) {
                 <label className="form-label">Name *</label>
                 <input 
                   className={`form-input ${editTouched.name && editErrors.name ? 'is-invalid' : ''}`}
-                  style={editTouched.name && editErrors.name ? { borderColor: '#ef4444' } : {}}
+                  style={editTouched.name && editErrors.name ? { borderColor: '#D92D20' } : {}}
                   placeholder="Category name" 
                   value={editName} 
                   onChange={e => {
@@ -342,13 +342,13 @@ export default function CategoriesPage({ navigate, addToast }) {
                   onBlur={() => setEditTouched(prev => ({ ...prev, name: true }))}
                   required 
                 />
-                {editTouched.name && editErrors.name && <div style={{ color: '#ef4444', fontSize: '12px', marginTop: '4px' }}>{editErrors.name}</div>}
+                {editTouched.name && editErrors.name && <div style={{ color: '#D92D20', fontSize: '12px', marginTop: '4px' }}>{editErrors.name}</div>}
               </div>
               <div className="form-group mb-4">
                 <label className="form-label">Description</label>
                 <textarea 
                   className={`form-input ${editTouched.description && editErrors.description ? 'is-invalid' : ''}`}
-                  style={editTouched.description && editErrors.description ? { borderColor: '#ef4444' } : {}}
+                  style={editTouched.description && editErrors.description ? { borderColor: '#D92D20' } : {}}
                   rows="2" 
                   placeholder="Optional description" 
                   value={editDesc} 
@@ -360,14 +360,14 @@ export default function CategoriesPage({ navigate, addToast }) {
                   }}
                   onBlur={() => setEditTouched(prev => ({ ...prev, description: true }))}
                 ></textarea>
-                {editTouched.description && editErrors.description && <div style={{ color: '#ef4444', fontSize: '12px', marginTop: '4px' }}>{editErrors.description}</div>}
+                {editTouched.description && editErrors.description && <div style={{ color: '#D92D20', fontSize: '12px', marginTop: '4px' }}>{editErrors.description}</div>}
               </div>
               <div className="form-group mb-4">
                 <label className="form-label">Thumbnail URL</label>
                 <input 
                   type="text" 
                   className={`form-input ${editTouched.thumbnailUrl && editErrors.thumbnailUrl ? 'is-invalid' : ''}`}
-                  style={editTouched.thumbnailUrl && editErrors.thumbnailUrl ? { borderColor: '#ef4444' } : {}}
+                  style={editTouched.thumbnailUrl && editErrors.thumbnailUrl ? { borderColor: '#D92D20' } : {}}
                   placeholder="https://example.com/image.jpg" 
                   value={editThumbnail} 
                   onChange={e => {
@@ -378,7 +378,7 @@ export default function CategoriesPage({ navigate, addToast }) {
                   }}
                   onBlur={() => setEditTouched(prev => ({ ...prev, thumbnailUrl: true }))}
                 />
-                {editTouched.thumbnailUrl && editErrors.thumbnailUrl && <div style={{ color: '#ef4444', fontSize: '12px', marginTop: '4px' }}>{editErrors.thumbnailUrl}</div>}
+                {editTouched.thumbnailUrl && editErrors.thumbnailUrl && <div style={{ color: '#D92D20', fontSize: '12px', marginTop: '4px' }}>{editErrors.thumbnailUrl}</div>}
               </div>
               <div className="flex gap-2 justify-end">
                 <button type="button" className="btn btn-secondary" onClick={() => setEditingCat(null)}>Cancel</button>

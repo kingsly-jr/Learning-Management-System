@@ -175,7 +175,7 @@ export default function AdminAddInstructor({ navigate, addToast, editMode, readO
     if (/\d/.test(pw)) strength++;
     if (/[@$!%*?&]/.test(pw)) strength++;
 
-    if (strength <= 2) return { text: 'Weak', color: '#ef4444' };
+    if (strength <= 2) return { text: 'Weak', color: '#D92D20' };
     if (strength === 3) return { text: 'Medium', color: '#eab308' };
     return { text: 'Strong', color: '#22c55e' };
   };
@@ -338,34 +338,34 @@ export default function AdminAddInstructor({ navigate, addToast, editMode, readO
             <h4 style={{ borderBottom: '1px solid var(--border-color)', paddingBottom: '10px', marginBottom: '20px' }}>Basic Information</h4>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
               <div className="form-group">
-                <label>Username <span style={{color: '#ef4444'}}>*</span></label>
-                <input type="text" className={`form-input ${touched.username && errors.username ? 'is-invalid' : ''}`} style={touched.username && errors.username ? { borderColor: '#ef4444' } : {}} name="username" value={formData.username} onChange={handleChange} onBlur={handleBlur} required minLength="4" />
-                {touched.username && errors.username && <div style={{color: '#ef4444', fontSize: '12px', marginTop: '4px'}}>{errors.username}</div>}
+                <label>Username <span style={{color: '#D92D20'}}>*</span></label>
+                <input type="text" className={`form-input ${touched.username && errors.username ? 'is-invalid' : ''}`} style={touched.username && errors.username ? { borderColor: '#D92D20' } : {}} name="username" value={formData.username} onChange={handleChange} onBlur={handleBlur} required minLength="4" />
+                {touched.username && errors.username && <div style={{color: '#D92D20', fontSize: '12px', marginTop: '4px'}}>{errors.username}</div>}
               </div>
               <div className="form-group">
-                <label>Full Name <span style={{color: '#ef4444'}}>*</span></label>
-                <input type="text" className={`form-input ${touched.fullName && errors.fullName ? 'is-invalid' : ''}`} style={touched.fullName && errors.fullName ? { borderColor: '#ef4444' } : {}} name="fullName" value={formData.fullName} onChange={handleChange} onBlur={handleBlur} required />
-                {touched.fullName && errors.fullName && <div style={{color: '#ef4444', fontSize: '12px', marginTop: '4px'}}>{errors.fullName}</div>}
+                <label>Full Name <span style={{color: '#D92D20'}}>*</span></label>
+                <input type="text" className={`form-input ${touched.fullName && errors.fullName ? 'is-invalid' : ''}`} style={touched.fullName && errors.fullName ? { borderColor: '#D92D20' } : {}} name="fullName" value={formData.fullName} onChange={handleChange} onBlur={handleBlur} required />
+                {touched.fullName && errors.fullName && <div style={{color: '#D92D20', fontSize: '12px', marginTop: '4px'}}>{errors.fullName}</div>}
               </div>
               <div className="form-group">
-                <label>Email Address <span style={{color: '#ef4444'}}>*</span></label>
-                <input type="email" className={`form-input ${touched.email && errors.email ? 'is-invalid' : ''}`} style={touched.email && errors.email ? { borderColor: '#ef4444' } : {}} name="email" value={formData.email} onChange={handleChange} onBlur={handleBlur} required />
-                {touched.email && errors.email && <div style={{color: '#ef4444', fontSize: '12px', marginTop: '4px'}}>{errors.email}</div>}
+                <label>Email Address <span style={{color: '#D92D20'}}>*</span></label>
+                <input type="email" className={`form-input ${touched.email && errors.email ? 'is-invalid' : ''}`} style={touched.email && errors.email ? { borderColor: '#D92D20' } : {}} name="email" value={formData.email} onChange={handleChange} onBlur={handleBlur} required />
+                {touched.email && errors.email && <div style={{color: '#D92D20', fontSize: '12px', marginTop: '4px'}}>{errors.email}</div>}
               </div>
               <div className="form-group">
-                <label>Phone Number <span style={{color: '#ef4444'}}>*</span></label>
-                <input type="text" className={`form-input ${touched.phoneNumber && errors.phoneNumber ? 'is-invalid' : ''}`} style={touched.phoneNumber && errors.phoneNumber ? { borderColor: '#ef4444' } : {}} name="phoneNumber" value={formData.phoneNumber} onChange={handleChange} onBlur={handleBlur} required />
-                {touched.phoneNumber && errors.phoneNumber && <div style={{color: '#ef4444', fontSize: '12px', marginTop: '4px'}}>{errors.phoneNumber}</div>}
+                <label>Phone Number <span style={{color: '#D92D20'}}>*</span></label>
+                <input type="text" className={`form-input ${touched.phoneNumber && errors.phoneNumber ? 'is-invalid' : ''}`} style={touched.phoneNumber && errors.phoneNumber ? { borderColor: '#D92D20' } : {}} name="phoneNumber" value={formData.phoneNumber} onChange={handleChange} onBlur={handleBlur} required />
+                {touched.phoneNumber && errors.phoneNumber && <div style={{color: '#D92D20', fontSize: '12px', marginTop: '4px'}}>{errors.phoneNumber}</div>}
               </div>
               <div className="form-group">
-                <label>Password {editMode ? '(Leave blank to keep current)' : <span style={{color: '#ef4444'}}>*</span>}</label>
+                <label>Password {editMode ? '(Leave blank to keep current)' : <span style={{color: '#D92D20'}}>*</span>}</label>
                 <div style={{ position: 'relative' }}>
-                  <input type={showPassword ? 'text' : 'password'} className={`form-input ${touched.password && errors.password ? 'is-invalid' : ''}`} style={{ width: '100%', paddingRight: '40px', ...(touched.password && errors.password ? { borderColor: '#ef4444' } : {}) }} name="password" value={formData.password} onChange={handleChange} onBlur={handleBlur} required={!editMode} minLength="8" />
+                  <input type={showPassword ? 'text' : 'password'} className={`form-input ${touched.password && errors.password ? 'is-invalid' : ''}`} style={{ width: '100%', paddingRight: '40px', ...(touched.password && errors.password ? { borderColor: '#D92D20' } : {}) }} name="password" value={formData.password} onChange={handleChange} onBlur={handleBlur} required={!editMode} minLength="8" />
                   <button type="button" onClick={() => setShowPassword(!showPassword)} style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', fontSize: '16px' }}>
                     {showPassword ? '🙈' : '👁️'}
                   </button>
                 </div>
-                {touched.password && errors.password && <div style={{color: '#ef4444', fontSize: '12px', marginTop: '4px'}}>{errors.password}</div>}
+                {touched.password && errors.password && <div style={{color: '#D92D20', fontSize: '12px', marginTop: '4px'}}>{errors.password}</div>}
                 {getPasswordStrength() && !errors.password && (
                   <div style={{ marginTop: '8px', fontSize: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <div style={{ flex: 1, height: '4px', backgroundColor: 'var(--border-color)', borderRadius: '2px', overflow: 'hidden' }}>
@@ -376,14 +376,14 @@ export default function AdminAddInstructor({ navigate, addToast, editMode, readO
                 )}
               </div>
               <div className="form-group">
-                <label>Confirm Password {editMode ? '' : <span style={{color: '#ef4444'}}>*</span>}</label>
+                <label>Confirm Password {editMode ? '' : <span style={{color: '#D92D20'}}>*</span>}</label>
                 <div style={{ position: 'relative' }}>
-                  <input type={showConfirmPassword ? 'text' : 'password'} className={`form-input ${touched.confirmPassword && errors.confirmPassword ? 'is-invalid' : ''}`} style={{ width: '100%', paddingRight: '40px', ...(touched.confirmPassword && errors.confirmPassword ? { borderColor: '#ef4444' } : {}) }} name="confirmPassword" value={formData.confirmPassword} onChange={handleChange} onBlur={handleBlur} required={!editMode && !!formData.password} minLength="8" />
+                  <input type={showConfirmPassword ? 'text' : 'password'} className={`form-input ${touched.confirmPassword && errors.confirmPassword ? 'is-invalid' : ''}`} style={{ width: '100%', paddingRight: '40px', ...(touched.confirmPassword && errors.confirmPassword ? { borderColor: '#D92D20' } : {}) }} name="confirmPassword" value={formData.confirmPassword} onChange={handleChange} onBlur={handleBlur} required={!editMode && !!formData.password} minLength="8" />
                   <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', fontSize: '16px' }}>
                     {showConfirmPassword ? '🙈' : '👁️'}
                   </button>
                 </div>
-                {touched.confirmPassword && errors.confirmPassword && <div style={{color: '#ef4444', fontSize: '12px', marginTop: '4px'}}>{errors.confirmPassword}</div>}
+                {touched.confirmPassword && errors.confirmPassword && <div style={{color: '#D92D20', fontSize: '12px', marginTop: '4px'}}>{errors.confirmPassword}</div>}
               </div>
             </div>
           </section>
@@ -394,23 +394,23 @@ export default function AdminAddInstructor({ navigate, addToast, editMode, readO
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
               <div className="form-group">
                 <label>Professional Title (e.g. Java Developer)</label>
-                <input type="text" className={`form-input ${touched.professionalTitle && errors.professionalTitle ? 'is-invalid' : ''}`} style={touched.professionalTitle && errors.professionalTitle ? { borderColor: '#ef4444' } : {}} name="professionalTitle" value={formData.professionalTitle} onChange={handleChange} onBlur={handleBlur} />
-                {touched.professionalTitle && errors.professionalTitle && <div style={{color: '#ef4444', fontSize: '12px', marginTop: '4px'}}>{errors.professionalTitle}</div>}
+                <input type="text" className={`form-input ${touched.professionalTitle && errors.professionalTitle ? 'is-invalid' : ''}`} style={touched.professionalTitle && errors.professionalTitle ? { borderColor: '#D92D20' } : {}} name="professionalTitle" value={formData.professionalTitle} onChange={handleChange} onBlur={handleBlur} />
+                {touched.professionalTitle && errors.professionalTitle && <div style={{color: '#D92D20', fontSize: '12px', marginTop: '4px'}}>{errors.professionalTitle}</div>}
               </div>
               <div className="form-group">
                 <label>Years of Experience</label>
-                <select className={`form-input ${touched.experienceYears && errors.experienceYears ? 'is-invalid' : ''}`} style={touched.experienceYears && errors.experienceYears ? { borderColor: '#ef4444' } : {}} name="experienceYears" value={formData.experienceYears} onChange={handleChange} onBlur={handleBlur}>
+                <select className={`form-input ${touched.experienceYears && errors.experienceYears ? 'is-invalid' : ''}`} style={touched.experienceYears && errors.experienceYears ? { borderColor: '#D92D20' } : {}} name="experienceYears" value={formData.experienceYears} onChange={handleChange} onBlur={handleBlur}>
                   <option value="0-1">0-1</option>
                   <option value="1-3">1-3</option>
                   <option value="3-5">3-5</option>
                   <option value="5-10">5-10</option>
                   <option value="10+">10+</option>
                 </select>
-                {touched.experienceYears && errors.experienceYears && <div style={{color: '#ef4444', fontSize: '12px', marginTop: '4px'}}>{errors.experienceYears}</div>}
+                {touched.experienceYears && errors.experienceYears && <div style={{color: '#D92D20', fontSize: '12px', marginTop: '4px'}}>{errors.experienceYears}</div>}
               </div>
               <div className="form-group">
                 <label>Highest Qualification</label>
-                <select className={`form-input ${touched.highestQualification && errors.highestQualification ? 'is-invalid' : ''}`} style={touched.highestQualification && errors.highestQualification ? { borderColor: '#ef4444' } : {}} name="highestQualification" value={formData.highestQualification} onChange={handleChange} onBlur={handleBlur}>
+                <select className={`form-input ${touched.highestQualification && errors.highestQualification ? 'is-invalid' : ''}`} style={touched.highestQualification && errors.highestQualification ? { borderColor: '#D92D20' } : {}} name="highestQualification" value={formData.highestQualification} onChange={handleChange} onBlur={handleBlur}>
                   <option value="Diploma">Diploma</option>
                   <option value="Bachelor's Degree">Bachelor's Degree</option>
                   <option value="Master's Degree">Master's Degree</option>
@@ -420,17 +420,17 @@ export default function AdminAddInstructor({ navigate, addToast, editMode, readO
                   <option value="PhD">PhD</option>
                   <option value="Other">Other</option>
                 </select>
-                {touched.highestQualification && errors.highestQualification && <div style={{color: '#ef4444', fontSize: '12px', marginTop: '4px'}}>{errors.highestQualification}</div>}
+                {touched.highestQualification && errors.highestQualification && <div style={{color: '#D92D20', fontSize: '12px', marginTop: '4px'}}>{errors.highestQualification}</div>}
               </div>
               <div className="form-group">
                 <label>LinkedIn / Portfolio URL</label>
-                <input type="url" className={`form-input ${touched.portfolioUrl && errors.portfolioUrl ? 'is-invalid' : ''}`} style={touched.portfolioUrl && errors.portfolioUrl ? { borderColor: '#ef4444' } : {}} name="portfolioUrl" value={formData.portfolioUrl} onChange={handleChange} onBlur={handleBlur} />
-                {touched.portfolioUrl && errors.portfolioUrl && <div style={{color: '#ef4444', fontSize: '12px', marginTop: '4px'}}>{errors.portfolioUrl}</div>}
+                <input type="url" className={`form-input ${touched.portfolioUrl && errors.portfolioUrl ? 'is-invalid' : ''}`} style={touched.portfolioUrl && errors.portfolioUrl ? { borderColor: '#D92D20' } : {}} name="portfolioUrl" value={formData.portfolioUrl} onChange={handleChange} onBlur={handleBlur} />
+                {touched.portfolioUrl && errors.portfolioUrl && <div style={{color: '#D92D20', fontSize: '12px', marginTop: '4px'}}>{errors.portfolioUrl}</div>}
               </div>
               <div className="form-group" style={{ gridColumn: '1 / -1' }}>
                 <label>Skills / Expertise (Comma-separated)</label>
-                <input type="text" className={`form-input ${touched.skills && errors.skills ? 'is-invalid' : ''}`} style={touched.skills && errors.skills ? { borderColor: '#ef4444' } : {}} name="skills" value={formData.skills} onChange={handleChange} onBlur={handleBlur} placeholder="e.g. React, Node.js, Python" />
-                {touched.skills && errors.skills && <div style={{color: '#ef4444', fontSize: '12px', marginTop: '4px'}}>{errors.skills}</div>}
+                <input type="text" className={`form-input ${touched.skills && errors.skills ? 'is-invalid' : ''}`} style={touched.skills && errors.skills ? { borderColor: '#D92D20' } : {}} name="skills" value={formData.skills} onChange={handleChange} onBlur={handleBlur} placeholder="e.g. React, Node.js, Python" />
+                {touched.skills && errors.skills && <div style={{color: '#D92D20', fontSize: '12px', marginTop: '4px'}}>{errors.skills}</div>}
               </div>
             </div>
           </section>
@@ -441,30 +441,30 @@ export default function AdminAddInstructor({ navigate, addToast, editMode, readO
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
               <div className="form-group">
                 <label>Government ID Number</label>
-                <input type="text" className={`form-input ${touched.governmentId && errors.governmentId ? 'is-invalid' : ''}`} style={touched.governmentId && errors.governmentId ? { borderColor: '#ef4444' } : {}} name="governmentId" value={formData.governmentId} onChange={handleChange} onBlur={handleBlur} placeholder="Optional for dev" />
-                {touched.governmentId && errors.governmentId && <div style={{color: '#ef4444', fontSize: '12px', marginTop: '4px'}}>{errors.governmentId}</div>}
+                <input type="text" className={`form-input ${touched.governmentId && errors.governmentId ? 'is-invalid' : ''}`} style={touched.governmentId && errors.governmentId ? { borderColor: '#D92D20' } : {}} name="governmentId" value={formData.governmentId} onChange={handleChange} onBlur={handleBlur} placeholder="Optional for dev" />
+                {touched.governmentId && errors.governmentId && <div style={{color: '#D92D20', fontSize: '12px', marginTop: '4px'}}>{errors.governmentId}</div>}
               </div>
               <div className="form-group">
                 <label>Resume/CV (URL or Upload PDF/DOC)</label>
                 <div style={{ display: 'flex', gap: '8px' }}>
-                  <input type="text" className={`form-input ${touched.resumeUrl && errors.resumeUrl ? 'is-invalid' : ''}`} style={{ flex: 1, ...(touched.resumeUrl && errors.resumeUrl ? { borderColor: '#ef4444' } : {}) }} name="resumeUrl" value={formData.resumeUrl} onChange={handleChange} onBlur={handleBlur} placeholder="https://..." />
+                  <input type="text" className={`form-input ${touched.resumeUrl && errors.resumeUrl ? 'is-invalid' : ''}`} style={{ flex: 1, ...(touched.resumeUrl && errors.resumeUrl ? { borderColor: '#D92D20' } : {}) }} name="resumeUrl" value={formData.resumeUrl} onChange={handleChange} onBlur={handleBlur} placeholder="https://..." />
                   <label className="btn btn-secondary btn-sm" style={{ cursor: 'pointer', margin: 0, display: 'flex', alignItems: 'center' }}>
                     Upload
                     <input type="file" accept=".pdf,.doc,.docx" style={{ display: 'none' }} onChange={(e) => handleFileUpload(e, 'resumeUrl')} />
                   </label>
                 </div>
-                {touched.resumeUrl && errors.resumeUrl && <div style={{color: '#ef4444', fontSize: '12px', marginTop: '4px'}}>{errors.resumeUrl}</div>}
+                {touched.resumeUrl && errors.resumeUrl && <div style={{color: '#D92D20', fontSize: '12px', marginTop: '4px'}}>{errors.resumeUrl}</div>}
               </div>
               <div className="form-group" style={{ gridColumn: '1 / -1' }}>
                 <label>Profile Photo (URL or Upload Image)</label>
                 <div style={{ display: 'flex', gap: '8px' }}>
-                  <input type="text" className={`form-input ${touched.thumbnailUrl && errors.thumbnailUrl ? 'is-invalid' : ''}`} style={{ flex: 1, ...(touched.thumbnailUrl && errors.thumbnailUrl ? { borderColor: '#ef4444' } : {}) }} name="thumbnailUrl" value={formData.thumbnailUrl} onChange={handleChange} onBlur={handleBlur} placeholder="https://..." />
+                  <input type="text" className={`form-input ${touched.thumbnailUrl && errors.thumbnailUrl ? 'is-invalid' : ''}`} style={{ flex: 1, ...(touched.thumbnailUrl && errors.thumbnailUrl ? { borderColor: '#D92D20' } : {}) }} name="thumbnailUrl" value={formData.thumbnailUrl} onChange={handleChange} onBlur={handleBlur} placeholder="https://..." />
                   <label className="btn btn-secondary btn-sm" style={{ cursor: 'pointer', margin: 0, display: 'flex', alignItems: 'center' }}>
                     Upload
                     <input type="file" accept="image/*" style={{ display: 'none' }} onChange={(e) => handleFileUpload(e, 'thumbnailUrl')} />
                   </label>
                 </div>
-                {touched.thumbnailUrl && errors.thumbnailUrl && <div style={{color: '#ef4444', fontSize: '12px', marginTop: '4px'}}>{errors.thumbnailUrl}</div>}
+                {touched.thumbnailUrl && errors.thumbnailUrl && <div style={{color: '#D92D20', fontSize: '12px', marginTop: '4px'}}>{errors.thumbnailUrl}</div>}
               </div>
             </div>
           </section>
@@ -491,11 +491,11 @@ export default function AdminAddInstructor({ navigate, addToast, editMode, readO
               </div>
               <div className="form-group" style={{ gridColumn: '1 / -1' }}>
                 <label>Short Bio / About Me</label>
-                <textarea className={`form-input ${touched.bio && errors.bio ? 'is-invalid' : ''}`} style={{ height: '100px', resize: 'vertical', ...(touched.bio && errors.bio ? { borderColor: '#ef4444' } : {}) }} name="bio" value={formData.bio} onChange={handleChange} onBlur={handleBlur} placeholder="Tell us about yourself..." maxLength="300" />
+                <textarea className={`form-input ${touched.bio && errors.bio ? 'is-invalid' : ''}`} style={{ height: '100px', resize: 'vertical', ...(touched.bio && errors.bio ? { borderColor: '#D92D20' } : {}) }} name="bio" value={formData.bio} onChange={handleChange} onBlur={handleBlur} placeholder="Tell us about yourself..." maxLength="300" />
                 <div style={{ textAlign: 'right', fontSize: '12px', color: 'var(--text-muted)', marginTop: '4px' }}>
                   {formData.bio ? formData.bio.length : 0}/300
                 </div>
-                {touched.bio && errors.bio && <div style={{color: '#ef4444', fontSize: '12px', marginTop: '4px'}}>{errors.bio}</div>}
+                {touched.bio && errors.bio && <div style={{color: '#D92D20', fontSize: '12px', marginTop: '4px'}}>{errors.bio}</div>}
               </div>
             </div>
           </section>
@@ -506,7 +506,7 @@ export default function AdminAddInstructor({ navigate, addToast, editMode, readO
             <div className="form-group">
               <label style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', cursor: 'pointer', fontWeight: 'normal' }}>
                 <input type="checkbox" name="agreedToTerms" checked={formData.agreedToTerms} onChange={handleChange} style={{ marginTop: '4px' }} disabled={editMode} />
-                <span>I agree to the instructor terms and conditions and confirm that the information provided is correct. <span style={{color: '#ef4444'}}>*</span></span>
+                <span>I agree to the instructor terms and conditions and confirm that the information provided is correct. <span style={{color: '#D92D20'}}>*</span></span>
               </label>
             </div>
           </section>

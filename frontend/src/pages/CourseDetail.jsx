@@ -250,7 +250,7 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
           email: user?.email,
         },
         theme: {
-          color: "#3b82f6"
+          color: "#006EF5"
         }
       };
       const rzp = new window.Razorpay(options);
@@ -275,7 +275,7 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
     <div>
       {/* Guest Back Button (only shown if not in dashboard shell) */}
       {!user && (
-        <div style={{ padding: '20px 40px', background: 'var(--bg-elevated)', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+        <div style={{ padding: '20px 40px', background: 'var(--bg-elevated)', borderBottom: '1px solid rgba(66, 87, 138, 0.12)' }}>
           <button className="btn btn-secondary btn-sm" onClick={() => { window.location.href = '/'; }}>
             ← Back to Catalog
           </button>
@@ -300,7 +300,7 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
           <p className="text-muted" style={{ fontSize: '14px', margin: 0 }}>{course.subtitle}</p>
         </div>
 
-        <div style={{ flex: '1', minWidth: '300px', padding: '16px', background: 'rgba(0,0,0,0.2)', borderRadius: '8px', border: '1px solid var(--glass-border)' }}>
+        <div style={{ flex: '1', minWidth: '300px', padding: '16px', background: '#F8F8F8', borderRadius: '8px', border: '1px solid var(--glass-border)' }}>
           <h3 style={{ fontSize: '14px', fontWeight: 'bold', marginBottom: '8px', color: 'var(--text-secondary)' }}>About this Course</h3>
           <p style={{ fontSize: '13px', lineHeight: '1.6', color: 'var(--text-muted)', margin: 0 }}>{course.description || 'No description provided.'}</p>
         </div>
@@ -400,7 +400,7 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
                           {lesson.description}
                         </p>
                       )}
-                      {lesson.videoUrl && <span className="text-xs text-muted" style={{ display: 'inline-block', background: 'rgba(255,255,255,0.05)', padding: '4px 10px', borderRadius: '12px' }}>📹 Video Included</span>}
+                      {lesson.videoUrl && <span className="text-xs text-muted" style={{ display: 'inline-block', background: 'rgba(66, 87, 138, 0.12)', padding: '4px 10px', borderRadius: '12px' }}>📹 Video Included</span>}
                     </div>
                     <div className="flex gap-2">
                       {isInstructor && (
@@ -504,7 +504,7 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
                         onMouseLeave={() => setHoverStars(0)}
                         onClick={() => setSelectedStars(star)}
                         style={{
-                          color: (hoverStars || selectedStars) >= star ? '#f59e0b' : 'rgba(255,255,255,0.2)',
+                          color: (hoverStars || selectedStars) >= star ? '#f59e0b' : 'rgba(66, 87, 138, 0.22)',
                           transition: 'transform 0.15s ease, color 0.15s ease',
                           transform: (hoverStars || selectedStars) >= star ? 'scale(1.15)' : 'scale(1)'
                         }}
@@ -583,7 +583,7 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
                         width: '36px',
                         height: '36px',
                         borderRadius: '50%',
-                        background: 'linear-gradient(135deg, #6366f1 0%, #3b82f6 100%)',
+                        background: 'linear-gradient(135deg, #FF3D00 0%, #006EF5 100%)',
                         color: '#fff',
                         display: 'flex',
                         alignItems: 'center',
@@ -620,7 +620,7 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
                           style={{
                             background: 'none',
                             border: 'none',
-                            color: '#ef4444',
+                            color: '#D92D20',
                             cursor: 'pointer',
                             fontSize: '13px',
                             opacity: 0.8

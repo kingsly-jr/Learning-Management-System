@@ -623,7 +623,7 @@ export default function LandingPage({ login, addToast, publicTab, setPublicTab, 
                     { q: 'Can I register as an instructor?', a: 'Yes! Instructors must register from the dedicated /instructor portal, where they can build courses, quizzes, and grade students.' },
                     { q: 'Is there a fee for getting a certificate?', a: 'No, certificate generation is free upon scoring 100% progress on all course lessons, assignments, and quizzes.' }
                   ].map((faq, idx) => (
-                    <div key={idx} className={`faq-item ${activeFaq === idx ? 'active' : ''}`} style={{ border: '1px solid var(--glass-border)', borderRadius: '12px', padding: '20px 24px', marginBottom: '16px', background: 'rgba(255,255,255,0.02)' }}>
+                    <div key={idx} className={`faq-item ${activeFaq === idx ? 'active' : ''}`} style={{ border: '1px solid var(--glass-border)', borderRadius: '12px', padding: '20px 24px', marginBottom: '16px', background: 'rgba(21, 25, 30, 0.03)' }}>
                       <button className="faq-header" onClick={() => toggleFaq(idx)} style={{ width: '100%', background: 'none', border: 'none', color: 'var(--text-primary)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '16px', fontWeight: 'bold', cursor: 'pointer', textAlign: 'left', padding: 0 }}>
                         <span>{faq.q}</span>
                         <span>{activeFaq === idx ? '▼' : '▶'}</span>
@@ -728,7 +728,7 @@ export default function LandingPage({ login, addToast, publicTab, setPublicTab, 
       </main>
 
       {/* Footer */}
-      <footer style={{ background: '#060608', borderTop: '1px solid var(--glass-border)', padding: '80px 24px 40px', color: 'var(--text-secondary)' }}>
+      <footer style={{ background: '#F8F8F8', borderTop: '1px solid var(--glass-border)', padding: '80px 24px 40px', color: 'var(--text-secondary)' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1.5fr 1fr 1fr 1.2fr', gap: '40px' }} id="footer-grid">
           <div>
             <a href="#" className="public-logo" onClick={() => switchPublicTab('home')} style={{ marginBottom: '20px', display: 'inline-block' }}>
@@ -803,13 +803,13 @@ export default function LandingPage({ login, addToast, publicTab, setPublicTab, 
           </div>
         </div>
 
-        <div style={{ maxWidth: '1200px', margin: '40px auto 0', borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: '20px', textAlign: 'center', fontSize: '12px', color: 'var(--text-muted)' }}>
+        <div style={{ maxWidth: '1200px', margin: '40px auto 0', borderTop: '1px solid rgba(66, 87, 138, 0.12)', paddingTop: '20px', textAlign: 'center', fontSize: '12px', color: 'var(--text-muted)' }}>
           © 2026 LearnSphere. All rights reserved.
         </div>
       </footer>
 
       {/* Floating Buttons */}
-      <button className="back-to-top visible" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} style={{ color: '#000' }}>▲</button>
+      <button className="back-to-top visible" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} style={{ color: '#FFFFFF' }}>▲</button>
       <button className="chat-support-btn" onClick={() => addToast('Chat support is offline. Email us at support@learnsphere.com', 'info')}>
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>

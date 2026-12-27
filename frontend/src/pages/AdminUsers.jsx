@@ -552,7 +552,7 @@ export default function AdminUsers({ filterRole, navigate, addToast }) {
                           <td className="text-sm text-muted">{formattedDate}</td>
                           <td>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                              <div className="progress-bar" style={{ flex: 1, height: '6px', background: 'rgba(255,255,255,0.08)', borderRadius: '3px', overflow: 'hidden' }}>
+                              <div className="progress-bar" style={{ flex: 1, height: '6px', background: 'rgba(66, 87, 138, 0.12)', borderRadius: '3px', overflow: 'hidden' }}>
                                 <div className="progress-fill" style={{ width: `${progress}%`, height: '100%', background: 'var(--grad-primary)', borderRadius: '3px' }}></div>
                               </div>
                               <span className="font-bold text-sm" style={{ minWidth: '35px', textAlign: 'right' }}>{Math.round(progress)}%</span>

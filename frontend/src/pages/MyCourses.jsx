@@ -215,7 +215,7 @@ export default function MyCourses({ view, course, navigate, addToast }) {
                       <td className="text-sm text-muted">{formattedDate}</td>
                       <td>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                          <div className="progress-bar" style={{ flex: 1, height: '8px', background: 'rgba(255,255,255,0.08)', borderRadius: '4px', overflow: 'hidden' }}>
+                          <div className="progress-bar" style={{ flex: 1, height: '8px', background: 'rgba(66, 87, 138, 0.12)', borderRadius: '4px', overflow: 'hidden' }}>
                             <div className="progress-fill" style={{ width: `${progress}%`, height: '100%', background: 'var(--grad-primary)', borderRadius: '4px' }}></div>
                           </div>
                           <span className="font-bold text-sm" style={{ minWidth: '45px', textAlign: 'right' }}>{Math.round(progress)}%</span>
