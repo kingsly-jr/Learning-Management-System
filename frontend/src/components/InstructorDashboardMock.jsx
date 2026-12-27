@@ -16,13 +16,13 @@ export default function InstructorDashboardMock({ user, dashboardData, myCourses
       return;
     }
     try {
-      const urgencyTag = feedbackUrgency === 'URGENT' ? ' 🚨 [URGENT]' : '';
+      const urgencyTag = feedbackUrgency === 'URGENT' ? ' [URGENT]' : '';
       const fullMessage = `[${feedbackCategory}]${urgencyTag} ${feedbackContent}`;
       await apiFetch('/feedbacks', {
         method: 'POST',
         body: JSON.stringify({ content: fullMessage })
       });
-      if (addToast) addToast('Message sent to Admin successfully! 📩', 'success');
+      if (addToast) addToast('Message sent to Admin successfully! ', 'success');
       else alert('Message sent to Admin successfully!');
       setShowFeedbackModal(false);
       setFeedbackContent('');
@@ -116,7 +116,7 @@ export default function InstructorDashboardMock({ user, dashboardData, myCourses
           onMouseEnter={e => e.currentTarget.style.background = 'rgba(59,130,246,0.25)'}
           onMouseLeave={e => e.currentTarget.style.background = 'rgba(59,130,246,0.15)'}
         >
-          📩 Message Admin / Report
+          Message Admin / Report
         </button>
       </div>
 
@@ -124,7 +124,7 @@ export default function InstructorDashboardMock({ user, dashboardData, myCourses
       {announcements.length > 0 && (
         <div style={{ background: 'var(--bg-secondary)', borderRadius: 'var(--radius-lg)', padding: '24px', border: '1px solid rgba(99,102,241,0.3)' }}>
           <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px', color: '#FF3D00' }}>
-            📢 Official Admin Announcements
+            Official Admin Announcements
           </h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {announcements.map(a => (
@@ -143,37 +143,37 @@ export default function InstructorDashboardMock({ user, dashboardData, myCourses
       {/* ─── QUICK STATS ─── */}
       <div className="stats-grid">
         <div className="stat-card" onClick={() => navigate('my-courses')} style={{ cursor: 'pointer', background: 'linear-gradient(135deg, rgba(59,130,246,0.1), rgba(37,99,235,0.05))', border: '1px solid rgba(59,130,246,0.2)' }}>
-          <div className="stat-icon">📚</div>
+          <div className="stat-icon"></div>
           <div className="stat-value">{stats?.totalCourses || 0}</div>
           <div className="stat-label">Published Courses</div>
         </div>
         <div className="stat-card" onClick={() => navigate('instructor-students')} style={{ cursor: 'pointer', background: 'linear-gradient(135deg, rgba(34,197,94,0.1), rgba(22,163,74,0.05))', border: '1px solid rgba(34,197,94,0.2)' }}>
-          <div className="stat-icon">👥</div>
+          <div className="stat-icon"></div>
           <div className="stat-value">{stats?.totalEnrollments || 0}</div>
           <div className="stat-label">Total Enrollments</div>
         </div>
         <div className="stat-card" style={{ background: 'linear-gradient(135deg, rgba(168,85,247,0.1), rgba(147,51,234,0.05))', border: '1px solid rgba(168,85,247,0.2)' }}>
-          <div className="stat-icon">📈</div>
+          <div className="stat-icon"></div>
           <div className="stat-value">₹{(stats?.totalEarnings || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
           <div className="stat-label">Total Earnings</div>
         </div>
         <div className="stat-card" style={{ background: 'linear-gradient(135deg, rgba(16,185,129,0.1), rgba(5,150,105,0.05))', border: '1px solid rgba(16,185,129,0.2)' }}>
-          <div className="stat-icon">🌟</div>
+          <div className="stat-icon"></div>
           <div className="stat-value">₹{(stats?.todayEarnings || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
           <div className="stat-label">Today's Earnings</div>
         </div>
         <div className="stat-card" style={{ background: 'linear-gradient(135deg, rgba(14,165,233,0.1), rgba(2,132,199,0.05))', border: '1px solid rgba(14,165,233,0.2)' }}>
-          <div className="stat-icon">📅</div>
+          <div className="stat-icon"></div>
           <div className="stat-value">₹{(stats?.monthlyEarnings || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
           <div className="stat-label">Monthly Earnings</div>
         </div>
         <div className="stat-card" onClick={() => document.getElementById('needs-grading')?.scrollIntoView({ behavior: 'smooth' })} style={{ cursor: 'pointer', background: 'linear-gradient(135deg, rgba(234,179,8,0.1), rgba(202,138,4,0.05))', border: '1px solid rgba(234,179,8,0.2)' }}>
-          <div className="stat-icon">📝</div>
+          <div className="stat-icon"></div>
           <div className="stat-value">{pendingGrading?.length || 0}</div>
           <div className="stat-label">Pending Grading</div>
         </div>
         <div className="stat-card" onClick={() => { navigate('my-courses'); addToast('Check your courses to answer student questions', 'info'); }} style={{ cursor: 'pointer', background: 'linear-gradient(135deg, rgba(239,68,68,0.1), rgba(220,38,38,0.05))', border: '1px solid rgba(239,68,68,0.2)' }}>
-          <div className="stat-icon" style={{ animation: (stats?.unansweredQuestions || 0) > 0 ? 'pulse 2s infinite' : 'none' }}>💬</div>
+          <div className="stat-icon" style={{ animation: (stats?.unansweredQuestions || 0) > 0 ? 'pulse 2s infinite' : 'none' }}></div>
           <div className="stat-value" style={{ color: (stats?.unansweredQuestions || 0) > 0 ? '#D92D20' : 'inherit' }}>{stats?.unansweredQuestions || 0}</div>
           <div className="stat-label">Unanswered Questions</div>
         </div>
@@ -186,7 +186,7 @@ export default function InstructorDashboardMock({ user, dashboardData, myCourses
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
             <h3 style={{ fontSize: '18px', fontWeight: 'bold' }}>Upcoming Live Classes</h3>
             <button className="btn btn-primary btn-sm" onClick={() => setShowLiveClassForm(!showLiveClassForm)}>
-              {showLiveClassForm ? 'Cancel' : '➕ Schedule'}
+              {showLiveClassForm ? 'Cancel' : 'Schedule'}
             </button>
           </div>
 
@@ -246,8 +246,7 @@ export default function InstructorDashboardMock({ user, dashboardData, myCourses
                   <div style={{ display: 'flex', gap: '8px' }}>
                     <a href={lc.zoomLink} target="_blank" rel="noreferrer" className="btn btn-secondary btn-sm">Host</a>
                     <button onClick={() => setClassToDelete(lc.id)} className="btn btn-secondary btn-sm" style={{ padding: '4px 8px', borderColor: 'rgba(239,68,68,0.2)', color: '#D92D20' }} title="Delete Class">
-                      🗑️
-                    </button>
+                                          </button>
                   </div>
                 </div>
               ))
@@ -332,8 +331,8 @@ export default function InstructorDashboardMock({ user, dashboardData, myCourses
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 style={{ margin: 0, fontSize: '20px', fontWeight: 'bold' }}>📩 Send Message / Report to Admin</h3>
-              <button onClick={() => setShowFeedbackModal(false)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', fontSize: '20px', cursor: 'pointer' }}>✕</button>
+              <h3 style={{ margin: 0, fontSize: '20px', fontWeight: 'bold' }}>Send Message / Report to Admin</h3>
+              <button onClick={() => setShowFeedbackModal(false)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', fontSize: '20px', cursor: 'pointer' }}></button>
             </div>
             
             <p style={{ color: 'var(--text-muted)', fontSize: '14px', margin: 0 }}>
@@ -353,10 +352,10 @@ export default function InstructorDashboardMock({ user, dashboardData, myCourses
                   value={feedbackCategory}
                   onChange={e => setFeedbackCategory(e.target.value)}
                 >
-                  <option value="General Question" style={{ background: '#FFFFFF', color: '#15191E' }}>📌 General Question</option>
-                  <option value="Technical Issue" style={{ background: '#FFFFFF', color: '#15191E' }}>⚠️ Technical Issue / Bug Report</option>
-                  <option value="Payout Inquiry" style={{ background: '#FFFFFF', color: '#15191E' }}>💳 Payout / Earnings Inquiry</option>
-                  <option value="Others" style={{ background: '#FFFFFF', color: '#15191E' }}>📁 Others / Custom Report</option>
+                  <option value="General Question" style={{ background: '#FFFFFF', color: '#15191E' }}>General Question</option>
+                  <option value="Technical Issue" style={{ background: '#FFFFFF', color: '#15191E' }}>Technical Issue / Bug Report</option>
+                  <option value="Payout Inquiry" style={{ background: '#FFFFFF', color: '#15191E' }}>Payout / Earnings Inquiry</option>
+                  <option value="Others" style={{ background: '#FFFFFF', color: '#15191E' }}>Others / Custom Report</option>
                 </select>
               </div>
 
@@ -373,7 +372,7 @@ export default function InstructorDashboardMock({ user, dashboardData, myCourses
                   onChange={e => setFeedbackUrgency(e.target.value)}
                 >
                   <option value="NORMAL" style={{ background: '#FFFFFF', color: '#15191E' }}>🟢 Normal Priority</option>
-                  <option value="URGENT" style={{ background: '#FFFFFF', color: '#15191E' }}>🚨 Urgent (Requires Immediate Attention)</option>
+                  <option value="URGENT" style={{ background: '#FFFFFF', color: '#15191E' }}>Urgent (Requires Immediate Attention)</option>
                 </select>
               </div>
 
@@ -395,7 +394,7 @@ export default function InstructorDashboardMock({ user, dashboardData, myCourses
 
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', marginTop: '8px' }}>
               <button onClick={() => setShowFeedbackModal(false)} className="btn btn-secondary" style={{ padding: '10px 20px' }}>Cancel</button>
-              <button onClick={submitFeedback} className="btn btn-primary" style={{ padding: '10px 24px' }}>📩 Send Message</button>
+              <button onClick={submitFeedback} className="btn btn-primary" style={{ padding: '10px 24px' }}>Send Message</button>
             </div>
           </div>
         </div>

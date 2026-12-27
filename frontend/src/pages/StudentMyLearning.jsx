@@ -47,7 +47,7 @@ export default function StudentMyLearning({ user, navigate, addToast }) {
 
       {courses.length === 0 ? (
         <div className="empty-state" style={{ textAlign: 'center', padding: '60px 20px' }}>
-          <div style={{ fontSize: '48px', marginBottom: '16px' }}>📚</div>
+          <div style={{ fontSize: '48px', marginBottom: '16px' }}></div>
           <h3 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '8px' }}>No Courses Yet</h3>
           <p style={{ color: 'var(--text-muted)', marginBottom: '24px' }}>You haven't enrolled in any courses yet. Explore the catalog to get started!</p>
           <button className="btn btn-primary" onClick={() => navigate('catalog')}>Browse Course Catalog</button>
@@ -61,19 +61,19 @@ export default function StudentMyLearning({ user, navigate, addToast }) {
             return (
               <div key={c.id} className="course-card" style={{ cursor: 'pointer' }} onClick={() => navigate('course-detail', { courseId: c.id })}>
                 <div className="course-thumb">
-                  {c.thumbnailUrl ? <img src={c.thumbnailUrl} alt={c.title} /> : <div className="course-thumb-placeholder">📖</div>}
+                  {c.thumbnailUrl ? <img src={c.thumbnailUrl} alt={c.title} /> : <div className="course-thumb-placeholder"></div>}
                   <span
                     className={`course-badge ${isCompleted ? 'badge-published' : 'badge-draft'}`}
                     style={{ position: 'absolute', top: '10px', right: '10px', fontSize: '11px', fontWeight: '600', padding: '3px 10px', borderRadius: '20px', textTransform: 'uppercase' }}
                   >
-                    {isCompleted ? '✅ Completed' : 'In Progress'}
+                    {isCompleted ? 'Completed' : 'In Progress'}
                   </span>
                 </div>
                 <div className="course-body">
                   <div className="course-category">{c.categoryName || 'Uncategorized'}</div>
                   <div className="course-title">{c.title}</div>
                   <div className="course-instructor" style={{ fontSize: '13px', color: 'var(--text-muted)', marginBottom: '12px' }}>
-                    👨‍🏫 {c.instructorName || 'Unknown Instructor'}
+                    {c.instructorName || 'Unknown Instructor'}
                   </div>
 
                   {/* Progress Bar */}
@@ -98,7 +98,7 @@ export default function StudentMyLearning({ user, navigate, addToast }) {
                     style={{ marginBottom: isCompleted ? '8px' : '0' }}
                     onClick={(e) => { e.stopPropagation(); navigate('course-detail', { courseId: c.courseId || c.id }); }}
                   >
-                    {isCompleted ? '🏅 Review Course' : '▶ Continue Learning'}
+                    {isCompleted ? 'Review Course' : '▶ Continue Learning'}
                   </button>
 
                   {isCompleted && (
@@ -115,7 +115,7 @@ export default function StudentMyLearning({ user, navigate, addToast }) {
                         setCertEnrollment(c);
                       }}
                     >
-                      🎓 Download Certificate
+                      Download Certificate
                     </button>
                   )}
                 </div>

@@ -34,7 +34,7 @@ export default function PublicRegister({ navigate, addToast, setAuthTab, setShow
   return (
     <div className="public-register-page" style={{ paddingTop: '80px', paddingBottom: '40px', background: 'var(--bg-color)', minHeight: '100vh' }}>
       <div style={{ textAlign: 'center', marginBottom: '30px' }}>
-        <h2 style={{ fontSize: '2.5rem', marginBottom: '10px' }}>Join LearnSphere</h2>
+        <h2 style={{ fontSize: '2.5rem', marginBottom: '10px' }}>Join Skillora</h2>
         <p style={{ color: 'var(--text-muted)' }}>Start your learning journey today</p>
       </div>
 

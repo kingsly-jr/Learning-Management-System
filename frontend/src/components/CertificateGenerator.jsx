@@ -122,7 +122,7 @@ export default function CertificateGenerator({ enrollment, user, onClose }) {
           <strong style={{ color: '#c8960c' }}>"{courseTitle}"</strong>{' '}in<br />
           the{' '}
           <strong style={{ color: '#c8960c' }}>"{categoryName}"</strong>{' '}
-          category on LearnSphere.<br />
+          category on Skillora.<br />
           Issued on{' '}
           <strong style={{ color: '#c8960c' }}>{completedAt}</strong>.
         </div>

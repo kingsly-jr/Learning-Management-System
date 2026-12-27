@@ -1,8 +1,8 @@
-# Product Requirements Document (PRD) — LearnSphere LMS
+# Product Requirements Document (PRD) — Skillora LMS
 
 ## 1. Product Introduction
 
-LearnSphere LMS is a multi-role online learning platform supporting course publishing, structured learning content, assessments, live sessions, Razorpay payments, verifiable certificates, community discussions, and administrative analytics.
+Skillora LMS is a multi-role online learning platform supporting course publishing, structured learning content, assessments, live sessions, Razorpay payments, verifiable certificates, community discussions, and administrative analytics.
 
 ## 2. Product Vision
 

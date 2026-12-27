@@ -40,7 +40,7 @@ export default function AdminAnnouncements({ navigate, addToast }) {
         method: 'POST',
         body: JSON.stringify(form)
       });
-      if (addToast) addToast('📢 Announcement broadcasted successfully!', 'success');
+      if (addToast) addToast('Announcement broadcasted successfully!', 'success');
       setShowModal(false);
       setForm({ title: '', content: '', targetAudience: activeTab });
       loadAnnouncements();
@@ -78,7 +78,7 @@ export default function AdminAnnouncements({ navigate, addToast }) {
           >
             ← Back to Dashboard
           </button>
-          <h1 style={{ fontSize: '28px', fontWeight: 'bold' }}>📢 Broadcast Announcements</h1>
+          <h1 style={{ fontSize: '28px', fontWeight: 'bold' }}>Broadcast Announcements</h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '14px', marginTop: '4px' }}>
             Send platform-wide notices to Instructors and Students.
           </p>
@@ -92,7 +92,7 @@ export default function AdminAnnouncements({ navigate, addToast }) {
           }}
           style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 20px' }}
         >
-          ➕ Post Announcement
+          Post Announcement
         </button>
       </div>
 
@@ -103,7 +103,7 @@ export default function AdminAnnouncements({ navigate, addToast }) {
           onClick={() => setActiveTab('INSTRUCTORS')}
           style={{ borderRadius: '20px', padding: '8px 20px', fontSize: '14px' }}
         >
-          👨‍🏫 Instructor Announcements ({announcements.filter(a => a.targetAudience === 'INSTRUCTORS' || a.targetAudience === 'ALL').length})
+          Instructor Announcements ({announcements.filter(a => a.targetAudience === 'INSTRUCTORS' || a.targetAudience === 'ALL').length})
         </button>
 
         <button
@@ -111,7 +111,7 @@ export default function AdminAnnouncements({ navigate, addToast }) {
           onClick={() => setActiveTab('STUDENTS')}
           style={{ borderRadius: '20px', padding: '8px 20px', fontSize: '14px' }}
         >
-          🎓 Student Announcements ({announcements.filter(a => a.targetAudience === 'STUDENTS' || a.targetAudience === 'ALL').length})
+          Student Announcements ({announcements.filter(a => a.targetAudience === 'STUDENTS' || a.targetAudience === 'ALL').length})
         </button>
 
         <button
@@ -119,7 +119,7 @@ export default function AdminAnnouncements({ navigate, addToast }) {
           onClick={() => setActiveTab('ALL')}
           style={{ borderRadius: '20px', padding: '8px 20px', fontSize: '14px' }}
         >
-          🌐 All Broadcasts ({announcements.length})
+          All Broadcasts ({announcements.length})
         </button>
       </div>
 
@@ -128,7 +128,7 @@ export default function AdminAnnouncements({ navigate, addToast }) {
         <div className="loading-overlay" style={{ height: '200px' }}><div className="spinner"></div></div>
       ) : filtered.length === 0 ? (
         <div className="empty-state" style={{ background: 'var(--bg-secondary)', borderRadius: 'var(--radius-lg)', padding: '40px' }}>
-          <div style={{ fontSize: '40px', marginBottom: '12px' }}>📭</div>
+          <div style={{ fontSize: '40px', marginBottom: '12px' }}></div>
           <h3>No Announcements Found</h3>
           <p style={{ color: 'var(--text-muted)' }}>
             There are no announcements for {activeTab === 'INSTRUCTORS' ? 'Instructors' : activeTab === 'STUDENTS' ? 'Students' : 'any target group'}.
@@ -163,7 +163,7 @@ export default function AdminAnnouncements({ navigate, addToast }) {
                       textTransform: 'uppercase'
                     }}
                   >
-                    {a.targetAudience === 'INSTRUCTORS' ? '👨‍🏫 Instructors' : a.targetAudience === 'STUDENTS' ? '🎓 Students' : '🌐 All Users'}
+                    {a.targetAudience === 'INSTRUCTORS' ? 'Instructors' : a.targetAudience === 'STUDENTS' ? 'Students' : 'All Users'}
                   </span>
                   <span style={{ color: 'var(--text-muted)', fontSize: '13px' }}>
                     {new Date(a.createdAt).toLocaleString()}
@@ -183,7 +183,7 @@ export default function AdminAnnouncements({ navigate, addToast }) {
                     fontWeight: '600'
                   }}
                 >
-                  🗑️ Delete
+                  Delete
                 </button>
               </div>
 
@@ -228,7 +228,7 @@ export default function AdminAnnouncements({ navigate, addToast }) {
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h2 style={{ fontSize: '22px', fontWeight: 'bold', margin: 0, color: 'var(--text-primary)' }}>📢 Post New Announcement</h2>
+              <h2 style={{ fontSize: '22px', fontWeight: 'bold', margin: 0, color: 'var(--text-primary)' }}>Post New Announcement</h2>
               <button 
                 onClick={() => setShowModal(false)}
                 style={{
@@ -239,8 +239,7 @@ export default function AdminAnnouncements({ navigate, addToast }) {
                   cursor: 'pointer'
                 }}
               >
-                ✕
-              </button>
+                              </button>
             </div>
             
             <form onSubmit={handleCreate} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
@@ -261,9 +260,9 @@ export default function AdminAnnouncements({ navigate, addToast }) {
                   value={form.targetAudience}
                   onChange={e => setForm({ ...form, targetAudience: e.target.value })}
                 >
-                  <option value="INSTRUCTORS" style={{ background: '#FFFFFF', color: '#15191E' }}>👨‍🏫 Instructors Only</option>
-                  <option value="STUDENTS" style={{ background: '#FFFFFF', color: '#15191E' }}>🎓 Students Only</option>
-                  <option value="ALL" style={{ background: '#FFFFFF', color: '#15191E' }}>🌐 All Users (Instructors & Students)</option>
+                  <option value="INSTRUCTORS" style={{ background: '#FFFFFF', color: '#15191E' }}>Instructors Only</option>
+                  <option value="STUDENTS" style={{ background: '#FFFFFF', color: '#15191E' }}>Students Only</option>
+                  <option value="ALL" style={{ background: '#FFFFFF', color: '#15191E' }}>All Users (Instructors & Students)</option>
                 </select>
               </div>
 
@@ -315,7 +314,7 @@ export default function AdminAnnouncements({ navigate, addToast }) {
 
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', marginTop: '8px' }}>
                 <button type="button" className="btn btn-secondary" onClick={() => setShowModal(false)} style={{ padding: '10px 20px' }}>Cancel</button>
-                <button type="submit" className="btn btn-primary" style={{ padding: '10px 24px' }}>📢 Broadcast Now</button>
+                <button type="submit" className="btn btn-primary" style={{ padding: '10px 24px' }}>Broadcast Now</button>
               </div>
             </form>
           </div>

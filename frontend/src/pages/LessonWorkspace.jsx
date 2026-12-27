@@ -301,7 +301,7 @@ export default function LessonWorkspace({ courseId, lessonId, user, navigate, ad
         <p className="text-muted" style={{ fontSize: '14px', lineHeight: '1.6' }}>{lesson.description}</p>
         {lesson.videoUrl && (
           <div style={{ marginTop: '16px', padding: '12px', background: 'rgba(21, 25, 30, 0.03)', borderRadius: '6px', border: '1px solid var(--glass-border)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span>🎥</span>
+            <span></span>
             <span style={{ fontSize: '13px' }}>Video attached: <a href={lesson.videoUrl} target="_blank" rel="noreferrer" style={{ color: 'var(--accent-blue)' }}>{lesson.videoUrl}</a></span>
           </div>
         )}
@@ -330,7 +330,7 @@ export default function LessonWorkspace({ courseId, lessonId, user, navigate, ad
                 
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
                   <span style={{ fontSize: '14px', fontWeight: 'bold' }}>Questions</span>
-                  <button className="btn btn-primary btn-sm" onClick={() => openQuestionForm()}>➕ Add Question</button>
+                  <button className="btn btn-primary btn-sm" onClick={() => openQuestionForm()}>Add Question</button>
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -361,7 +361,7 @@ export default function LessonWorkspace({ courseId, lessonId, user, navigate, ad
           <div className="stat-card" style={{ padding: '24px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
               <h4 style={{ fontWeight: 'bold', margin: 0 }}>Assignments & Tasks</h4>
-              <button className="btn btn-primary btn-sm" onClick={() => openAssignmentForm()}>➕ Add Assignment</button>
+              <button className="btn btn-primary btn-sm" onClick={() => openAssignmentForm()}>Add Assignment</button>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {assignments.length === 0 ? (
@@ -408,7 +408,7 @@ export default function LessonWorkspace({ courseId, lessonId, user, navigate, ad
                         <span className="chip" style={{ fontSize: '10px', display: 'inline-block', background: sub.grade != null ? 'rgba(34,197,94,0.15)' : undefined, color: sub.grade != null ? '#22c55e' : undefined }}>{sub.grade != null ? `Graded (${sub.grade})` : 'Pending Review'}</span>
                         {sub.submissionUrl && (
                           <a href={sub.submissionUrl} download style={{ display: 'inline-block', fontSize: '12px', color: 'var(--accent-blue)', textDecoration: 'none', marginLeft: '12px' }}>
-                            📁 Download Work
+                            Download Work
                           </a>
                         )}
                       </div>
@@ -438,7 +438,7 @@ export default function LessonWorkspace({ courseId, lessonId, user, navigate, ad
           <div className="modal" style={{ width: '450px' }} onClick={e => e.stopPropagation()}>
             <div className="modal-header">
               <h3 className="modal-title">{activeQuiz ? 'Edit Quiz Title' : 'Create Quiz'}</h3>
-              <button className="modal-close" onClick={() => setShowQuizTitleModal(false)}>✕</button>
+              <button className="modal-close" onClick={() => setShowQuizTitleModal(false)}></button>
             </div>
             <form onSubmit={handleQuizTitleSubmit}>
               <div className="form-group mb-4">
@@ -460,7 +460,7 @@ export default function LessonWorkspace({ courseId, lessonId, user, navigate, ad
           <div className="modal" style={{ width: '450px' }} onClick={e => e.stopPropagation()}>
             <div className="modal-header">
               <h3 className="modal-title">{editingQuestionIndex !== null ? 'Edit Question' : 'Add Question'}</h3>
-              <button className="modal-close" onClick={() => setShowQuestionModal(false)}>✕</button>
+              <button className="modal-close" onClick={() => setShowQuestionModal(false)}></button>
             </div>
             <form onSubmit={handleQuestionSubmit}>
               <div className="form-group mb-3">
@@ -507,7 +507,7 @@ export default function LessonWorkspace({ courseId, lessonId, user, navigate, ad
           <div className="modal" style={{ width: '600px', maxHeight: '90vh', overflowY: 'auto' }} onClick={e => e.stopPropagation()}>
             <div className="modal-header">
               <h3 className="modal-title">{editingAssignmentId ? 'Edit Assignment' : 'Add Assignment'}</h3>
-              <button className="modal-close" onClick={() => setShowAssignmentModal(false)}>✕</button>
+              <button className="modal-close" onClick={() => setShowAssignmentModal(false)}></button>
             </div>
             <form onSubmit={handleAssignmentSubmit}>
               <div className="form-group mb-3">
@@ -559,7 +559,7 @@ export default function LessonWorkspace({ courseId, lessonId, user, navigate, ad
           <div className="modal" style={{ width: '400px' }} onClick={e => e.stopPropagation()}>
             <div className="modal-header">
               <h3 className="modal-title">Grade Work ({gradingSubmission.studentName})</h3>
-              <button className="modal-close" onClick={() => setGradingSubmission(null)}>✕</button>
+              <button className="modal-close" onClick={() => setGradingSubmission(null)}></button>
             </div>
             <form onSubmit={submitGrade}>
               <div className="form-group mb-3">
@@ -570,7 +570,7 @@ export default function LessonWorkspace({ courseId, lessonId, user, navigate, ad
                 <div className="form-group mb-3" style={{ padding: '12px', background: 'rgba(66, 87, 138, 0.12)', borderRadius: '6px' }}>
                   <label className="form-label">Student Submission</label>
                   <a href={gradingSubmission.submissionUrl} target="_blank" rel="noreferrer" className="btn btn-secondary btn-sm" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                    <span>📄</span> View Submitted File
+                    <span></span> View Submitted File
                   </a>
                 </div>
               )}

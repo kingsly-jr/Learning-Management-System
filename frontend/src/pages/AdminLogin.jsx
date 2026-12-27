@@ -46,9 +46,9 @@ export default function AdminLogin({ login, addToast }) {
     <div id="auth-screen">
       <div className="auth-box" style={{ margin: 'auto' }}>
         <div className="auth-logo">
-          <span className="logo-icon">🛡️</span>
+          <img src="/logo.png" alt="Skillora logo" style={{ width: '56px', height: '56px', objectFit: 'contain', marginBottom: '12px' }} />
           <h1>Admin Portal</h1>
-          <p>LearnSphere Administration</p>
+          <p>Skillora Administration</p>
         </div>
 
         {error && <div className="toast-error" style={{ marginBottom: '20px', padding: '10px', borderRadius: '4px' }}>{error}</div>}
@@ -79,7 +79,7 @@ export default function AdminLogin({ login, addToast }) {
               style={{ paddingRight: '40px' }}
             />
             <button type="button" onClick={() => setShowPassword(!showPassword)} style={{ position: 'absolute', right: '12px', top: '38px', background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '16px' }}>
-              {showPassword ? '🙈' : '👁️'}
+              {showPassword ? '' : ''}
             </button>
           </div>
           <button className="btn btn-primary btn-full" type="submit" disabled={loading} style={{ marginTop: '10px' }}>

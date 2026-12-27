@@ -130,7 +130,7 @@ export default function AdminUsers({ filterRole, navigate, addToast }) {
           ...editFormData
         })
       });
-      addToast('User updated successfully! ✅', 'success');
+      addToast('User updated successfully! ', 'success');
       setEditingUser(null);
       loadUsers();
     } catch (err) {
@@ -155,7 +155,7 @@ export default function AdminUsers({ filterRole, navigate, addToast }) {
           role: filterRole 
         })
       });
-      addToast(`${filterRole === 'STUDENT' ? 'Student' : 'Instructor'} created successfully! 🎉`, 'success');
+      addToast(`${filterRole === 'STUDENT' ? 'Student' : 'Instructor'} created successfully! `, 'success');
       setShowCreateModal(false);
       setCreateUsername('');
       setCreateEmail('');
@@ -264,7 +264,7 @@ export default function AdminUsers({ filterRole, navigate, addToast }) {
               setShowCreateModal(true);
             }
           }}>
-            ➕ New {filterRole === 'STUDENT' ? 'Student' : 'Instructor'}
+            New {filterRole === 'STUDENT' ? 'Student' : 'Instructor'}
           </button>
         </div>
       </div>
@@ -319,7 +319,7 @@ export default function AdminUsers({ filterRole, navigate, addToast }) {
                         onMouseLeave={e => e.currentTarget.style.opacity = '1'}
                         title="View enrolled students"
                       >
-                        👤 {u.studentCount || 0}
+                        {u.studentCount || 0}
                       </span>
                     </td>
                   )}
@@ -338,19 +338,19 @@ export default function AdminUsers({ filterRole, navigate, addToast }) {
                     <div className="flex gap-2" style={{ justifyContent: 'flex-end' }}>
                       {filterRole === 'STUDENT' && (
                         <button className="btn btn-secondary btn-sm" onClick={() => setViewingStudent(u)}>
-                          👁️ View
+                          View
                         </button>
                       )}
                       {filterRole === 'INSTRUCTOR' && (
                         <button className="btn btn-secondary btn-sm" onClick={() => navigate('admin-view-instructor', { instructorId: u.id })}>
-                          👁️ View
+                          View
                         </button>
                       )}
                       <button className="btn btn-primary btn-sm" onClick={() => openEditModal(u)}>
-                        ✏️ Edit
+                        Edit
                       </button>
                       <button className="btn btn-danger btn-sm" onClick={() => deleteUser(u.id)}>
-                        🗑️ Delete
+                        Delete
                       </button>
                     </div>
                   </td>
@@ -367,7 +367,7 @@ export default function AdminUsers({ filterRole, navigate, addToast }) {
           <div className="modal" style={{ width: '400px' }} onClick={e => e.stopPropagation()}>
             <div className="modal-header">
               <h3 className="modal-title">Create {filterRole === 'STUDENT' ? 'Student' : 'Instructor'}</h3>
-              <button className="modal-close" onClick={() => setShowCreateModal(false)}>✕</button>
+              <button className="modal-close" onClick={() => setShowCreateModal(false)}></button>
             </div>
             <form onSubmit={handleCreateSubmit}>
               <div className="form-group mb-3">
@@ -382,12 +382,12 @@ export default function AdminUsers({ filterRole, navigate, addToast }) {
                 <label className="form-label">Password</label>
                 <input type={showCreatePassword ? 'text' : 'password'} className="form-input" value={createPassword} onChange={e => setCreatePassword(e.target.value)} required style={{ paddingRight: '40px' }} />
                 <button type="button" onClick={() => setShowCreatePassword(!showCreatePassword)} style={{ position: 'absolute', right: '12px', top: '38px', background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '16px' }}>
-                  {showCreatePassword ? '🙈' : '👁️'}
+                  {showCreatePassword ? '' : ''}
                 </button>
               </div>
               <div className="flex gap-2 justify-end">
                 <button type="button" className="btn btn-secondary" onClick={() => setShowCreateModal(false)} disabled={isCreating}>Cancel</button>
-                <button type="submit" className="btn btn-primary" disabled={isCreating}>{isCreating ? 'Creating...' : '🚀 Create User'}</button>
+                <button type="submit" className="btn btn-primary" disabled={isCreating}>{isCreating ? 'Creating...' : 'Create User'}</button>
               </div>
             </form>
           </div>
@@ -400,7 +400,7 @@ export default function AdminUsers({ filterRole, navigate, addToast }) {
           <div className="modal" style={{ width: '400px' }} onClick={e => e.stopPropagation()}>
             <div className="modal-header">
               <h3 className="modal-title">Edit {filterRole === 'STUDENT' ? 'Student' : 'Instructor'}</h3>
-              <button className="modal-close" onClick={() => setEditingUser(null)}>✕</button>
+              <button className="modal-close" onClick={() => setEditingUser(null)}></button>
             </div>
             <form onSubmit={handleEditSubmit}>
               <div className="form-group mb-3">
@@ -490,7 +490,7 @@ export default function AdminUsers({ filterRole, navigate, addToast }) {
 
               <div className="flex gap-2 justify-end">
                 <button type="button" className="btn btn-secondary" onClick={() => setEditingUser(null)}>Cancel</button>
-                <button type="submit" className="btn btn-primary">💾 Save Changes</button>
+                <button type="submit" className="btn btn-primary">Save Changes</button>
               </div>
             </form>
           </div>
@@ -505,14 +505,14 @@ export default function AdminUsers({ filterRole, navigate, addToast }) {
               <h3 className="modal-title">
                 {selectedUser.name}'s {selectedUser.type === 'STUDENT' ? 'Enrollments' : 'Enrolled Students'}
               </h3>
-              <button className="modal-close" onClick={() => setSelectedUser(null)}>✕</button>
+              <button className="modal-close" onClick={() => setSelectedUser(null)}></button>
             </div>
             {modalLoading ? (
               <div className="loading-overlay" style={{ position: 'relative', height: '80px' }}><div className="spinner"></div></div>
             ) : enrollments.length === 0 ? (
               <div className="empty-state" style={{ padding: '20px 0' }}>
                 <div className="empty-icon" style={{ fontSize: '32px' }}>
-                  {selectedUser.type === 'STUDENT' ? '📖' : '👥'}
+                  {selectedUser.type === 'STUDENT' ? '' : ''}
                 </div>
                 <h4 className="mt-2">No data found</h4>
               </div>
@@ -561,7 +561,7 @@ export default function AdminUsers({ filterRole, navigate, addToast }) {
                           {selectedUser.type === 'STUDENT' && (
                             <td style={{ textAlign: 'right' }}>
                               <button className="btn btn-danger btn-sm" onClick={() => deleteEnrollment(e.id)}>
-                                🗑️ Delete
+                                Delete
                               </button>
                             </td>
                           )}
@@ -582,7 +582,7 @@ export default function AdminUsers({ filterRole, navigate, addToast }) {
           <div className="modal" style={{ width: '800px', maxWidth: '90vw' }} onClick={e => e.stopPropagation()}>
             <div className="modal-header">
               <h3 className="modal-title">Courses for {selectedUser?.name}</h3>
-              <button className="modal-close" onClick={() => { setShowCoursesModal(false); setSelectedUser(null); }}>✕</button>
+              <button className="modal-close" onClick={() => { setShowCoursesModal(false); setSelectedUser(null); }}></button>
             </div>
 
             {modalLoading ? (
@@ -591,7 +591,7 @@ export default function AdminUsers({ filterRole, navigate, addToast }) {
               </div>
             ) : instructorCourses.length === 0 ? (
               <div style={{ padding: '60px 20px', textAlign: 'center', color: 'var(--text-muted)' }}>
-                <div style={{ fontSize: '48px', marginBottom: '16px', opacity: 0.5 }}>📚</div>
+                <div style={{ fontSize: '48px', marginBottom: '16px', opacity: 0.5 }}></div>
                 <h4 className="mt-2">No courses assigned to this instructor</h4>
               </div>
             ) : (
@@ -653,7 +653,7 @@ export default function AdminUsers({ filterRole, navigate, addToast }) {
           <div className="modal" style={{ width: '600px', maxHeight: '90vh', overflowY: 'auto' }} onClick={e => e.stopPropagation()}>
             <div className="modal-header">
               <h3 className="modal-title">Student Details</h3>
-              <button className="modal-close" onClick={() => setViewingStudent(null)}>✕</button>
+              <button className="modal-close" onClick={() => setViewingStudent(null)}></button>
             </div>
             <div style={{ padding: '10px 0' }}>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px' }}>

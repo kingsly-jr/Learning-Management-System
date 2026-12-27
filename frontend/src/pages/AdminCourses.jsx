@@ -163,7 +163,7 @@ export default function AdminCourses({ currentParams, navigate, addToast, fetchN
         method: method,
         body: JSON.stringify(payload)
       });
-      addToast(editingCourseId ? (isPublish ? 'Course published successfully! 🚀' : 'Course updated successfully! 🚀') : (isDraft === true ? 'Course saved as draft! 🚀' : 'Course created and published successfully! 🚀'), 'success');
+      addToast(editingCourseId ? (isPublish ? 'Course published successfully! ' : 'Course updated successfully! ') : (isDraft === true ? 'Course saved as draft! ' : 'Course created and published successfully! '), 'success');
       setShowModal(false);
       setFormData(initialFormState);
       setEditingCourseId(null);
@@ -178,7 +178,7 @@ export default function AdminCourses({ currentParams, navigate, addToast, fetchN
   const approveReview = async (id) => {
     try {
       await apiFetch(`/courses/${id}/approve`, { method: 'POST' });
-      addToast('Course review approved and published! 🚀', 'success');
+      addToast('Course review approved and published! ', 'success');
       fetchNotifications();
       loadCourses();
     } catch (err) {
@@ -263,7 +263,7 @@ export default function AdminCourses({ currentParams, navigate, addToast, fetchN
             value={searchTerm} 
             onChange={(e) => setSearchTerm(e.target.value)} 
           />
-          <button className="btn btn-primary btn-sm" onClick={openNewModal}>➕ New Course</button>
+          <button className="btn btn-primary btn-sm" onClick={openNewModal}>New Course</button>
         </div>
       </div>
 

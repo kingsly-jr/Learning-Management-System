@@ -1,8 +1,8 @@
-# Project Overview — LearnSphere LMS
+# Project Overview — Skillora LMS
 
 ## 1. Project Introduction
 
-**LearnSphere LMS** is a full-stack Learning Management System designed to deliver online courses with structured lessons, quizzes, assignments, live classes, paid and free enrollments, verifiable completion certificates, and role-specific dashboards for **Students**, **Instructors**, and **Administrators**.
+**Skillora LMS** is a full-stack Learning Management System designed to deliver online courses with structured lessons, quizzes, assignments, live classes, paid and free enrollments, verifiable completion certificates, and role-specific dashboards for **Students**, **Instructors**, and **Administrators**.
 
 ## 2. Project Background
 

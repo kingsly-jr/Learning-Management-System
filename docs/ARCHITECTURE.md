@@ -1,8 +1,8 @@
-# Technical Architecture — LearnSphere LMS
+# Technical Architecture — Skillora LMS
 
 ## 1. Architecture Overview
 
-LearnSphere LMS is a **monorepo full-stack web application** consisting of:
+Skillora LMS is a **monorepo full-stack web application** consisting of:
 
 - **Backend (`backend/`):** Layered Spring Boot `4.1.0` REST API (Java 21) with stateless JWT authentication, Spring Data JPA/Hibernate persistence on PostgreSQL, Razorpay payment integration, Gmail SMTP mail delivery, OpenPDF certificate generation, scheduled reminders, and local file storage (`backend/uploads/`).
 - **Frontend (`frontend/`):** React `18.3.1` + Vite `5.3.4` Single Page Application (SPA) with a custom state-based router (`frontend/src/App.jsx`), Vanilla CSS design system (`frontend/src/index.css`), `fetch`-based API client with 20s in-memory GET caching (`frontend/src/utils/api.js`), and client-side PDF generation (`jspdf` + `html2canvas`).

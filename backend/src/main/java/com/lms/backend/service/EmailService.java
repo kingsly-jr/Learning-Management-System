@@ -50,7 +50,7 @@ public class EmailService {
         try {
             MimeMessage mimeMessage = mailSender.createMimeMessage();
             MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, true, "UTF-8");
-            helper.setFrom("LearnSphere LMS <" + senderEmail + ">");
+            helper.setFrom("Skillora LMS <" + senderEmail + ">");
             helper.setTo(to);
             helper.setSubject(subject);
             helper.setText(htmlContent, true);
@@ -68,17 +68,17 @@ public class EmailService {
         String roleLabel = role.equalsIgnoreCase("INSTRUCTOR") ? "Instructor" : "Student";
         String icon = role.equalsIgnoreCase("INSTRUCTOR") ? "🧑‍🏫" : "🎓";
         String body = "<p>Hi <strong>" + username + "</strong>,</p>"
-            + "<p>Welcome to <strong>LearnSphere LMS</strong>! " + icon + "</p>"
+            + "<p>Welcome to <strong>Skillora LMS</strong>! " + icon + "</p>"
             + "<p>Your account has been created successfully as a <strong>" + roleLabel + "</strong>.</p>"
             + "<p>You can now log in and explore all the learning content available on our platform.</p>"
             + "<p>Happy Learning! 🚀</p>";
-        sendHtmlEmail(to, "Welcome to LearnSphere! 🎓", wrapInTemplate("Welcome to LearnSphere!", body));
+        sendHtmlEmail(to, "Welcome to Skillora! 🎓", wrapInTemplate("Welcome to Skillora!", body));
     }
 
     /** 6-digit OTP email for password reset */
     public void sendPasswordResetEmail(String to, String username, String otp) {
         String body = "<p>Hi <strong>" + username + "</strong>,</p>"
-            + "<p>You requested a password reset for your <strong>LearnSphere</strong> account.</p>"
+            + "<p>You requested a password reset for your <strong>Skillora</strong> account.</p>"
             + "<p>Your 6-digit verification code is:</p>"
             + "<div style='text-align:center; margin: 24px 0;'>"
             + "<span style='font-size: 36px; font-weight: 900; letter-spacing: 12px; color: #6c63ff; "
@@ -86,7 +86,7 @@ public class EmailService {
             + otp + "</span></div>"
             + "<p style='color:#888; font-size: 13px;'>⏱️ This code expires in <strong>15 minutes</strong>.</p>"
             + "<p style='color:#888; font-size: 13px;'>If you did not request this reset, please ignore this email.</p>";
-        sendHtmlEmail(to, "🔐 LearnSphere Password Reset Code", wrapInTemplate("Password Reset Code", body));
+        sendHtmlEmail(to, "🔐 Skillora Password Reset Code", wrapInTemplate("Password Reset Code", body));
     }
 
     /** Course enrollment confirmation email */
@@ -143,7 +143,7 @@ public class EmailService {
             + "<table width='600' cellpadding='0' cellspacing='0' style='max-width: 600px; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.08);'>"
             // Header
             + "<tr><td style='background: linear-gradient(135deg, #6c63ff 0%, #3b82f6 100%); padding: 32px 40px; text-align: center;'>"
-            + "<h1 style='margin: 0; color: #ffffff; font-size: 28px; font-weight: 800; letter-spacing: -0.5px;'>🎓 LearnSphere</h1>"
+            + "<h1 style='margin: 0; color: #ffffff; font-size: 28px; font-weight: 800; letter-spacing: -0.5px;'>🎓 Skillora</h1>"
             + "<p style='margin: 6px 0 0; color: rgba(255,255,255,0.85); font-size: 14px;'>Learning Management System</p>"
             + "</td></tr>"
             // Body
@@ -152,8 +152,8 @@ public class EmailService {
             + "</td></tr>"
             // Footer
             + "<tr><td style='background: #f9fafb; padding: 24px 40px; border-top: 1px solid #e5e7eb; text-align: center;'>"
-            + "<p style='margin: 0; font-size: 12px; color: #9ca3af;'>© 2025 LearnSphere LMS. All rights reserved.</p>"
-            + "<p style='margin: 6px 0 0; font-size: 12px; color: #9ca3af;'>This email was sent to you because you are registered on LearnSphere.</p>"
+            + "<p style='margin: 0; font-size: 12px; color: #9ca3af;'>© 2025 Skillora LMS. All rights reserved.</p>"
+            + "<p style='margin: 6px 0 0; font-size: 12px; color: #9ca3af;'>This email was sent to you because you are registered on Skillora.</p>"
             + "</td></tr>"
             + "</table>"
             + "</td></tr></table>"

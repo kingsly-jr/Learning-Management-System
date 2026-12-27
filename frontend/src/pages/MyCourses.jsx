@@ -83,13 +83,13 @@ export default function MyCourses({ view, course, navigate, addToast }) {
           method: 'POST',
           body: JSON.stringify(formData)
         });
-        addToast('Course created successfully! 🚀', 'success');
+        addToast('Course created successfully! ', 'success');
       } else {
         await apiFetch(`/courses/${course.id}`, {
           method: 'PUT',
           body: JSON.stringify(formData)
         });
-        addToast('Course updated successfully! 💾', 'success');
+        addToast('Course updated successfully! ', 'success');
       }
       navigate('my-courses');
     } catch (err) {
@@ -100,7 +100,7 @@ export default function MyCourses({ view, course, navigate, addToast }) {
   const submitCourseReview = async (courseId) => {
     try {
       await apiFetch(`/courses/${courseId}/submit-review`, { method: 'POST' });
-      addToast('Course submitted for review! 🚀', 'success');
+      addToast('Course submitted for review! ', 'success');
       loadData();
     } catch (err) {
       addToast(err.message, 'error');
@@ -166,7 +166,7 @@ export default function MyCourses({ view, course, navigate, addToast }) {
             </div>
             <div className="flex gap-2">
               <button type="submit" className="btn btn-primary">
-                {view === 'edit-course' ? '💾 Save Changes' : '🚀 Create Course'}
+                {view === 'edit-course' ? 'Save Changes' : 'Create Course'}
               </button>
               <button type="button" className="btn btn-secondary" onClick={() => navigate('my-courses')}>Cancel</button>
             </div>
@@ -205,7 +205,7 @@ export default function MyCourses({ view, course, navigate, addToast }) {
                     <tr key={e.id}>
                       <td>
                         <div className="flex items-center gap-2">
-                          <span style={{ fontSize: '16px' }}>👤</span>
+                          <span style={{ fontSize: '16px' }}></span>
                           <strong>{e.studentName}</strong>
                         </div>
                       </td>
@@ -250,7 +250,7 @@ export default function MyCourses({ view, course, navigate, addToast }) {
             return (
               <div key={c.id} className="course-card">
                 <div className="course-thumb">
-                  {c.thumbnailUrl ? <img src={c.thumbnailUrl} alt={c.title} /> : <div className="course-thumb-placeholder">📖</div>}
+                  {c.thumbnailUrl ? <img src={c.thumbnailUrl} alt={c.title} /> : <div className="course-thumb-placeholder"></div>}
                   <span className={`course-badge ${badgeClass}`} style={{ position: 'absolute', top: '10px', right: '10px', fontSize: '11px', fontWeight: '600', padding: '3px 10px', borderRadius: '20px', textTransform: 'uppercase' }}>
                     {statusLabel}
                   </span>

@@ -217,8 +217,7 @@ export default function DiscussionBoard({ courseId, lessonId = null, user, addTo
           threads.map(thread => (
             <div key={thread.id} onClick={() => openThread(thread)} style={{ display: 'flex', alignItems: 'flex-start', gap: '16px', padding: '16px', borderRadius: '8px', background: 'rgba(21, 25, 30, 0.03)', border: '1px solid var(--glass-border)', cursor: 'pointer', transition: 'var(--transition)' }} className="hover-bg-elevated">
               <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'rgba(168,85,247,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#c084fc', fontSize: '16px', flexShrink: 0 }}>
-                💬
-              </div>
+                              </div>
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: '15px', fontWeight: 'bold', marginBottom: '4px' }}>{thread.title}</div>
                 <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>

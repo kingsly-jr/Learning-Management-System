@@ -1,4 +1,4 @@
-# Development Guidelines — LearnSphere LMS
+# Development Guidelines — Skillora LMS
 
 ## 1. Development Philosophy
 

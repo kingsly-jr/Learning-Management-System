@@ -161,7 +161,7 @@ public class PaymentService {
 
                     String instructorName = transaction.getCourse().getInstructor() != null
                         ? transaction.getCourse().getInstructor().getFullName()
-                        : "LearnSphere";
+                        : "Skillora";
                     emailService.sendCourseEnrollmentEmail(
                         transaction.getStudent().getEmail(),
                         transaction.getStudent().getUsername(),

@@ -101,7 +101,7 @@ export default function Dashboard({ user, navigate, addToast, currentPage = 'das
       // Free course
       if (!course.price || course.price <= 0) {
         await apiFetch(`/student/courses/${course.id}/enroll`, { method: 'POST' });
-        addToast('Successfully enrolled in course! 🎓', 'success');
+        addToast('Successfully enrolled in course! ', 'success');
         loadDashboardData();
         return;
       }
@@ -114,7 +114,7 @@ export default function Dashboard({ user, navigate, addToast, currentPage = 'das
         key: import.meta.env.VITE_RAZORPAY_KEY_ID,
         amount: course.price * 100,
         currency: "INR",
-        name: "LearnSphere LMS",
+        name: "Skillora LMS",
         description: `Enroll in ${course.title}`,
         order_id: data.orderId,
         handler: async function (response) {
@@ -123,7 +123,7 @@ export default function Dashboard({ user, navigate, addToast, currentPage = 'das
               method: 'POST',
               body: JSON.stringify(response)
             });
-            addToast('Payment successful! Welcome to the course. 🎓', 'success');
+            addToast('Payment successful! Welcome to the course. ', 'success');
             loadDashboardData();
           } catch (err) {
             addToast('Payment verification failed: ' + err.message, 'error');
@@ -218,7 +218,7 @@ export default function Dashboard({ user, navigate, addToast, currentPage = 'das
               catalog.map(c => (
                 <div key={c.id} className="course-card">
                   <div className="course-thumb">
-                    {c.thumbnailUrl ? <img src={c.thumbnailUrl} alt={c.title} /> : <div className="course-thumb-placeholder">📚</div>}
+                    {c.thumbnailUrl ? <img src={c.thumbnailUrl} alt={c.title} /> : <div className="course-thumb-placeholder"></div>}
                     <span className="course-badge badge-published" style={{ position: 'absolute', top: '10px', right: '10px', fontSize: '11px', fontWeight: '600', padding: '3px 10px', borderRadius: '20px', textTransform: 'uppercase' }}>
                       Available
                     </span>
@@ -230,10 +230,10 @@ export default function Dashboard({ user, navigate, addToast, currentPage = 'das
                     <div className="course-price">₹{(c.price || 0).toFixed(2)}</div>
                     <div style={{ display: 'flex', gap: '8px', marginTop: 'auto' }}>
                       <button className="btn btn-secondary btn-sm" style={{ flex: 1 }} onClick={() => navigate('course-detail', { courseId: c.id })}>
-                        👁️ View Details
+                        View Details
                       </button>
                       <button className="btn btn-primary btn-sm" style={{ flex: 1 }} onClick={() => enrollInCourse(c)}>
-                        💳 Enroll Now
+                        Enroll Now
                       </button>
                     </div>
                   </div>

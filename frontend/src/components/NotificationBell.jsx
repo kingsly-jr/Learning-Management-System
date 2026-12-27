@@ -1,20 +1,21 @@
 import React from 'react';
+import { Bell } from 'lucide-react';
 import { apiFetch } from '../utils/api.js';
 
-export default function NotificationBell({ 
-  notifications, 
-  showNotifDropdown, 
-  setShowNotifDropdown, 
+export default function NotificationBell({
+  notifications,
+  showNotifDropdown,
+  setShowNotifDropdown,
   fetchNotifications,
   navigate,
   user,
-  addToast
+  addToast,
 }) {
-  const unreadCount = notifications.filter(n => !n.isRead).length;
+  const unreadCount = notifications.filter((n) => !n.isRead).length;
 
   const toggleDropdown = (e) => {
     e.stopPropagation();
-    setShowNotifDropdown(prev => !prev);
+    setShowNotifDropdown((prev) => !prev);
     if (!showNotifDropdown) {
       fetchNotifications();
     }
@@ -67,19 +68,62 @@ export default function NotificationBell({
   };
 
   return (
-    <div className="notification-bell-container" style={{ position: 'relative', cursor: 'pointer', display: 'flex', alignItems: 'center' }} onClick={toggleDropdown}>
-      <span style={{ fontSize: '20px', color: 'var(--text-secondary)' }}>🔔</span>
+    <div
+      className="notification-bell-container"
+      style={{ position: 'relative', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
+      onClick={toggleDropdown}
+      role="button"
+      tabIndex={0}
+      aria-label="Notifications"
+    >
+      <Bell size={20} strokeWidth={1.9} style={{ color: 'var(--text-primary)' }} aria-hidden="true" />
       {unreadCount > 0 && (
-        <span className="notification-badge" id="notification-badge" style={{ position: 'absolute', top: '-5px', right: '-5px', background: '#D92D20', color: 'white', borderRadius: '50%', padding: '2px 6px', fontSize: '10px', fontWeight: 'bold', lineHeight: '1' }}>
+        <span
+          className="notification-badge"
+          id="notification-badge"
+          style={{
+            position: 'absolute',
+            top: '-6px',
+            right: '-6px',
+            background: '#D92D20',
+            color: '#FFFFFF',
+            borderRadius: '50%',
+            padding: '2px 6px',
+            fontSize: '10px',
+            fontWeight: 'bold',
+            lineHeight: '1',
+          }}
+        >
           {unreadCount}
         </span>
       )}
 
       {showNotifDropdown && (
-        <div className="notification-dropdown" id="notification-dropdown" style={{ display: 'block', position: 'absolute', top: '35px', right: 0, width: '320px', background: '#FFFFFF', border: '1px solid var(--glass-border)', borderRadius: 'var(--radius-md)', zIndex: 200, boxShadow: '0 8px 32px rgba(0,0,0,0.6)', backdropFilter: 'blur(12px)' }}>
+        <div
+          className="notification-dropdown"
+          id="notification-dropdown"
+          style={{
+            display: 'block',
+            position: 'absolute',
+            top: '34px',
+            right: 0,
+            width: '320px',
+            background: '#FFFFFF',
+            border: '1px solid var(--glass-border)',
+            borderRadius: 'var(--radius-md)',
+            zIndex: 200,
+            boxShadow: 'var(--shadow-card)',
+          }}
+        >
           <div style={{ padding: '12px 16px', borderBottom: '1px solid var(--glass-border)', fontWeight: 'bold', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-primary)' }}>Notifications</span>
-            <button className="btn btn-link btn-xs" onClick={markAllRead} style={{ fontSize: '11px', padding: 0, textDecoration: 'none', color: 'var(--accent-blue)', background: 'none', border: 'none', cursor: 'pointer' }}>
+            <span style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-primary)' }}>
+              Notifications
+            </span>
+            <button
+              type="button"
+              onClick={markAllRead}
+              style={{ fontSize: '11px', padding: 0, color: 'var(--accent-primary)', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600 }}
+            >
               Mark all as read
             </button>
           </div>
@@ -87,23 +131,26 @@ export default function NotificationBell({
             {notifications.length === 0 ? (
               <div style={{ padding: '16px', textAlign: 'center', color: 'var(--text-muted)', fontSize: '13px' }}>No notifications</div>
             ) : (
-              notifications.map(n => {
-                const itemStyle = n.isRead ? 
-                  { padding: '10px 12px', borderBottom: '1px solid rgba(21, 25, 30, 0.03)', fontSize: '13px', color: 'var(--text-muted)', cursor: 'pointer', transition: 'background 0.2s' } :
-                  { padding: '10px 12px', borderBottom: '1px solid rgba(21, 25, 30, 0.03)', fontSize: '13px', color: 'var(--text-primary)', fontWeight: '600', background: 'rgba(21, 25, 30, 0.03)', cursor: 'pointer', transition: 'background 0.2s' };
-
-                return (
-                  <div 
-                    key={n.id} 
-                    className="notification-item" 
-                    style={itemStyle} 
-                    onClick={(e) => handleNotifClick(e, n)}
-                  >
-                    <div style={{ marginBottom: '4px' }}>{n.message}</div>
-                    <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{formatTimeAgo(n.createdAt)}</div>
-                  </div>
-                );
-              })
+              notifications.map((n) => (
+                <div
+                  key={n.id}
+                  className="notification-item"
+                  style={{
+                    padding: '10px 12px',
+                    borderBottom: '1px solid var(--glass-border)',
+                    fontSize: '13px',
+                    color: n.isRead ? 'var(--text-muted)' : 'var(--text-primary)',
+                    fontWeight: n.isRead ? '400' : '600',
+                    background: n.isRead ? 'transparent' : 'rgba(255, 61, 0, 0.04)',
+                    cursor: 'pointer',
+                    borderRadius: '6px',
+                  }}
+                  onClick={(e) => handleNotifClick(e, n)}
+                >
+                  <div style={{ marginBottom: '4px' }}>{n.message}</div>
+                  <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{formatTimeAgo(n.createdAt)}</div>
+                </div>
+              ))
             )}
           </div>
         </div>

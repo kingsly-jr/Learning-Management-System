@@ -48,7 +48,7 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
       const next = list.includes(cId) ? list.filter(id => id !== cId) : [...list, cId];
       localStorage.setItem('lms_wishlist', JSON.stringify(next));
       setIsWishlisted(!isWishlisted);
-      addToast(isWishlisted ? 'Removed from wishlist' : 'Added to wishlist! ❤️', 'info');
+      addToast(isWishlisted ? 'Removed from wishlist' : 'Added to wishlist! ', 'info');
     } catch (e) {}
   };
 
@@ -206,7 +206,7 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
     try {
       // Direct GET download triggers browser context popup
       window.open(`/api/student/courses/${courseId}/certificate`, '_blank');
-      addToast('Certificate generated successfully! 🏅', 'success');
+      addToast('Certificate generated successfully! ', 'success');
     } catch (err) {
       addToast(err.message, 'error');
     }
@@ -231,7 +231,7 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
         key: import.meta.env.VITE_RAZORPAY_KEY_ID,
         amount: course.price * 100,
         currency: "INR",
-        name: "LearnSphere LMS",
+        name: "Skillora LMS",
         description: `Enroll in ${course.title}`,
         order_id: data.orderId,
         handler: async function (response) {
@@ -289,12 +289,12 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
             <span className="chip" style={{ fontSize: '10px', textTransform: 'uppercase', padding: '4px 8px' }}>
               {course.categoryName || 'Uncategorized'}
             </span>
-            <span style={{ fontSize: '13px', color: 'var(--text-muted)' }}>👨‍🏫 {course.instructorName || '—'}</span>
+            <span style={{ fontSize: '13px', color: 'var(--text-muted)' }}>{course.instructorName || '—'}</span>
             <span style={{ fontSize: '13px', color: '#f59e0b', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '4px' }}>
               ⭐ {ratingSummary.averageRating?.toFixed(1) || '5.0'} ({ratingSummary.totalReviews || 0} {ratingSummary.totalReviews === 1 ? 'review' : 'reviews'})
             </span>
             <span style={{ fontSize: '13px', color: 'var(--accent-green)', fontWeight: 'bold' }}>{course.price > 0 ? `₹${course.price.toFixed(2)}` : 'Free'}</span>
-            <span style={{ fontSize: '13px', color: 'var(--text-muted)' }}>📚 {lessons.length} Modules</span>
+            <span style={{ fontSize: '13px', color: 'var(--text-muted)' }}>{lessons.length} Modules</span>
           </div>
           <h1 style={{ fontSize: '24px', fontWeight: '800', margin: '0 0 8px 0' }}>{course.title}</h1>
           <p className="text-muted" style={{ fontSize: '14px', margin: 0 }}>{course.subtitle}</p>
@@ -320,11 +320,11 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
             isEnrolled ? (
               <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
                 <span style={{ color: '#22c55e', fontWeight: '600', padding: '8px 16px', background: 'rgba(34,197,94,0.1)', borderRadius: '8px', border: '1px solid rgba(34,197,94,0.2)' }}>
-                  ✓ You are enrolled
+                  You are enrolled
                 </span>
                 {enrollment?.progressPercentage === 100 && (
                   <button className="btn btn-success" onClick={downloadCertificate}>
-                    🏅 Download Certificate
+                    Download Certificate
                   </button>
                 )}
               </div>
@@ -339,7 +339,7 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
                   className="btn btn-secondary"
                   style={{ display: 'flex', alignItems: 'center', gap: '6px' }}
                 >
-                  <span>{isWishlisted ? '❤️' : '🤍'}</span>
+                  <span>{isWishlisted ? '' : ''}</span>
                   <span>{isWishlisted ? 'Wishlisted' : 'Add to Wishlist'}</span>
                 </button>
               </div>
@@ -366,7 +366,7 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
             <div id="modules" className="section-header">
             <h3>Course Modules ({lessons.length} lessons)</h3>
             {isInstructor && (
-              <button className="btn btn-secondary btn-sm" onClick={() => openLessonForm()}>➕ Add Lesson</button>
+              <button className="btn btn-secondary btn-sm" onClick={() => openLessonForm()}>Add Lesson</button>
             )}
           </div>
 
@@ -391,8 +391,8 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
                   <div key={lesson.id} className="stat-card" style={{ padding: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', opacity: isLocked ? 0.6 : 1 }}>
                     <div style={{ cursor: (!isLocked && !isInstructor && !isAdmin) ? 'pointer' : 'default', flex: 1, paddingRight: '16px' }} onClick={() => (!isLocked && !isInstructor && !isAdmin) && navigate('student-lesson-view', { courseId, lessonId: lesson.id })}>
                       <h4 style={{ fontSize: '15px', fontWeight: 'bold', marginBottom: '6px' }}>
-                        {isCompleted && <span style={{ color: '#22c55e', marginRight: '6px' }}>✓</span>}
-                        {isLocked && <span style={{ marginRight: '6px' }}>🔒</span>}
+                        {isCompleted && <span style={{ color: '#22c55e', marginRight: '6px' }}></span>}
+                        {isLocked && <span style={{ marginRight: '6px' }}></span>}
                         {lesson.title}
                       </h4>
                       {lesson.description && (
@@ -400,7 +400,7 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
                           {lesson.description}
                         </p>
                       )}
-                      {lesson.videoUrl && <span className="text-xs text-muted" style={{ display: 'inline-block', background: 'rgba(66, 87, 138, 0.12)', padding: '4px 10px', borderRadius: '12px' }}>📹 Video Included</span>}
+                      {lesson.videoUrl && <span className="text-xs text-muted" style={{ display: 'inline-block', background: 'rgba(66, 87, 138, 0.12)', padding: '4px 10px', borderRadius: '12px' }}>Video Included</span>}
                     </div>
                     <div className="flex gap-2">
                       {isInstructor && (
@@ -420,7 +420,7 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
                       ) : (
                         !isLocked && isEnrolled && !isInstructor && !isAdmin && (
                           isCompleted ? (
-                            <span style={{ color: '#22c55e', fontSize: '13px', fontWeight: 'bold', padding: '6px 12px', background: 'rgba(34,197,94,0.1)', borderRadius: '6px' }}>✓ Lesson Completed</span>
+                            <span style={{ color: '#22c55e', fontSize: '13px', fontWeight: 'bold', padding: '6px 12px', background: 'rgba(34,197,94,0.1)', borderRadius: '6px' }}>Lesson Completed</span>
                           ) : (
                             <button className="btn btn-primary btn-sm" onClick={(e) => { e.stopPropagation(); navigate('student-lesson-view', { courseId, lessonId: lesson.id }); }}>Start Lesson</button>
                           )
@@ -463,8 +463,8 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
                 {ratingSummary.averageRating?.toFixed(1) || '5.0'}
               </div>
               <div style={{ fontSize: '20px', color: '#f59e0b', margin: '6px 0' }}>
-                {'★'.repeat(Math.round(ratingSummary.averageRating || 5))}
-                {'☆'.repeat(5 - Math.round(ratingSummary.averageRating || 5))}
+                {''.repeat(Math.round(ratingSummary.averageRating || 5))}
+                {''.repeat(5 - Math.round(ratingSummary.averageRating || 5))}
               </div>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Course Rating</div>
             </div>
@@ -489,7 +489,7 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
               marginBottom: '24px'
             }}>
               <h4 style={{ margin: '0 0 12px 0', fontSize: '16px', color: 'var(--text-primary)' }}>
-                ✍️ Write a Review
+                Write a Review
               </h4>
               <form onSubmit={handleReviewSubmit}>
                 <div style={{ marginBottom: '16px' }}>
@@ -509,8 +509,7 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
                           transform: (hoverStars || selectedStars) >= star ? 'scale(1.15)' : 'scale(1)'
                         }}
                       >
-                        ★
-                      </span>
+                                              </span>
                     ))}
                     <span style={{ fontSize: '14px', color: 'var(--text-muted)', alignSelf: 'center', marginLeft: '8px' }}>
                       ({hoverStars || selectedStars} of 5 stars)
@@ -561,8 +560,7 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
                 color: 'var(--text-muted)',
                 fontSize: '14px'
               }}>
-                No reviews yet. Be the first to review this course! 🌟
-              </div>
+                No reviews yet. Be the first to review this course!               </div>
             ) : (
               reviews.map((r) => (
                 <div
@@ -610,8 +608,8 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                       <div style={{ color: '#f59e0b', fontSize: '16px' }}>
-                        {'★'.repeat(r.rating || 5)}
-                        {'☆'.repeat(5 - (r.rating || 5))}
+                        {''.repeat(r.rating || 5)}
+                        {''.repeat(5 - (r.rating || 5))}
                       </div>
 
                       {(user?.username === r.studentUsername || user?.role === 'ADMIN') && (
@@ -627,8 +625,7 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
                           }}
                           title="Delete Review"
                         >
-                          🗑️
-                        </button>
+                                                  </button>
                       )}
                     </div>
                   </div>
@@ -651,7 +648,7 @@ export default function CourseDetail({ courseId, currentParams, user, navigate, 
           <div className="modal" style={{ width: '450px' }} onClick={e => e.stopPropagation()}>
             <div className="modal-header">
               <h3 className="modal-title">{editingLessonId ? 'Edit Lesson' : 'Add Lesson'}</h3>
-              <button className="modal-close" onClick={() => setShowLessonModal(false)}>✕</button>
+              <button className="modal-close" onClick={() => setShowLessonModal(false)}></button>
             </div>
             <form onSubmit={handleLessonSubmit}>
               <div className="form-group mb-3">

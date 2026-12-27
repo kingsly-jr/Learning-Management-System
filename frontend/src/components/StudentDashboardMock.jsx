@@ -50,7 +50,7 @@ export default function StudentDashboardMock({ user, stats, dashboardData, myCou
       <div style={{ background: 'var(--grad-primary)', padding: '2px', borderRadius: 'var(--radius-lg)' }}>
         <div style={{ background: 'var(--bg-secondary)', padding: '32px', borderRadius: 'calc(var(--radius-lg) - 2px)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '20px' }}>
           <div>
-            <h1 style={{ fontSize: '32px', fontWeight: 'bold', marginBottom: '8px' }}>Welcome back, {user.username}! 👋</h1>
+            <h1 style={{ fontSize: '32px', fontWeight: 'bold', marginBottom: '8px' }}>Welcome back, {user.username}! </h1>
             <p style={{ color: 'var(--text-muted)', fontSize: '16px' }}>Ready to crush your learning goals today?</p>
           </div>
           <div style={{ textAlign: 'right', display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '8px' }}>
@@ -68,7 +68,7 @@ export default function StudentDashboardMock({ user, stats, dashboardData, myCou
               onMouseEnter={e => e.currentTarget.style.background = 'rgba(66, 87, 138, 0.22)'}
               onMouseLeave={e => e.currentTarget.style.background = 'rgba(66, 87, 138, 0.15)'}
             >
-              💬 Give Feedback
+              Give Feedback
             </button>
           </div>
         </div>
@@ -78,7 +78,7 @@ export default function StudentDashboardMock({ user, stats, dashboardData, myCou
       {announcements.length > 0 && (
         <div style={{ background: 'var(--bg-secondary)', borderRadius: 'var(--radius-lg)', padding: '24px', border: '1px solid rgba(34, 197, 94, 0.3)' }}>
           <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px', color: '#22c55e' }}>
-            📢 Campus Announcements
+            Campus Announcements
           </h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {announcements.map(a => (
@@ -97,17 +97,17 @@ export default function StudentDashboardMock({ user, stats, dashboardData, myCou
       {/* 8 Stats Cards */}
       <div className="stats-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))' }}>
         <div className="stat-card">
-          <div className="stat-icon" style={{ background: 'rgba(99, 102, 241, 0.15)', color: '#FF3D00' }}>📚</div>
+          <div className="stat-icon" style={{ background: 'rgba(99, 102, 241, 0.15)', color: '#FF3D00' }}></div>
           <div className="stat-value">{stats?.totalEnrolledCourses || 0}</div>
           <div className="stat-label">Active Courses</div>
         </div>
         <div className="stat-card">
-          <div className="stat-icon" style={{ background: 'rgba(34, 197, 94, 0.15)', color: '#22c55e' }}>✅</div>
+          <div className="stat-icon" style={{ background: 'rgba(34, 197, 94, 0.15)', color: '#22c55e' }}></div>
           <div className="stat-value">{stats?.completedCourses || 0}</div>
           <div className="stat-label">Completed</div>
         </div>
         <div className="stat-card">
-          <div className="stat-icon" style={{ background: 'rgba(234, 179, 8, 0.15)', color: '#eab308' }}>🏅</div>
+          <div className="stat-icon" style={{ background: 'rgba(234, 179, 8, 0.15)', color: '#eab308' }}></div>
           <div className="stat-value">{stats?.certificatesEarned || 0}</div>
           <div className="stat-label">Certificates</div>
         </div>
@@ -117,22 +117,22 @@ export default function StudentDashboardMock({ user, stats, dashboardData, myCou
           <div className="stat-label">Learning Hours</div>
         </div>
         <div className="stat-card">
-          <div className="stat-icon" style={{ background: 'rgba(168, 85, 247, 0.15)', color: '#FF3D00' }}>✨</div>
+          <div className="stat-icon" style={{ background: 'rgba(168, 85, 247, 0.15)', color: '#FF3D00' }}></div>
           <div className="stat-value">{stats?.totalXp ? stats.totalXp.toLocaleString() : '0'}</div>
           <div className="stat-label">Total XP</div>
         </div>
         <div className="stat-card">
-          <div className="stat-icon" style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#D92D20' }}>🔥</div>
+          <div className="stat-icon" style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#D92D20' }}></div>
           <div className="stat-value">{stats?.currentStreak || 0} Days</div>
           <div className="stat-label">Current Streak</div>
         </div>
         <div className="stat-card">
-          <div className="stat-icon" style={{ background: 'rgba(14, 165, 233, 0.15)', color: '#006EF5' }}>📝</div>
+          <div className="stat-icon" style={{ background: 'rgba(14, 165, 233, 0.15)', color: '#006EF5' }}></div>
           <div className="stat-value">{stats?.averageQuizScore ? stats.averageQuizScore.toFixed(0) : '0'}%</div>
           <div className="stat-label">Avg Quiz Score</div>
         </div>
         <div className="stat-card">
-          <div className="stat-icon" style={{ background: 'rgba(244, 63, 94, 0.15)', color: '#f43f5e' }}>🎯</div>
+          <div className="stat-icon" style={{ background: 'rgba(244, 63, 94, 0.15)', color: '#f43f5e' }}></div>
           <div className="stat-value">{(stats?.learningHours || 0).toFixed(1)}/5</div>
           <div className="stat-label">Weekly Goal (hrs)</div>
         </div>
@@ -151,7 +151,7 @@ export default function StudentDashboardMock({ user, stats, dashboardData, myCou
                   {activeCourse.progressPercentage === 100 ? 'COMPLETED' : 'RESUME LEARNING'}
                 </div>
                 <h2 style={{ fontSize: '28px', marginBottom: '8px', fontWeight: '700' }}>{activeCourse.title}</h2>
-                <div style={{ fontSize: '14px', color: 'var(--text-muted)', marginBottom: '16px' }}>👨‍🏫 Instructed by: {activeCourse.instructorName || 'Unknown Instructor'}</div>
+                <div style={{ fontSize: '14px', color: 'var(--text-muted)', marginBottom: '16px' }}>Instructed by: {activeCourse.instructorName || 'Unknown Instructor'}</div>
                 <div className="progress-bar-wrap" style={{ marginBottom: '24px' }}>
                   <div className="progress-label" style={{ marginBottom: '8px' }}>
                     <span style={{ color: 'var(--text-muted)' }}>Course Progress</span>
@@ -162,7 +162,7 @@ export default function StudentDashboardMock({ user, stats, dashboardData, myCou
                   </div>
                 </div>
                 <button className="btn btn-primary" onClick={() => navigate('course-detail', { courseId: activeCourse.id })} style={{ padding: '12px 32px', fontSize: '15px' }}>
-                  {activeCourse.progressPercentage === 100 ? '🏅 Review Course' : '▶ Continue Learning'}
+                  {activeCourse.progressPercentage === 100 ? 'Review Course' : '▶ Continue Learning'}
                 </button>
               </div>
               {activeCourse.thumbnailUrl && (
@@ -192,7 +192,7 @@ export default function StudentDashboardMock({ user, stats, dashboardData, myCou
               <div style={{ background: 'var(--bg-secondary)', borderRadius: 'var(--radius-lg)', padding: '24px', border: '1px solid var(--glass-border)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
                   <h3 style={{ fontSize: '18px', fontWeight: 'bold', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span>❤️</span> My Wishlist
+                    <span></span> My Wishlist
                     <span style={{ fontSize: '12px', background: 'rgba(239,68,68,0.15)', color: '#D92D20', padding: '2px 8px', borderRadius: '12px', fontWeight: 600 }}>
                       {wishlistedCourses.length} {wishlistedCourses.length === 1 ? 'course' : 'courses'}
                     </span>
@@ -204,14 +204,14 @@ export default function StudentDashboardMock({ user, stats, dashboardData, myCou
 
                 {wishlistedCourses.length === 0 ? (
                   <div style={{ textAlign: 'center', padding: '24px', color: 'var(--text-muted)', fontSize: '13px', background: 'rgba(21, 25, 30, 0.03)', borderRadius: '8px', border: '1px dashed var(--glass-border)' }}>
-                    Your wishlist is empty. Click the heart icon 🤍 on any course to save it for later!
+                    Your wishlist is empty. Click the heart icon on any course to save it for later!
                   </div>
                 ) : (
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '16px' }}>
                     {wishlistedCourses.map(c => (
                       <div key={c.id} className="course-card" style={{ background: 'var(--bg-primary)', position: 'relative' }}>
                         <div className="course-thumb">
-                          {c.thumbnailUrl ? <img src={c.thumbnailUrl} alt={c.title} /> : <div className="course-thumb-placeholder">📚</div>}
+                          {c.thumbnailUrl ? <img src={c.thumbnailUrl} alt={c.title} /> : <div className="course-thumb-placeholder"></div>}
                           <button
                             type="button"
                             onClick={(e) => {
@@ -240,8 +240,7 @@ export default function StudentDashboardMock({ user, stats, dashboardData, myCou
                             }}
                             title="Remove from Wishlist"
                           >
-                            ❤️
-                          </button>
+                                                      </button>
                         </div>
                         <div className="course-body">
                           <div className="course-category">{c.categoryName || 'Uncategorized'}</div>
@@ -271,7 +270,7 @@ export default function StudentDashboardMock({ user, stats, dashboardData, myCou
               {catalog.slice(0, 3).map(c => (
                 <div key={c.id} className="course-card" style={{ minWidth: '280px', flex: '0 0 280px', position: 'relative' }}>
                   <div className="course-thumb">
-                    {c.thumbnailUrl ? <img src={c.thumbnailUrl} alt={c.title} /> : <div className="course-thumb-placeholder">📚</div>}
+                    {c.thumbnailUrl ? <img src={c.thumbnailUrl} alt={c.title} /> : <div className="course-thumb-placeholder"></div>}
                   </div>
                   <div className="course-body">
                     <div className="course-title" style={{ fontSize: '16px' }}>{c.title}</div>
@@ -297,7 +296,7 @@ export default function StudentDashboardMock({ user, stats, dashboardData, myCou
                     </div>
                   ))
                 ) : (
-                  <div className="text-muted text-sm">No pending assignments! 🎉</div>
+                  <div className="text-muted text-sm">No pending assignments! </div>
                 )}
               </div>
             </div>
@@ -338,7 +337,7 @@ export default function StudentDashboardMock({ user, stats, dashboardData, myCou
                 <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>of 5h</div>
               </div>
             </div>
-            <p style={{ marginTop: '16px', fontSize: '14px', color: 'var(--text-muted)' }}>Keep going! You're on a 4-day streak! 🔥</p>
+            <p style={{ marginTop: '16px', fontSize: '14px', color: 'var(--text-muted)' }}>Keep going! You're on a 4-day streak! </p>
           </div>
 
           {/* Upcoming Live Classes */}
@@ -364,7 +363,7 @@ export default function StudentDashboardMock({ user, stats, dashboardData, myCou
 
           {/* Leaderboard */}
           <div style={{ background: 'var(--bg-secondary)', borderRadius: 'var(--radius-lg)', padding: '24px', border: '1px solid var(--glass-border)' }}>
-            <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '16px' }}>🏆 Leaderboard</h3>
+            <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '16px' }}>Leaderboard</h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               {dashboardData?.leaderboard && dashboardData.leaderboard.length > 0 ? (
                 dashboardData.leaderboard.map((lb, index) => (

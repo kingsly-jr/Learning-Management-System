@@ -362,7 +362,7 @@ export default function AdminAddInstructor({ navigate, addToast, editMode, readO
                 <div style={{ position: 'relative' }}>
                   <input type={showPassword ? 'text' : 'password'} className={`form-input ${touched.password && errors.password ? 'is-invalid' : ''}`} style={{ width: '100%', paddingRight: '40px', ...(touched.password && errors.password ? { borderColor: '#D92D20' } : {}) }} name="password" value={formData.password} onChange={handleChange} onBlur={handleBlur} required={!editMode} minLength="8" />
                   <button type="button" onClick={() => setShowPassword(!showPassword)} style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', fontSize: '16px' }}>
-                    {showPassword ? '🙈' : '👁️'}
+                    {showPassword ? '' : ''}
                   </button>
                 </div>
                 {touched.password && errors.password && <div style={{color: '#D92D20', fontSize: '12px', marginTop: '4px'}}>{errors.password}</div>}
@@ -380,7 +380,7 @@ export default function AdminAddInstructor({ navigate, addToast, editMode, readO
                 <div style={{ position: 'relative' }}>
                   <input type={showConfirmPassword ? 'text' : 'password'} className={`form-input ${touched.confirmPassword && errors.confirmPassword ? 'is-invalid' : ''}`} style={{ width: '100%', paddingRight: '40px', ...(touched.confirmPassword && errors.confirmPassword ? { borderColor: '#D92D20' } : {}) }} name="confirmPassword" value={formData.confirmPassword} onChange={handleChange} onBlur={handleBlur} required={!editMode && !!formData.password} minLength="8" />
                   <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', fontSize: '16px' }}>
-                    {showConfirmPassword ? '🙈' : '👁️'}
+                    {showConfirmPassword ? '' : ''}
                   </button>
                 </div>
                 {touched.confirmPassword && errors.confirmPassword && <div style={{color: '#D92D20', fontSize: '12px', marginTop: '4px'}}>{errors.confirmPassword}</div>}
@@ -516,7 +516,7 @@ export default function AdminAddInstructor({ navigate, addToast, editMode, readO
               Cancel
             </button>
             <button type="submit" className="btn btn-primary" disabled={loading || (Object.values(errors).some(err => !!err)) || !formData.agreedToTerms}>
-              {loading ? 'Processing...' : (editMode ? '💾 Save Changes' : '✨ Create Instructor')}
+              {loading ? 'Processing...' : (editMode ? 'Save Changes' : 'Create Instructor')}
             </button>
           </div>
         </form>

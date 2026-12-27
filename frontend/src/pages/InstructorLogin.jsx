@@ -39,9 +39,9 @@ export default function InstructorLogin({ login, addToast }) {
     <div id="auth-screen">
       <div className="auth-box" style={{ margin: 'auto' }}>
         <div className="auth-logo">
-          <span className="logo-icon">👨‍🏫</span>
+          <img src="/logo.png" alt="Skillora logo" style={{ width: '56px', height: '56px', objectFit: 'contain', marginBottom: '12px' }} />
           <h1>Instructor Portal</h1>
-          <p>Teach &amp; Manage Courses on LearnSphere</p>
+          <p>Teach &amp; Manage Courses on Skillora</p>
         </div>
 
         {error && <div className="toast-error" style={{ marginBottom: '20px', padding: '10px', borderRadius: '4px' }}>{error}</div>}
@@ -72,7 +72,7 @@ export default function InstructorLogin({ login, addToast }) {
               style={{ paddingRight: '40px' }}
             />
             <button type="button" onClick={() => setShowPassword(!showPassword)} style={{ position: 'absolute', right: '12px', top: '38px', background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '16px' }}>
-              {showPassword ? '🙈' : '👁️'}
+              {showPassword ? '' : ''}
             </button>
           </div>
 

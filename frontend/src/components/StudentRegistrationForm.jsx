@@ -289,7 +289,7 @@ export default function StudentRegistrationForm({ onSubmit, loading, onCancel, o
               <div style={{ position: 'relative' }}>
                 <input type={showPassword ? 'text' : 'password'} className={`form-input ${touched.password && errors.password ? 'is-invalid' : ''}`} style={{ width: '100%', paddingRight: '40px', ...(touched.password && errors.password ? { borderColor: '#D92D20' } : {}) }} name="password" value={formData.password} onChange={handleChange} onBlur={handleBlur} required minLength="6" />
                 <button type="button" onClick={() => setShowPassword(!showPassword)} style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', fontSize: '16px', color: 'var(--text-muted)' }}>
-                  {showPassword ? '🙈' : '👁️'}
+                  {showPassword ? '' : ''}
                 </button>
               </div>
               {pwStrength && (
@@ -305,7 +305,7 @@ export default function StudentRegistrationForm({ onSubmit, loading, onCancel, o
               <div style={{ position: 'relative' }}>
                 <input type={showConfirmPassword ? 'text' : 'password'} className={`form-input ${touched.confirmPassword && errors.confirmPassword ? 'is-invalid' : ''}`} style={{ width: '100%', paddingRight: '40px', ...(touched.confirmPassword && errors.confirmPassword ? { borderColor: '#D92D20' } : {}) }} name="confirmPassword" value={formData.confirmPassword} onChange={handleChange} onBlur={handleBlur} required minLength="6" />
                 <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', fontSize: '16px', color: 'var(--text-muted)' }}>
-                  {showConfirmPassword ? '🙈' : '👁️'}
+                  {showConfirmPassword ? '' : ''}
                 </button>
               </div>
               {touched.confirmPassword && errors.confirmPassword && <div style={{color: '#D92D20', fontSize: '12px', marginTop: '4px'}}>{errors.confirmPassword}</div>}
@@ -449,14 +449,14 @@ export default function StudentRegistrationForm({ onSubmit, loading, onCancel, o
         <div className="modal-overlay" style={{ display: 'flex' }} onClick={() => setActiveModal(null)}>
           <div className="modal" style={{ width: '640px', maxHeight: '80vh', display: 'flex', flexDirection: 'column', background: 'var(--bg-secondary)', border: '1px solid var(--glass-border)' }} onClick={e => e.stopPropagation()}>
             <div className="modal-header">
-              <h3 className="modal-title">📋 Terms &amp; Conditions</h3>
-              <button className="modal-close" onClick={() => setActiveModal(null)}>✕</button>
+              <h3 className="modal-title">Terms &amp; Conditions</h3>
+              <button className="modal-close" onClick={() => setActiveModal(null)}></button>
             </div>
             <div style={{ overflowY: 'auto', padding: '24px', flex: 1, fontSize: '14px', lineHeight: '1.7', color: 'var(--text-secondary)' }}>
-              <p style={{ marginBottom: '16px' }}><strong>Effective Date:</strong> January 1, 2025 &nbsp;|&nbsp; <strong>Platform:</strong> LearnSphere LMS</p>
+              <p style={{ marginBottom: '16px' }}><strong>Effective Date:</strong> January 1, 2025 &nbsp;|&nbsp; <strong>Platform:</strong> Skillora LMS</p>
 
               <h4 style={{ color: 'var(--text-primary)', marginBottom: '8px' }}>1. Acceptance of Terms</h4>
-              <p style={{ marginBottom: '16px' }}>By creating an account and using LearnSphere, you agree to be bound by these Terms &amp; Conditions. If you do not agree to all these terms, you must not use this platform.</p>
+              <p style={{ marginBottom: '16px' }}>By creating an account and using Skillora, you agree to be bound by these Terms &amp; Conditions. If you do not agree to all these terms, you must not use this platform.</p>
 
               <h4 style={{ color: 'var(--text-primary)', marginBottom: '8px' }}>2. Account Eligibility</h4>
               <p style={{ marginBottom: '16px' }}>You must be at least 13 years of age to register. By registering, you represent that all information you provide is accurate, current, and complete. You are responsible for maintaining the confidentiality of your account credentials.</p>
@@ -475,16 +475,16 @@ export default function StudentRegistrationForm({ onSubmit, loading, onCancel, o
               <p style={{ marginBottom: '16px' }}>Enrollment in paid courses requires successful payment processing. All fees are stated in INR. Refund requests are evaluated on a case-by-case basis within 7 days of purchase. No refunds will be issued after course materials have been substantially accessed.</p>
 
               <h4 style={{ color: 'var(--text-primary)', marginBottom: '8px' }}>5. Intellectual Property</h4>
-              <p style={{ marginBottom: '16px' }}>All course content, videos, quizzes, and materials on LearnSphere are the intellectual property of LearnSphere or its licensed instructors. You are granted a limited, non-transferable license to access course materials solely for personal, non-commercial learning purposes.</p>
+              <p style={{ marginBottom: '16px' }}>All course content, videos, quizzes, and materials on Skillora are the intellectual property of Skillora or its licensed instructors. You are granted a limited, non-transferable license to access course materials solely for personal, non-commercial learning purposes.</p>
 
               <h4 style={{ color: 'var(--text-primary)', marginBottom: '8px' }}>6. Certificates</h4>
-              <p style={{ marginBottom: '16px' }}>Certificates of completion are awarded upon meeting all course requirements (completion percentage and any required assessments). LearnSphere reserves the right to revoke certificates in cases of academic dishonesty.</p>
+              <p style={{ marginBottom: '16px' }}>Certificates of completion are awarded upon meeting all course requirements (completion percentage and any required assessments). Skillora reserves the right to revoke certificates in cases of academic dishonesty.</p>
 
               <h4 style={{ color: 'var(--text-primary)', marginBottom: '8px' }}>7. Termination</h4>
-              <p style={{ marginBottom: '16px' }}>LearnSphere reserves the right to suspend or permanently terminate your account without notice if you violate these Terms &amp; Conditions. You may also deactivate your account at any time by contacting an administrator.</p>
+              <p style={{ marginBottom: '16px' }}>Skillora reserves the right to suspend or permanently terminate your account without notice if you violate these Terms &amp; Conditions. You may also deactivate your account at any time by contacting an administrator.</p>
 
               <h4 style={{ color: 'var(--text-primary)', marginBottom: '8px' }}>8. Limitation of Liability</h4>
-              <p style={{ marginBottom: '16px' }}>LearnSphere is provided "as is" without warranties of any kind. We are not liable for any indirect, incidental, or consequential damages arising out of your use or inability to use the platform.</p>
+              <p style={{ marginBottom: '16px' }}>Skillora is provided "as is" without warranties of any kind. We are not liable for any indirect, incidental, or consequential damages arising out of your use or inability to use the platform.</p>
 
               <h4 style={{ color: 'var(--text-primary)', marginBottom: '8px' }}>9. Changes to Terms</h4>
               <p style={{ marginBottom: '16px' }}>We may update these Terms &amp; Conditions from time to time. Continued use of the platform after changes are posted constitutes your acceptance of the new terms.</p>
@@ -494,7 +494,7 @@ export default function StudentRegistrationForm({ onSubmit, loading, onCancel, o
             </div>
             <div style={{ padding: '16px 24px', borderTop: '1px solid var(--glass-border)', display: 'flex', justifyContent: 'flex-end', gap: '12px' }}>
               <button type="button" className="btn btn-secondary" onClick={() => setActiveModal(null)}>Close</button>
-              <button type="button" className="btn btn-primary" onClick={() => handleAcceptModal('terms')}>✅ Accept &amp; Close</button>
+              <button type="button" className="btn btn-primary" onClick={() => handleAcceptModal('terms')}>Accept &amp; Close</button>
             </div>
           </div>
         </div>
@@ -505,14 +505,14 @@ export default function StudentRegistrationForm({ onSubmit, loading, onCancel, o
         <div className="modal-overlay" style={{ display: 'flex' }} onClick={() => setActiveModal(null)}>
           <div className="modal" style={{ width: '640px', maxHeight: '80vh', display: 'flex', flexDirection: 'column', background: 'var(--bg-secondary)', border: '1px solid var(--glass-border)' }} onClick={e => e.stopPropagation()}>
             <div className="modal-header">
-              <h3 className="modal-title">🔒 Privacy Policy</h3>
-              <button className="modal-close" onClick={() => setActiveModal(null)}>✕</button>
+              <h3 className="modal-title">Privacy Policy</h3>
+              <button className="modal-close" onClick={() => setActiveModal(null)}></button>
             </div>
             <div style={{ overflowY: 'auto', padding: '24px', flex: 1, fontSize: '14px', lineHeight: '1.7', color: 'var(--text-secondary)' }}>
-              <p style={{ marginBottom: '16px' }}><strong>Effective Date:</strong> January 1, 2025 &nbsp;|&nbsp; <strong>Platform:</strong> LearnSphere LMS</p>
+              <p style={{ marginBottom: '16px' }}><strong>Effective Date:</strong> January 1, 2025 &nbsp;|&nbsp; <strong>Platform:</strong> Skillora LMS</p>
 
               <h4 style={{ color: 'var(--text-primary)', marginBottom: '8px' }}>1. Information We Collect</h4>
-              <p style={{ marginBottom: '8px' }}>When you register and use LearnSphere, we collect the following information:</p>
+              <p style={{ marginBottom: '8px' }}>When you register and use Skillora, we collect the following information:</p>
               <ul style={{ paddingLeft: '20px', marginBottom: '16px' }}>
                 <li><strong>Account Information:</strong> Username, email address, and hashed password.</li>
                 <li><strong>Profile Information:</strong> Full name, phone number, date of birth, gender, educational background, and bio (optional).</li>
@@ -551,20 +551,20 @@ export default function StudentRegistrationForm({ onSubmit, loading, onCancel, o
               </ul>
 
               <h4 style={{ color: 'var(--text-primary)', marginBottom: '8px' }}>6. Cookies</h4>
-              <p style={{ marginBottom: '16px' }}>LearnSphere uses browser local storage (not traditional cookies) to maintain your session token. No third-party tracking cookies are used on this platform.</p>
+              <p style={{ marginBottom: '16px' }}>Skillora uses browser local storage (not traditional cookies) to maintain your session token. No third-party tracking cookies are used on this platform.</p>
 
               <h4 style={{ color: 'var(--text-primary)', marginBottom: '8px' }}>7. Children's Privacy</h4>
-              <p style={{ marginBottom: '16px' }}>LearnSphere is not intended for children under the age of 13. We do not knowingly collect personal information from children under 13. If you believe a child under 13 has registered, please contact an administrator immediately.</p>
+              <p style={{ marginBottom: '16px' }}>Skillora is not intended for children under the age of 13. We do not knowingly collect personal information from children under 13. If you believe a child under 13 has registered, please contact an administrator immediately.</p>
 
               <h4 style={{ color: 'var(--text-primary)', marginBottom: '8px' }}>8. Changes to This Policy</h4>
-              <p style={{ marginBottom: '16px' }}>We may revise this Privacy Policy periodically. We will notify registered users of significant changes via platform notifications. Continued use of LearnSphere after revisions constitutes acceptance of the updated policy.</p>
+              <p style={{ marginBottom: '16px' }}>We may revise this Privacy Policy periodically. We will notify registered users of significant changes via platform notifications. Continued use of Skillora after revisions constitutes acceptance of the updated policy.</p>
 
               <h4 style={{ color: 'var(--text-primary)', marginBottom: '8px' }}>9. Contact</h4>
               <p>For privacy-related questions or requests, please contact the platform administrator through the Help &amp; Support section within your dashboard.</p>
             </div>
             <div style={{ padding: '16px 24px', borderTop: '1px solid var(--glass-border)', display: 'flex', justifyContent: 'flex-end', gap: '12px' }}>
               <button type="button" className="btn btn-secondary" onClick={() => setActiveModal(null)}>Close</button>
-              <button type="button" className="btn btn-primary" onClick={() => handleAcceptModal('privacy')}>✅ Accept &amp; Close</button>
+              <button type="button" className="btn btn-primary" onClick={() => handleAcceptModal('privacy')}>Accept &amp; Close</button>
             </div>
           </div>
         </div>

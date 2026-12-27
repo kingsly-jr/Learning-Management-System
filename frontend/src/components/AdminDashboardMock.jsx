@@ -176,19 +176,19 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
 
   const activityIcon = (type) => {
     const icons = {
-      COURSE_CREATED: '📗', COURSE_DRAFTED: '📝', COURSE_DELETED: '🗑️',
-      COURSE_APPROVED: '✅', COURSE_REJECTED: '❌',
-      CATEGORY_CREATED: '🏷️', CATEGORY_DELETED: '🗑️',
-      USER_JOINED: '👤', ENROLLMENT: '🎓',
+      COURSE_CREATED: '', COURSE_DRAFTED: '', COURSE_DELETED: '',
+      COURSE_APPROVED: '', COURSE_REJECTED: '',
+      CATEGORY_CREATED: '', CATEGORY_DELETED: '',
+      USER_JOINED: '', ENROLLMENT: '',
     };
-    return icons[type] || '📋';
+    return icons[type] || '';
   };
 
   const notifIcon = (type) => {
     const icons = {
-      COURSE_SUBMITTED: '📤', COURSE_APPROVED: '✅', COURSE_REJECTED: '❌',
+      COURSE_SUBMITTED: '', COURSE_APPROVED: '', COURSE_REJECTED: '',
     };
-    return icons[type] || '🔔';
+    return icons[type] || '';
   };
 
   const statusBadge = (course) => {
@@ -232,25 +232,25 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
   // ── Stat cards ──
   const statCards = [
     {
-      icon: '👥', value: stats?.totalStudents || 0, label: 'Total Students',
+      icon: '', value: stats?.totalStudents || 0, label: 'Total Students',
       gradient: 'linear-gradient(135deg, rgba(59,130,246,0.15), rgba(37,99,235,0.05))',
       border: 'rgba(59,130,246,0.3)', iconBg: 'rgba(59,130,246,0.15)',
       onClick: () => navigate('admin-users', { filterRole: 'STUDENT' }),
     },
     {
-      icon: '👨‍🏫', value: stats?.totalInstructors || 0, label: 'Instructors',
+      icon: '', value: stats?.totalInstructors || 0, label: 'Instructors',
       gradient: 'linear-gradient(135deg, rgba(34,197,94,0.15), rgba(22,163,74,0.05))',
       border: 'rgba(34,197,94,0.3)', iconBg: 'rgba(34,197,94,0.15)',
       onClick: () => navigate('admin-users', { filterRole: 'INSTRUCTOR' }),
     },
     {
-      icon: '📚', value: stats?.totalCourses || 0, label: 'Courses',
+      icon: '', value: stats?.totalCourses || 0, label: 'Courses',
       gradient: 'linear-gradient(135deg, rgba(168,85,247,0.15), rgba(147,51,234,0.05))',
       border: 'rgba(168,85,247,0.3)', iconBg: 'rgba(168,85,247,0.15)',
       onClick: () => navigate('admin-courses'),
     },
     {
-      icon: '🏷️', value: stats?.totalCategories || 0, label: 'Categories',
+      icon: '', value: stats?.totalCategories || 0, label: 'Categories',
       gradient: 'linear-gradient(135deg, rgba(6,182,212,0.15), rgba(8,145,178,0.05))',
       border: 'rgba(6,182,212,0.3)', iconBg: 'rgba(6,182,212,0.15)',
       onClick: () => navigate('admin-cats'),
@@ -259,10 +259,10 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
 
   // ── Quick Actions ──
   const quickActions = [
-    { icon: '➕', label: 'Create Course', desc: 'Add a new course', bg: 'rgba(168,85,247,0.15)', color: '#c084fc', onClick: () => navigate('admin-courses', { openNewCourse: true }) },
-    { icon: '🏷️', label: 'Create Category', desc: 'Add a new tag', bg: 'rgba(6,182,212,0.15)', color: '#22d3ee', onClick: () => navigate('admin-cats') },
-    { icon: '👥', label: 'View Students', desc: 'Manage students', bg: 'rgba(59,130,246,0.15)', color: '#60a5fa', onClick: () => navigate('admin-users', { filterRole: 'STUDENT' }) },
-    { icon: '👨‍🏫', label: 'View Instructors', desc: 'Manage instructors', bg: 'rgba(34,197,94,0.15)', color: '#4ade80', onClick: () => navigate('admin-users', { filterRole: 'INSTRUCTOR' }) },
+    { icon: '', label: 'Create Course', desc: 'Add a new course', bg: 'rgba(168,85,247,0.15)', color: '#c084fc', onClick: () => navigate('admin-courses', { openNewCourse: true }) },
+    { icon: '', label: 'Create Category', desc: 'Add a new tag', bg: 'rgba(6,182,212,0.15)', color: '#22d3ee', onClick: () => navigate('admin-cats') },
+    { icon: '', label: 'View Students', desc: 'Manage students', bg: 'rgba(59,130,246,0.15)', color: '#60a5fa', onClick: () => navigate('admin-users', { filterRole: 'STUDENT' }) },
+    { icon: '', label: 'View Instructors', desc: 'Manage instructors', bg: 'rgba(34,197,94,0.15)', color: '#4ade80', onClick: () => navigate('admin-users', { filterRole: 'INSTRUCTOR' }) },
   ];
 
   return (
@@ -289,11 +289,11 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
       {/* ═══ ROW 2: REVENUE CARDS ═══ */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '16px' }}>
         {[
-          { icon: '💰', value: `₹${(stats?.totalCourseSales || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, label: 'Total Sales', bg: 'rgba(234,179,8,0.15)', color: '#eab308' },
-          { icon: '🏛️', value: `₹${(stats?.totalGstCollected || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, label: 'GST Collected', bg: 'rgba(239,68,68,0.15)', color: '#D92D20' },
-          { icon: '📈', value: `₹${(stats?.totalNetRevenue || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, label: 'Net Revenue', bg: 'rgba(59,130,246,0.15)', color: '#006EF5' },
-          { icon: '💼', value: `₹${(stats?.totalPlatformEarnings || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, label: 'Platform (80%)', bg: 'rgba(16,185,129,0.15)', color: '#10b981' },
-          { icon: '👨‍🏫', value: `₹${(stats?.totalInstructorPayout || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, label: 'Instructors (20%)', bg: 'rgba(139,92,246,0.15)', color: '#FF3D00' },
+          { icon: '', value: `₹${(stats?.totalCourseSales || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, label: 'Total Sales', bg: 'rgba(234,179,8,0.15)', color: '#eab308' },
+          { icon: '', value: `₹${(stats?.totalGstCollected || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, label: 'GST Collected', bg: 'rgba(239,68,68,0.15)', color: '#D92D20' },
+          { icon: '', value: `₹${(stats?.totalNetRevenue || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, label: 'Net Revenue', bg: 'rgba(59,130,246,0.15)', color: '#006EF5' },
+          { icon: '', value: `₹${(stats?.totalPlatformEarnings || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, label: 'Platform (80%)', bg: 'rgba(16,185,129,0.15)', color: '#10b981' },
+          { icon: '', value: `₹${(stats?.totalInstructorPayout || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, label: 'Instructors (20%)', bg: 'rgba(139,92,246,0.15)', color: '#FF3D00' },
         ].map((card, i) => (
           <div key={i} className="stat-card" style={{
             background: 'var(--bg-card)',
@@ -335,8 +335,7 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
             justifyContent: 'center',
             fontSize: '22px'
           }}>
-            📬
-          </div>
+                      </div>
           <div>
             <div style={{ fontSize: '15px', fontWeight: '700', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '8px' }}>
               Student Learning Reminders
@@ -382,7 +381,7 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
             </>
           ) : (
             <>
-              <span>⚡</span>
+              <span></span>
               Send Reminders Now
             </>
           )}
@@ -398,7 +397,7 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
           {/* Quick Actions */}
           <div style={cardStyle}>
             <h3 style={cardHeaderStyle}>
-              <span style={iconBoxStyle('rgba(234,179,8,0.15)')}>⚡</span>
+              <span style={iconBoxStyle('rgba(234,179,8,0.15)')}></span>
               Quick Actions
             </h3>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
@@ -425,7 +424,7 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
           <div style={cardStyle}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
               <h3 style={{ ...cardHeaderStyle, marginBottom: 0 }}>
-                <span style={iconBoxStyle('rgba(168,85,247,0.15)')}>📚</span>
+                <span style={iconBoxStyle('rgba(168,85,247,0.15)')}></span>
                 Latest Courses
               </h3>
               <button onClick={() => navigate('admin-courses')} style={{ ...smallBtnStyle('rgba(66, 87, 138, 0.12)', 'var(--text-secondary)'), fontSize: '12px' }}>View All →</button>
@@ -457,7 +456,7 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
           {/* Course Distribution */}
           <div style={cardStyle}>
             <h3 style={cardHeaderStyle}>
-              <span style={iconBoxStyle('rgba(168,85,247,0.15)')}>📊</span>
+              <span style={iconBoxStyle('rgba(168,85,247,0.15)')}></span>
               Course Distribution
             </h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -485,7 +484,7 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
           {/* Recent Activities */}
           <div style={{ ...cardStyle, flex: 1, display: 'flex', flexDirection: 'column' }}>
             <h3 style={cardHeaderStyle}>
-              <span style={iconBoxStyle('rgba(234,179,8,0.15)')}>📋</span>
+              <span style={iconBoxStyle('rgba(234,179,8,0.15)')}></span>
               Recent Activities
             </h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', flex: 1, overflowY: 'auto' }}>
@@ -520,7 +519,7 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
           {/* Newest Members */}
           <div style={cardStyle}>
             <h3 style={cardHeaderStyle}>
-              <span style={iconBoxStyle('rgba(59,130,246,0.15)')}>🧑‍💻</span>
+              <span style={iconBoxStyle('rgba(59,130,246,0.15)')}></span>
               Newest Members
             </h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -560,7 +559,7 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
           <div style={cardStyle}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
               <h3 style={{ ...cardHeaderStyle, marginBottom: 0 }}>
-                <span style={iconBoxStyle('rgba(6,182,212,0.15)')}>🏷️</span>
+                <span style={iconBoxStyle('rgba(6,182,212,0.15)')}></span>
                 Latest Categories
               </h3>
               <button onClick={() => navigate('admin-cats')} style={{ ...smallBtnStyle('rgba(66, 87, 138, 0.12)', 'var(--text-secondary)'), fontSize: '12px' }}>View All →</button>
@@ -590,7 +589,7 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
           {/* User Distribution */}
           <div style={cardStyle}>
             <h3 style={cardHeaderStyle}>
-              <span style={iconBoxStyle('rgba(34,197,94,0.15)')}>👥</span>
+              <span style={iconBoxStyle('rgba(34,197,94,0.15)')}></span>
               User Distribution
             </h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
@@ -641,7 +640,7 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
           <div style={cardStyle}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
               <h3 style={{ ...cardHeaderStyle, marginBottom: 0 }}>
-                <span style={iconBoxStyle('rgba(168,85,247,0.15)')}>📥</span>
+                <span style={iconBoxStyle('rgba(168,85,247,0.15)')}></span>
                 Inbox & Activity
                 {(() => {
                   const instructorUnread = [
@@ -664,11 +663,11 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
             {/* Tab switcher */}
             <div style={{ display: 'flex', gap: '8px', marginBottom: '14px' }}>
               {[
-                { id: 'INSTRUCTOR', label: '👨‍🏫 Instructor', count: [
+                { id: 'INSTRUCTOR', label: 'Instructor', count: [
                     ...feedbackList.filter(f => !f.isRead),
                     ...notifList.filter(n => !n.isRead && n.type !== 'STUDENT_PAYMENT' && n.type !== 'STUDENT_ENROLLMENT')
                   ].length },
-                { id: 'STUDENT', label: '🎓 Student Activity', count: notifList.filter(n => !n.isRead && (n.type === 'STUDENT_PAYMENT' || n.type === 'STUDENT_ENROLLMENT')).length },
+                { id: 'STUDENT', label: 'Student Activity', count: notifList.filter(n => !n.isRead && (n.type === 'STUDENT_PAYMENT' || n.type === 'STUDENT_ENROLLMENT')).length },
               ].map(tab => (
                 <button key={tab.id} onClick={() => setInboxTab(tab.id)} style={{
                   padding: '6px 14px', borderRadius: '20px', border: 'none', cursor: 'pointer',
@@ -735,7 +734,7 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
                         background: 'rgba(59,130,246,0.08)', border: '1px solid rgba(59,130,246,0.2)',
                         borderLeft: '3px solid #006EF5',
                       }}>
-                        <div style={{ fontSize: '10px', fontWeight: 700, color: '#60a5fa', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>✅ You replied</div>
+                        <div style={{ fontSize: '10px', fontWeight: 700, color: '#60a5fa', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>You replied</div>
                         <div style={{ fontSize: '12px', color: 'var(--text-secondary)', lineHeight: '1.5', whiteSpace: 'pre-wrap' }}>{f.adminReply}</div>
                       </div>
                     )}
@@ -745,7 +744,7 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
                         <button onClick={() => markFeedbackRead(f.id)} style={smallBtnStyle('rgba(66, 87, 138, 0.12)', '#15191E')}>Mark as Read</button>
                       )}
                       <button onClick={() => setReplyingTo(replyingTo === f.id ? null : f.id)} style={smallBtnStyle('rgba(59,130,246,0.15)', '#60a5fa')}>
-                        {replyingTo === f.id ? 'Cancel' : f.adminReply ? '✏️ Edit Reply' : 'Reply'}
+                        {replyingTo === f.id ? 'Cancel' : f.adminReply ? 'Edit Reply' : 'Reply'}
                       </button>
                       <button onClick={() => deleteFeedback(f.id)} style={smallBtnStyle('rgba(239,68,68,0.15)', '#f87171')}>Delete</button>
                     </div>
@@ -789,7 +788,7 @@ export default function AdminDashboardMock({ stats, users, courses, categories, 
                     cursor: 'pointer', opacity: n.isRead ? 0.7 : 1, transition: 'var(--transition)',
                   }}
                   onClick={() => { if (!n.isRead) markNotifRead(n.id); if (n.courseId) navigate('course-detail', { courseId: n.courseId }); }}>
-                    <div style={{ fontSize: '20px', flexShrink: 0 }}>{n.type === 'STUDENT_PAYMENT' ? '💳' : '🎓'}</div>
+                    <div style={{ fontSize: '20px', flexShrink: 0 }}>{n.type === 'STUDENT_PAYMENT' ? '' : ''}</div>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
                         <span style={{

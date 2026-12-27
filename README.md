@@ -1,6 +1,6 @@
-# LearnSphere LMS
+# Skillora LMS
 
-LearnSphere LMS is a full-stack Learning Management System connecting **Students**, **Instructors**, and **Administrators**. It supports course discovery, paid and free enrollments (Razorpay), structured lessons/quizzes/assignments/live classes, progress tracking, certificates, discussions, announcements, notifications, and role-based analytics.
+Skillora LMS is a full-stack Learning Management System connecting **Students**, **Instructors**, and **Administrators**. It supports course discovery, paid and free enrollments (Razorpay), structured lessons/quizzes/assignments/live classes, progress tracking, certificates, discussions, announcements, notifications, and role-based analytics.
 
 ---
 
@@ -163,8 +163,8 @@ spring.flyway.baseline-version=0
 
 ```bash
 cd backend
-docker build -t learnsphere-backend .
-docker run -p 8080:8080 --env-file .env learnsphere-backend
+docker build -t Skillora-backend .
+docker run -p 8080:8080 --env-file .env Skillora-backend
 ```
 
 ### Frontend (Static SPA Hosting)

@@ -1,6 +1,6 @@
-# Design System — LearnSphere LMS (Brex Light Theme)
+# Design System — Skillora LMS (Brex Light Theme)
 
-This document is the single source of truth for **LearnSphere LMS**'s visual identity and UI standards. Tokens are derived from the **Brex (`www.brex.com`)** theme captured via 21st.dev MCP ([hero section](https://21st.dev/community/sites?site=www.brex.com&section=02-section), [control-spending section](https://21st.dev/community/sites?site=www.brex.com&section=06-section)) and implemented in `frontend/src/index.css`.
+This document is the single source of truth for **Skillora LMS**'s visual identity and UI standards. Tokens are derived from the **Brex (`www.brex.com`)** theme captured via 21st.dev MCP ([hero section](https://21st.dev/community/sites?site=www.brex.com&section=02-section), [control-spending section](https://21st.dev/community/sites?site=www.brex.com&section=06-section)) and implemented in `frontend/src/index.css`.
 
 > **CRITICAL COLOR RESTRICTION:** Only use colors explicitly documented in this file. Do not introduce additional colors, random hex values, arbitrary gradients, or new palettes without explicit user approval and updating this document.
 

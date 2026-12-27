@@ -90,7 +90,7 @@ export default function CategoriesPage({ navigate, addToast }) {
         method: 'POST',
         body: JSON.stringify(newCat)
       });
-      addToast('Category created successfully! 🏷️', 'success');
+      addToast('Category created successfully! ', 'success');
       setShowAddModal(false);
       setNewCat({ name: '', description: '', thumbnailUrl: '' });
       setAddErrors({});
@@ -117,7 +117,7 @@ export default function CategoriesPage({ navigate, addToast }) {
         method: 'PUT',
         body: JSON.stringify({ name: editName, description: editDesc, thumbnailUrl: editThumbnail })
       });
-      addToast('Category updated successfully! 💾', 'success');
+      addToast('Category updated successfully! ', 'success');
       setEditingCat(null);
       setEditErrors({});
       setEditTouched({});
@@ -180,7 +180,7 @@ export default function CategoriesPage({ navigate, addToast }) {
             setAddErrors({});
             setAddTouched({});
             setShowAddModal(true);
-          }}>➕ New Category</button>
+          }}>New Category</button>
         </div>
       </div>
 
@@ -248,7 +248,7 @@ export default function CategoriesPage({ navigate, addToast }) {
           <div className="modal" style={{ width: '400px' }} onClick={e => e.stopPropagation()}>
             <div className="modal-header">
               <h3 className="modal-title">New Category</h3>
-              <button className="modal-close" onClick={() => setShowAddModal(false)}>✕</button>
+              <button className="modal-close" onClick={() => setShowAddModal(false)}></button>
             </div>
             <form onSubmit={handleCreateSubmit}>
               <div className="form-group mb-3">
@@ -323,7 +323,7 @@ export default function CategoriesPage({ navigate, addToast }) {
           <div className="modal" style={{ width: '400px' }} onClick={e => e.stopPropagation()}>
             <div className="modal-header">
               <h3 className="modal-title">Edit Category</h3>
-              <button className="modal-close" onClick={() => setEditingCat(null)}>✕</button>
+              <button className="modal-close" onClick={() => setEditingCat(null)}></button>
             </div>
             <form onSubmit={handleEditSubmit}>
               <div className="form-group mb-3">
@@ -382,7 +382,7 @@ export default function CategoriesPage({ navigate, addToast }) {
               </div>
               <div className="flex gap-2 justify-end">
                 <button type="button" className="btn btn-secondary" onClick={() => setEditingCat(null)}>Cancel</button>
-                <button type="submit" className="btn btn-primary">💾 Save Changes</button>
+                <button type="submit" className="btn btn-primary">Save Changes</button>
               </div>
             </form>
           </div>

@@ -1,7 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { AlertCircle, ArrowLeft, CheckCircle2, Info } from 'lucide-react';
 import Sidebar from './components/Sidebar.jsx';
 import NotificationBell from './components/NotificationBell.jsx';
-import LandingPage from './pages/LandingPage.jsx';
+import BackToTop from './components/BackToTop.jsx';
+import PublicLayout from './components/PublicLayout.jsx';
+import AuthModal from './components/AuthModal.jsx';
+import HomePage from './pages/HomePage.jsx';
+import PublicCategoriesPage from './pages/PublicCategoriesPage.jsx';
+import PublicCoursesPage from './pages/PublicCoursesPage.jsx';
+import PublicInstructorsPage from './pages/PublicInstructorsPage.jsx';
+import AboutPage from './pages/AboutPage.jsx';
+import ContactPage from './pages/ContactPage.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import CourseDetail from './pages/CourseDetail.jsx';
 import LessonWorkspace from './pages/LessonWorkspace.jsx';
@@ -22,6 +31,54 @@ import PaymentSuccess from './pages/PaymentSuccess.jsx';
 import StudentProfile from './pages/StudentProfile.jsx';
 import VerifyCertificate from './pages/VerifyCertificate.jsx';
 import { apiFetch } from './utils/api.js';
+import { setPageMeta } from './utils/seo.js';
+
+function parseLocation() {
+  let path = window.location.pathname;
+  if (path.endsWith('/') && path.length > 1) path = path.slice(0, -1);
+
+  const searchParams = new URLSearchParams(window.location.search);
+  const params = {};
+  if (searchParams.get('courseId')) params.courseId = searchParams.get('courseId');
+  if (searchParams.get('lessonId')) params.lessonId = searchParams.get('lessonId');
+  if (searchParams.get('code')) params.code = searchParams.get('code');
+  if (searchParams.get('q')) params.q = searchParams.get('q');
+  if (searchParams.get('category')) params.category = searchParams.get('category');
+
+  if (searchParams.get('page') === 'verify-certificate' || path === '/verify-certificate') {
+    return { page: 'verify-certificate', params };
+  }
+  if (path === '/categories') return { page: 'categories', params };
+  if (path === '/courses') return { page: 'courses', params };
+  if (path === '/instructors') return { page: 'instructors', params };
+  if (path === '/about') return { page: 'about', params };
+  if (path === '/contact') return { page: 'contact', params };
+  if (path === '/register') return { page: 'register', params };
+  if (path === '/admin') return { page: 'admin-users', params };
+  if (path === '/instructor') return { page: 'my-courses', params };
+  if (path === '/catalog') return { page: 'catalog', params };
+  if (path === '/my-learning') return { page: 'my-learning', params };
+  if (path === '/certificates') return { page: 'certificates', params };
+  if (path === '/profile') return { page: 'student-profile', params };
+  if (path === '/course-detail') return { page: 'course-detail', params };
+  if (path === '/student-lesson-view') return { page: 'student-lesson-view', params };
+  if (path === '/payment-success') return { page: 'payment-success', params };
+  if (path === '/dashboard') return { page: 'dashboard', params };
+
+  return { page: 'home', params };
+}
+
+const PUBLIC_META = {
+  home: { title: '', path: '/', description: 'Master Java, Spring Boot, Web Development, Artificial Intelligence, Cloud Computing, SQL, and more on Skillora.' },
+  categories: { title: 'Categories', path: '/categories', description: 'Browse course categories across software development, AI, cloud computing, and databases on Skillora.' },
+  courses: { title: 'Courses', path: '/courses', description: 'Explore expert-led courses on Skillora. Search, filter by category, and start learning today.' },
+  instructors: { title: 'Instructors', path: '/instructors', description: 'Meet the experienced instructors teaching on Skillora.' },
+  about: { title: 'About Us', path: '/about', description: 'Learn about Skillora’s mission, vision, and commitment to career-focused technical education.' },
+  contact: { title: 'Contact Us', path: '/contact', description: 'Get in touch with the Skillora team for course, certificate, or instructor inquiries.' },
+  'verify-certificate': { title: 'Verify Certificate', path: '/verify-certificate', description: 'Verify the authenticity of any Skillora completion certificate using its unique code.' },
+  'course-detail': { title: 'Course Details', path: '/course-detail' },
+  register: { title: 'Create Account', path: '/register' },
+};
 
 export default function App() {
   const [token, setToken] = useState(localStorage.getItem('lms_token') || null);
@@ -30,37 +87,17 @@ export default function App() {
     return raw ? JSON.parse(raw) : null;
   });
 
-  // State-based router with URL sync on load
+  const initial = parseLocation();
   const [currentPage, setCurrentPage] = useState(() => {
-    let path = window.location.pathname;
-    if (path.endsWith('/') && path.length > 1) path = path.slice(0, -1);
-    
-    if (path === '/admin') return 'admin-users';
-    if (path === '/instructor') return 'my-courses';
-    if (path === '/catalog') return 'catalog';
-    if (path === '/my-learning') return 'my-learning';
-    if (path === '/certificates') return 'certificates';
-    if (path === '/profile') return 'student-profile';
-    if (path === '/course-detail') return 'course-detail';
-    if (path === '/student-lesson-view') return 'student-lesson-view';
-    if (path === '/verify-certificate') return 'verify-certificate';
-    if (path === '/payment-success') return 'payment-success';
-    if (path === '/dashboard') return 'dashboard';
-
-    return 'dashboard';
+    if (!localStorage.getItem('lms_token') && initial.page === 'dashboard') return 'home';
+    if (localStorage.getItem('lms_token') && initial.page === 'home') return 'dashboard';
+    return initial.page;
   });
-
-  const [currentParams, setCurrentParams] = useState(() => {
-    const searchParams = new URLSearchParams(window.location.search);
-    const params = {};
-    if (searchParams.get('courseId')) params.courseId = searchParams.get('courseId');
-    if (searchParams.get('lessonId')) params.lessonId = searchParams.get('lessonId');
-    if (searchParams.get('code')) params.code = searchParams.get('code');
-    if (searchParams.get('page') === 'verify-certificate') setCurrentPage('verify-certificate');
-    return params;
-  });
-
+  const [currentParams, setCurrentParams] = useState(initial.params);
   const [navigationHistory, setNavigationHistory] = useState([currentPage]);
+
+  // Auth modal for public "Get Started" CTA
+  const [showAuthModal, setShowAuthModal] = useState(false);
 
   // Notifications
   const [notifications, setNotifications] = useState([]);
@@ -69,25 +106,24 @@ export default function App() {
   // Toasts
   const [toasts, setToasts] = useState([]);
 
-  // Public Landing Page Tab
-  const [publicTab, setPublicTab] = useState('home'); // 'home' or 'courses'
-
-  const addToast = (message, type = 'info') => {
-    const id = Date.now();
-    setToasts(prev => [...prev, { id, message, type }]);
+  const addToast = useCallback((message, type = 'info') => {
+    const id = Date.now() + Math.random();
+    setToasts((prev) => [...prev, { id, message, type }]);
     setTimeout(() => {
-      setToasts(prev => prev.filter(t => t.id !== id));
+      setToasts((prev) => prev.filter((t) => t.id !== id));
     }, 4000);
-  };
+  }, []);
 
   const login = (jwtToken, userDetails) => {
     localStorage.setItem('lms_token', jwtToken);
     localStorage.setItem('lms_user', JSON.stringify(userDetails));
     setToken(jwtToken);
     setUser(userDetails);
-    addToast(`Welcome back, ${userDetails.username}! 👋`, 'success');
+    setShowAuthModal(false);
+    addToast(`Welcome back, ${userDetails.username}.`, 'success');
     setCurrentPage('dashboard');
     setNavigationHistory(['dashboard']);
+    window.history.pushState({}, '', '/dashboard');
   };
 
   const logout = () => {
@@ -95,132 +131,187 @@ export default function App() {
     localStorage.removeItem('lms_user');
     setToken(null);
     setUser(null);
-    setCurrentPage('dashboard');
-    setNavigationHistory(['dashboard']);
-    setPublicTab('home');
+    setCurrentPage('home');
+    setCurrentParams({});
+    setNavigationHistory(['home']);
+    window.history.pushState({}, '', '/');
     addToast('Signed out successfully.', 'info');
   };
 
-  const navigate = (pageId, params = {}) => {
+  const navigate = useCallback((pageId, params = {}) => {
     setCurrentPage(pageId);
     setCurrentParams(params);
-    setNavigationHistory(prev => {
+    setNavigationHistory((prev) => {
       if (prev[prev.length - 1] === pageId) return prev;
       return [...prev, pageId];
     });
 
-    // Sync URL with state
+    const searchParams = new URLSearchParams();
+    if (params.courseId) searchParams.set('courseId', params.courseId);
+    if (params.lessonId) searchParams.set('lessonId', params.lessonId);
+    if (params.code) searchParams.set('code', params.code);
+    if (params.q) searchParams.set('q', params.q);
+    if (params.category) searchParams.set('category', params.category);
+    const queryStr = searchParams.toString() ? `?${searchParams.toString()}` : '';
+
     let newPath = '/';
-    if (user?.role === 'ADMIN' || pageId.startsWith('admin-')) {
+    if (!token && ['home', 'categories', 'courses', 'instructors', 'about', 'contact', 'verify-certificate', 'course-detail', 'register'].includes(pageId)) {
+      newPath = pageId === 'home' ? '/' : `/${pageId}${queryStr}`;
+    } else if (user?.role === 'ADMIN' || pageId.startsWith('admin-')) {
       newPath = '/admin';
     } else if (user?.role === 'INSTRUCTOR' || pageId === 'instructor-students' || pageId === 'create-course' || pageId === 'my-courses') {
       newPath = '/instructor';
     } else {
-      // Student endpoints
-      const searchParams = new URLSearchParams();
-      if (params.courseId) searchParams.set('courseId', params.courseId);
-      if (params.lessonId) searchParams.set('lessonId', params.lessonId);
-      const queryStr = searchParams.toString() ? `?${searchParams.toString()}` : '';
-
       switch (pageId) {
-        case 'catalog':
-          newPath = `/catalog${queryStr}`;
-          break;
-        case 'my-learning':
-          newPath = `/my-learning${queryStr}`;
-          break;
-        case 'certificates':
-          newPath = `/certificates${queryStr}`;
-          break;
-        case 'student-profile':
-          newPath = `/profile${queryStr}`;
-          break;
-        case 'course-detail':
-          newPath = `/course-detail${queryStr}`;
-          break;
-        case 'student-lesson-view':
-          newPath = `/student-lesson-view${queryStr}`;
-          break;
-        case 'payment-success':
-          newPath = `/payment-success${queryStr}`;
-          break;
+        case 'catalog': newPath = `/catalog${queryStr}`; break;
+        case 'my-learning': newPath = `/my-learning${queryStr}`; break;
+        case 'certificates': newPath = `/certificates${queryStr}`; break;
+        case 'student-profile': newPath = `/profile${queryStr}`; break;
+        case 'course-detail': newPath = `/course-detail${queryStr}`; break;
+        case 'student-lesson-view': newPath = `/student-lesson-view${queryStr}`; break;
+        case 'verify-certificate': newPath = `/verify-certificate${queryStr}`; break;
+        case 'payment-success': newPath = `/payment-success${queryStr}`; break;
         case 'dashboard':
-        default:
-          newPath = `/dashboard${queryStr}`;
-          break;
+        default: newPath = `/dashboard${queryStr}`; break;
       }
     }
     window.history.pushState({}, '', newPath);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [token, user]);
 
-    // Scroll view to top automatically on page transitions
-    window.scrollTo(0, 0);
-  };
+  // Browser Back / Forward sync
+  useEffect(() => {
+    const onPopState = () => {
+      const parsed = parseLocation();
+      if (!token && parsed.page === 'dashboard') {
+        setCurrentPage('home');
+      } else {
+        setCurrentPage(parsed.page);
+      }
+      setCurrentParams(parsed.params);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [token]);
+
+  // Dynamic page title, description, canonical URL & OG tags
+  useEffect(() => {
+    const meta = PUBLIC_META[currentPage];
+    if (meta) {
+      setPageMeta(meta);
+    } else {
+      const pretty = currentPage.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+      setPageMeta({ title: pretty, path: window.location.pathname || '/' });
+    }
+  }, [currentPage]);
 
   const goBack = () => {
     if (navigationHistory.length <= 1) return;
     const history = [...navigationHistory];
-    history.pop(); // Remove current page
-    const prevPage = history[history.length - 1];
+    history.pop();
     setNavigationHistory(history);
-    setCurrentPage(prevPage);
+    setCurrentPage(history[history.length - 1]);
   };
 
-  const fetchNotifications = async () => {
+  const fetchNotifications = useCallback(async () => {
     if (!token) return;
     try {
       const data = await apiFetch('/notifications');
       setNotifications(data || []);
-    } catch (_) {}
-  };
+    } catch (_) {
+      // ignore background poll failures
+    }
+  }, [token]);
 
   useEffect(() => {
     if (token) {
       fetchNotifications();
-      // Poll every 30 seconds (was 10s) - reduces unnecessary network traffic while navigating
       const interval = setInterval(fetchNotifications, 30000);
       return () => clearInterval(interval);
     }
-  }, [token]);
+  }, [token, fetchNotifications]);
 
-  // Click outside to close notification bell dropdown
   useEffect(() => {
     const handleOutsideClick = () => setShowNotifDropdown(false);
     window.addEventListener('click', handleOutsideClick);
     return () => window.removeEventListener('click', handleOutsideClick);
   }, []);
 
-  const renderContent = () => {
-    if (!token) {
-      let path = window.location.pathname;
-      if (path.endsWith('/') && path.length > 1) path = path.slice(0, -1);
+  const renderToastIcon = (type) => {
+    if (type === 'success') return <CheckCircle2 size={18} aria-hidden="true" />;
+    if (type === 'error') return <AlertCircle size={18} aria-hidden="true" />;
+    return <Info size={18} aria-hidden="true" />;
+  };
 
-      if (path === '/admin') {
-        return <AdminLogin login={login} addToast={addToast} />;
-      }
-      if (path === '/instructor') {
-        return <InstructorLogin login={login} addToast={addToast} />;
-      }
-      if (currentPage === 'course-detail') {
-        return <CourseDetail courseId={currentParams.courseId} currentParams={currentParams} user={null} navigate={navigate} addToast={addToast} fetchNotifications={() => {}} />;
-      }
-      if (currentPage === 'verify-certificate') {
-        return <VerifyCertificate navigate={navigate} addToast={addToast} currentParams={currentParams} />;
-      }
-      if (currentPage === 'register') {
-        return <PublicRegister navigate={navigate} addToast={addToast} setAuthTab={() => {}} setShowAuthModal={() => {}} />;
-      }
-      return (
-        <LandingPage 
-          login={login} 
-          addToast={addToast} 
-          publicTab={publicTab} 
-          setPublicTab={setPublicTab} 
-          navigate={navigate}
-          currentParams={currentParams}
-        />
-      );
+  const renderPublicContent = () => {
+    let path = window.location.pathname;
+    if (path.endsWith('/') && path.length > 1) path = path.slice(0, -1);
+
+    if (path === '/admin') {
+      return <AdminLogin login={login} addToast={addToast} />;
+    }
+    if (path === '/instructor') {
+      return <InstructorLogin login={login} addToast={addToast} />;
     }
 
+    let pageView = <HomePage navigate={navigate} onGetStarted={() => setShowAuthModal(true)} />;
+    switch (currentPage) {
+      case 'categories':
+        pageView = <PublicCategoriesPage navigate={navigate} />;
+        break;
+      case 'courses':
+        pageView = <PublicCoursesPage navigate={navigate} currentParams={currentParams} />;
+        break;
+      case 'instructors':
+        pageView = <PublicInstructorsPage navigate={navigate} />;
+        break;
+      case 'about':
+        pageView = <AboutPage navigate={navigate} onGetStarted={() => setShowAuthModal(true)} />;
+        break;
+      case 'contact':
+        pageView = <ContactPage />;
+        break;
+      case 'verify-certificate':
+        pageView = <VerifyCertificate navigate={navigate} addToast={addToast} currentParams={currentParams} />;
+        break;
+      case 'course-detail':
+        pageView = (
+          <CourseDetail
+            courseId={currentParams.courseId}
+            currentParams={currentParams}
+            user={null}
+            navigate={navigate}
+            addToast={addToast}
+            fetchNotifications={() => {}}
+          />
+        );
+        break;
+      case 'register':
+        pageView = (
+          <div className="skillora-page-section">
+            <div className="skillora-container" style={{ maxWidth: '640px' }}>
+              <PublicRegister navigate={navigate} addToast={addToast} setAuthTab={() => {}} setShowAuthModal={() => setShowAuthModal(true)} />
+            </div>
+          </div>
+        );
+        break;
+      case 'home':
+      default:
+        break;
+    }
+
+    return (
+      <PublicLayout
+        currentPage={currentPage}
+        navigate={navigate}
+        onGetStarted={() => setShowAuthModal(true)}
+      >
+        {pageView}
+      </PublicLayout>
+    );
+  };
+
+  const renderAuthenticatedContent = () => {
     switch (currentPage) {
       case 'dashboard':
         return <Dashboard currentPage={currentPage} user={user} navigate={navigate} addToast={addToast} />;
@@ -270,47 +361,51 @@ export default function App() {
     }
   };
 
-  const isHomeOrNotLoggedIn = !token;
-
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      
-      {/* Toast alerts */}
       <div className="toast-container" id="toast-container">
-        {toasts.map(t => (
+        {toasts.map((t) => (
           <div key={t.id} className={`toast toast-${t.type}`}>
-            <span>{t.type === 'success' ? '✅' : t.type === 'error' ? '❌' : 'ℹ️'}</span>
+            {renderToastIcon(t.type)}
             <div>{t.message}</div>
           </div>
         ))}
       </div>
 
-      {isHomeOrNotLoggedIn ? (
-        renderContent()
+      {!token ? (
+        <>
+          {renderPublicContent()}
+          <AuthModal
+            isOpen={showAuthModal}
+            initialTab="login"
+            onClose={() => setShowAuthModal(false)}
+            login={login}
+            addToast={addToast}
+          />
+        </>
       ) : (
         <div id="app-shell" className="visible" style={{ flex: 1, display: 'flex' }}>
-          
           <Sidebar user={user} currentPage={currentPage} currentParams={currentParams} navigate={navigate} logout={logout} />
-
           <div className="main-content">
             <header className="topbar">
               <div className="topbar-title">
                 {navigationHistory.length > 1 && (
-                  <button className="btn btn-secondary btn-sm" id="back-btn" onClick={goBack} style={{ display: 'inline-flex', padding: '6px 12px', fontSize: '12px', marginRight: '16px' }}>
-                    ← Back
+                  <button className="btn btn-secondary btn-sm" id="back-btn" onClick={goBack} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '6px 12px', fontSize: '12px', marginRight: '16px' }}>
+                    <ArrowLeft size={14} aria-hidden="true" />
+                    Back
                   </button>
                 )}
                 <h2 style={{ display: 'inline-block', verticalAlign: 'middle' }}>
-                  {currentPage === 'dashboard' ? 'Learning Dashboard' : 
-                   currentPage === 'course-detail' ? 'Course Workspace' : 
-                   currentPage === 'lesson-workspace' ? 'Lesson Workspace' : 
-                   currentPage === 'admin-users' ? (currentParams.filterRole === 'INSTRUCTOR' ? 'Instructors Management' : 'Students Management') :
-                   currentPage.replace('-', ' ').toUpperCase()}
+                  {currentPage === 'dashboard' ? 'Learning Dashboard'
+                    : currentPage === 'course-detail' ? 'Course Workspace'
+                    : currentPage === 'lesson-workspace' ? 'Lesson Workspace'
+                    : currentPage === 'admin-users' ? (currentParams.filterRole === 'INSTRUCTOR' ? 'Instructors Management' : 'Students Management')
+                    : currentPage.replace(/-/g, ' ').toUpperCase()}
                 </h2>
               </div>
               <div className="topbar-actions">
-                <NotificationBell 
-                  notifications={notifications} 
+                <NotificationBell
+                  notifications={notifications}
                   showNotifDropdown={showNotifDropdown}
                   setShowNotifDropdown={setShowNotifDropdown}
                   fetchNotifications={fetchNotifications}
@@ -320,13 +415,14 @@ export default function App() {
                 />
               </div>
             </header>
-
             <main className="page-content" id="page-content">
-              {renderContent()}
+              {renderAuthenticatedContent()}
             </main>
           </div>
         </div>
       )}
+
+      <BackToTop />
     </div>
   );
 }

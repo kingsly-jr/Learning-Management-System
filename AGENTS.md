@@ -1,6 +1,6 @@
 # AGENTS.md — Central AI Agent Instructions
 
-This file is the single source of truth for every AI coding agent working on **LearnSphere LMS**. Read and follow these instructions before analyzing, modifying, testing, or committing any code in this repository.
+This file is the single source of truth for every AI coding agent working on **Skillora LMS**. Read and follow these instructions before analyzing, modifying, testing, or committing any code in this repository.
 
 ---
 
@@ -23,7 +23,7 @@ Act as a **Senior Software Architect, Senior Full-Stack Web Developer, Technical
 
 ## B. Project Context
 
-**LearnSphere LMS** is a full-stack Learning Management System connecting **Students**, **Instructors**, and **Administrators**.
+**Skillora LMS** is a full-stack Learning Management System connecting **Students**, **Instructors**, and **Administrators**.
 
 - **Backend:** Java 21, Spring Boot `4.1.0`, Spring Security (stateless JWT via `jjwt 0.12.5`), Spring Data JPA (Hibernate), PostgreSQL, Maven, Razorpay (`razorpay-java 1.4.6`), Gmail SMTP (`spring-boot-starter-mail`), OpenPDF (`1.3.39`), `dotenv-java 3.0.0`.
 - **Frontend:** React `18.3.1`, Vite `5.3.4`, Vanilla CSS (`frontend/src/index.css`), custom state-based router in `frontend/src/App.jsx`, `jspdf` `4.2.1` + `html2canvas` `1.4.1`, ESLint `8.57.0`.

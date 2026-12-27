@@ -103,7 +103,7 @@ export default function StudentProfile({ user, navigate, addToast }) {
         body: JSON.stringify(payload)
       });
       
-      addToast('Profile updated successfully! ✅', 'success');
+      addToast('Profile updated successfully! ', 'success');
       setIsEditing(false);
       loadProfile(); // reload to get any server-side formatting
     } catch (err) {
@@ -130,7 +130,7 @@ export default function StudentProfile({ user, navigate, addToast }) {
         </div>
         {!isEditing && (
           <button className="btn btn-primary" onClick={() => setIsEditing(true)}>
-            ✏️ Edit Profile
+            Edit Profile
           </button>
         )}
       </div>
@@ -142,7 +142,7 @@ export default function StudentProfile({ user, navigate, addToast }) {
           {/* Personal Information */}
           <section>
             <h4 style={{ borderBottom: '1px solid var(--border-color)', paddingBottom: '10px', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              👤 Personal Information
+              Personal Information
             </h4>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
               <div className="form-group" style={{ gridColumn: '1 / -1' }}>
@@ -203,7 +203,7 @@ export default function StudentProfile({ user, navigate, addToast }) {
           {/* Education Information */}
           <section>
             <h4 style={{ borderBottom: '1px solid var(--border-color)', paddingBottom: '10px', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              🎓 Education Information
+              Education Information
             </h4>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
               <div className="form-group">
@@ -236,7 +236,7 @@ export default function StudentProfile({ user, navigate, addToast }) {
           {/* About */}
           <section>
             <h4 style={{ borderBottom: '1px solid var(--border-color)', paddingBottom: '10px', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              📝 About
+              About
             </h4>
             <div className="form-group">
               <label>Short Bio</label>
@@ -248,7 +248,7 @@ export default function StudentProfile({ user, navigate, addToast }) {
           {/* Preferences */}
           <section>
             <h4 style={{ borderBottom: '1px solid var(--border-color)', paddingBottom: '10px', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              ⚙️ Preferences
+              Preferences
             </h4>
             <div className="form-group">
               <label>Preferred Language</label>
@@ -259,7 +259,7 @@ export default function StudentProfile({ user, navigate, addToast }) {
           {isEditing && (
             <section>
               <h4 style={{ borderBottom: '1px solid var(--border-color)', paddingBottom: '10px', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                🔒 Account & Security
+                Account & Security
               </h4>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', alignItems: 'end' }}>
                 <div className="form-group">
@@ -267,7 +267,7 @@ export default function StudentProfile({ user, navigate, addToast }) {
                   <div style={{ position: 'relative' }}>
                     <input type={showPassword ? 'text' : 'password'} className="form-input" name="password" value={formData.password} onChange={handleChange} minLength="6" style={{ width: '100%', paddingRight: '40px' }} />
                     <button type="button" onClick={() => setShowPassword(!showPassword)} style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', fontSize: '16px' }}>
-                      {showPassword ? '🙈' : '👁️'}
+                      {showPassword ? '' : ''}
                     </button>
                   </div>
                 </div>
@@ -276,7 +276,7 @@ export default function StudentProfile({ user, navigate, addToast }) {
                   <div style={{ position: 'relative' }}>
                     <input type={showConfirmPassword ? 'text' : 'password'} className="form-input" name="confirmPassword" value={formData.confirmPassword} onChange={handleChange} required={!!formData.password} minLength="6" style={{ width: '100%', paddingRight: '40px' }} />
                     <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', fontSize: '16px' }}>
-                      {showConfirmPassword ? '🙈' : '👁️'}
+                      {showConfirmPassword ? '' : ''}
                     </button>
                   </div>
                 </div>
@@ -287,7 +287,7 @@ export default function StudentProfile({ user, navigate, addToast }) {
           {/* Read-Only Details */}
           <section>
             <h4 style={{ borderBottom: '1px solid var(--border-color)', paddingBottom: '10px', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              📌 Account Details (Read-Only)
+              Account Details (Read-Only)
             </h4>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px', background: 'rgba(21, 25, 30, 0.03)', padding: '20px', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
               <div><strong>Username:</strong> <span style={{ color: 'var(--text-muted)', marginLeft: '5px' }}>{formData.username}</span></div>
@@ -303,7 +303,7 @@ export default function StudentProfile({ user, navigate, addToast }) {
             <div className="flex gap-2" style={{ justifyContent: 'flex-end', marginTop: '10px', borderTop: '1px solid var(--border-color)', paddingTop: '20px' }}>
               <button type="button" className="btn btn-secondary" onClick={() => { setIsEditing(false); loadProfile(); }}>Cancel</button>
               <button type="submit" className="btn btn-primary" disabled={loading}>
-                {loading ? 'Saving...' : '💾 Save Changes'}
+                {loading ? 'Saving...' : 'Save Changes'}
               </button>
             </div>
           )}
